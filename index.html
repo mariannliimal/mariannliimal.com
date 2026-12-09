@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariann Liimal - UX/UI disain ja bränding</title>
+<meta name="description" content="Mariann Liimal - UX/UI designer and brand builder in Tallinn and Málaga. Visual problem solver.">
+<meta name="author" content="Mariann Liimal">
+<meta name="theme-color" content="#F7BFB4">
+<meta property="og:title" content="Mariann Liimal">
+<meta property="og:description" content="Service design, UX/UI and branding in Tallinn and Málaga.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mariannliimal.com">
+<link rel="canonical" href="https://mariannliimal.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=74">
+<link rel="stylesheet" href="css/leht.css?v=74">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#tood" data-i18n="skip">Liigu tööde juurde</a>
+
+<header class="top">
+  <a class="logo" href="#algus" aria-label="Mariann Liimal"><span>Mariann</span><span>Liimal</span></a>
+  <div class="top-right">
+    <span class="lang" role="group" aria-label="Keel" hidden>
+      <button type="button" data-lang="et" aria-pressed="true">ET</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menüü" data-i18n-aria="menu.open"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Peamenüü" data-i18n-aria="nav.label" hidden>
+  <a href="#tood" data-i18n="nav.work">Tööd</a>
+  <a href="#meetod" data-i18n="nav.method">Meetod</a>
+  <a href="#minust" data-i18n="nav.about">Minust</a>
+  <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+</nav>
+
+<p class="side" aria-hidden="true"></p>
+
+<main>
+  <section class="hero" id="algus" data-side="Mida ma teen" data-side-en="What I do">
+    <div class="play" aria-hidden="true"></div>
+    <i class="plus" style="left:50%;top:104px"></i>
+    <i class="plus" style="left:50%;top:62%"></i>
+    <h1 lang="en">Visual problem solver</h1>
+    <p class="hero-sub" data-i18n="hero.sub">UX/UI disain, disainisüsteemid ja bränding</p>
+  </section>
+
+  <section class="copy" id="meetod" data-side="Kuidas ma töötan" data-side-en="How I work">
+    <p data-i18n-html="copy.lead">Kujundan digiteenuseid nii, et iga otsuse taga on <b>põhjus</b>.</p>
+    <p data-i18n-html="copy.m1"><b>Vaatan pealt.</b> Testin päris inimestega, noorim on olnud 14 ja vanim 72, ja kirjutan üles, kus nad takerduvad.</p>
+    <p data-i18n-html="copy.m5"><b>Kaalun.</b> Uuring ja kaardistus on üks osa. Otsus sõltub ka sihtrühmast, persoonadest, erinevatest olukordadest ja ettevõtte eesmärkidest. Appi tuleb pikk kogemus turunduses, reklaamis ja brändingus.</p>
+    <p data-i18n-html="copy.m2"><b>Otsustan.</b> Minu disain on alati mõtestatud ja põhjendatud: iga muudatuse juures on kirjas, mida nägin ja miks ma nii otsustasin.</p>
+    <p data-i18n-html="copy.m4"><b>Leian kontseptsiooni.</b> Lähtun sihtrühmast ning disainipõhimõtetest ja reeglitest, leian visuaalse kontseptsiooni ja ühendan selle brändiga või loon brändi sama meetodiga. Bränd on eraldiseisev karakter.</p>
+    <p data-i18n-html="copy.m3"><b>Ehitan süsteemi.</b> Disainisüsteem Figmas, tekstid toote sees ja prototüüp koodis, mille järgi arendaja saab kohe ehitada.</p>
+  </section>
+
+  <section class="blocks" id="tood" aria-labelledby="tood-title" data-side="Valitud tööd" data-side-en="Featured work">
+    <h2 class="sr-only" id="tood-title" data-i18n="blocks.title">Valitud tööd</h2>
+    <div class="blocks-list"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>UX/UI</span><span>Branding</span><span>Idea and copy</span><span>UX/UI</span><span>Branding</span><span>Idea and copy</span><span>UX/UI</span><span>Branding</span><span>Idea and copy</span><span>UX/UI</span><span>Branding</span><span>Idea and copy</span></div></div>
+
+  <section class="all" id="koik" aria-labelledby="koik-title" data-side="Kõik tööd" data-side-en="All work">
+    <h2 id="koik-title" data-i18n="all.title">Kõik tööd</h2>
+    <ul class="all-list"></ul>
+    <div class="all-peek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="about" id="minust" aria-labelledby="minust-title" data-side="Minust" data-side-en="About">
+    <div class="about-img"><img src="images/mariann-portree.jpg" alt="Mariann Liimal" loading="lazy"></div>
+    <div class="about-txt">
+      <h2 id="minust-title" data-i18n="about.title">Minust</h2>
+      <p class="about-lead" data-i18n="about.p1">Olen Mariann, UX/UI disainer, elan Tallinnas ja Málagas. Enne seda töötasin üle 15 aasta turunduses ja brändingus, ka reklaami- ja meediaagentuurides.</p>
+      <p data-i18n="about.p2">Õppisin Eesti Kunstiakadeemias, seejärel turundust ja reklaami Tallinna Ülikoolis. UX/UI disainiga tegelen alates 2022. aastast.</p>
+      <p data-i18n="about.p3">Turunduse taust on minu eelis: saan aru sihtrühmast, kliendi vajadustest ja projekti eesmärgist.</p>
+      <a class="about-link" href="https://www.linkedin.com/in/mariann-liimal-49204983/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="kontakt" data-side="Kontakt" data-side-en="Contact">
+  <h2 data-i18n="foot.title">Räägime sinu tootest</h2>
+  <a class="foot-mail" href="mailto:mariann.liimal@gmail.com">mariann.liimal@gmail.com</a>
+  <div class="foot-row">
+    <p class="logo logo-foot" aria-hidden="true"><span>Mariann</span><span>Liimal</span></p>
+    <p class="foot-links">
+      <a href="https://www.linkedin.com/in/mariann-liimal-49204983/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/mariann_liimal" target="_blank" rel="noopener">Instagram</a>
+    </p>
+    <p class="foot-note">Tallinn and Málaga, 2026</p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=74"></script>
+<script src="js/andmed.js?v=74"></script>
+<script src="js/leht.js?v=74"></script>
+<script src="js/kord.js?v=74"></script>
+</body>
+</html>

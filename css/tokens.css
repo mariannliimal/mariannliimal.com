@@ -1,0 +1,136 @@
+/* Mariann Liimal bränd - tokenid Figmast (fail PGTRKDcez11zLwgRyBStSX).
+   Three Tiered Approach: Brand -> Alias -> Mapped.
+   Nimed on samad mis Figma muutujate koodisüntaksis. Komponendid kasutavad ainult Mapped-tokeneid. */
+
+:root {
+  /* Brand - toorväärtused */
+  --must-50: #E7E7E7;
+  --must-100: #CECECE;
+  --must-200: #9D9D9D;
+  --must-300: #6C6C6C;
+  --must-400: #3B3B3B;
+  --must-500: #0A0A0A;
+  --must-600: #080808;
+  --valge-500: #FFFFFF;
+
+  --font-family-archivo: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+  --font-size-14: 14px;
+  --font-size-18: 18px;
+  --font-size-22: 22px;
+  --font-size-36: 36px;
+  --font-size-56: 56px;
+  --font-size-96: 96px;
+  --font-size-160: 160px;
+  --font-size-248: 248px;
+  --font-size-552: 552px;
+  --font-width-62: 62%;
+  --font-width-100: 100%;
+
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-128: 128px;
+  --radius-0: 0px;
+  --radius-999: 999px;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+
+  /* Alias - rollid */
+  --primary-50: var(--must-50);
+  --primary-100: var(--must-100);
+  --primary-200: var(--must-200);
+  --primary-300: var(--must-300);
+  --primary-400: var(--must-400);
+  --primary-500: var(--must-500);
+  --primary-600: var(--must-600);
+  --base-500: var(--valge-500);
+
+  --font-family-display: var(--font-family-archivo);
+  --font-family-body: var(--font-family-archivo);
+  --font-weight-display: var(--font-weight-black);
+  --font-weight-heading: var(--font-weight-bold);
+  --font-weight-lead: var(--font-weight-medium);
+  --font-weight-body: var(--font-weight-regular);
+  --font-weight-label: var(--font-weight-bold);
+  --font-size-xs: var(--font-size-14);
+  --font-size-sm: var(--font-size-18);
+  --font-size-md: var(--font-size-22);
+  --font-size-lg: var(--font-size-36);
+  --font-size-xl: var(--font-size-56);
+  --font-size-2xl: var(--font-size-96);
+  --font-size-3xl: var(--font-size-160);
+  --font-size-4xl: var(--font-size-248);
+  --font-size-5xl: var(--font-size-552);
+  --font-width-display: var(--font-width-62);
+  --font-width-body: var(--font-width-100);
+
+  --space-none: var(--space-0);
+  --space-2xs: var(--space-4);
+  --space-xs: var(--space-8);
+  --space-sm: var(--space-12);
+  --space-md: var(--space-16);
+  --space-lg: var(--space-32);
+  --space-xl: var(--space-64);
+  --space-2xl: var(--space-128);
+  --radius-none: var(--radius-0);
+  --radius-full: var(--radius-999);
+  --border-width-thin: var(--border-width-1);
+  --border-width-medium: var(--border-width-2);
+  --border-width-thick: var(--border-width-4);
+
+  /* Mapped - kasutus */
+  --surface-default: var(--base-500);
+  --surface-subtle: var(--primary-50);
+  --surface-inverse: var(--primary-500);
+  --surface-action-default: var(--primary-500);
+  --surface-action-hover: var(--primary-400);
+  --surface-action-pressed: var(--primary-600);
+  --text-default: var(--primary-500);
+  --text-muted: var(--primary-300);
+  --text-inverse: var(--base-500);
+  --text-inverse-muted: var(--primary-200);
+  --border-default: var(--primary-100);
+  --border-subtle: var(--primary-50);
+  --border-strong: var(--primary-500);
+  --border-control: var(--primary-300);
+  --border-focus: var(--primary-500);
+  --border-focus-inverse: var(--base-500);
+
+  --spacing-gap-xs: var(--space-2xs);
+  --spacing-gap-sm: var(--space-xs);
+  --spacing-gap-md: var(--space-sm);
+  --spacing-gap-lg: var(--space-md);
+  --spacing-gap-xl: var(--space-lg);
+  --spacing-padding-sm: var(--space-xs);
+  --spacing-padding-md: var(--space-md);
+  --spacing-padding-lg: var(--space-lg);
+  --spacing-padding-xl: var(--space-xl);
+  --spacing-layout-block: var(--space-xl);
+  --spacing-layout-section: var(--space-2xl);
+  --spacing-text-heading-bottom: var(--space-md);
+  --spacing-text-paragraph-bottom: var(--space-md);
+  --radius-default: var(--radius-none);
+  --radius-round: var(--radius-full);
+  --border-width-default: var(--border-width-thin);
+  --border-width-focus: var(--border-width-medium);
+  --border-width-rule: var(--border-width-thick);
+}
+
+/* Telefon ja tahvel: lehe serv ja jaotiste vahe väiksemad. Figmas veel režiime ei ole. */
+@media (max-width: 900px) {
+  :root {
+    --spacing-padding-lg: var(--space-md);
+    --spacing-layout-section: var(--space-xl);
+    --spacing-layout-block: var(--space-lg);
+    --spacing-gap-xl: var(--space-md);
+  }
+}

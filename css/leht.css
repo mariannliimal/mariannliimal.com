@@ -1,0 +1,294 @@
+/* mariannliimal.com avaleht bunkercreative.co.uk eeskujul (Marianni soov 04.12.2026: „tahan sellist lehte“).
+   Roosa pind, peen suur kiri lause kujul, kahel real logo, „+“ märgid, külgsilt,
+   värvilised tööplokid, mis kerides üksteise peale jäävad, jooksev rida, tume jalus.
+   Tokenid: Brand -> Alias -> Mapped, siin üle kirjutatud. Figmas veel ei ole. */
+
+:root {
+  /* Brand */
+  --roosa-500: #F7BFB4;
+  --roosa-600: #EFB1A5;
+  --susi-500: #212529;
+  --susi-700: #121212;
+  --font-family-albert: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-semibold: 600;
+  /* Alias */
+  --font-family-display: var(--font-family-albert);
+  --font-family-body: var(--font-family-albert);
+  --font-weight-display: var(--font-weight-light);
+  --font-weight-heading: var(--font-weight-light);
+  --font-weight-body: var(--font-weight-light);
+  --font-weight-label: var(--font-weight-medium);
+  /* Mapped */
+  --surface-default: var(--roosa-500);
+  --surface-subtle: var(--roosa-600);
+  --surface-inverse: var(--susi-700);
+  --text-default: var(--susi-500);
+  --text-muted: #5E4F4E;
+  --text-inverse: var(--roosa-500);
+  --text-inverse-muted: #D0D0D0;
+  --border-strong: var(--susi-500);
+  --border-focus: var(--susi-500);
+  --border-focus-inverse: var(--roosa-500);
+  --gutter: 8.33vw;
+  --font-size-display: clamp(40px, 6.25vw, 90px);
+  --font-size-lead: clamp(26px, 4vw, 58px);
+  --font-size-title: clamp(22px, 2.1vw, 30px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--surface-default); color: var(--text-default);
+  font-family: var(--font-family-body); font-weight: var(--font-weight-body); font-size: var(--font-size-sm); line-height: 1.4;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+:focus-visible { outline: var(--border-width-focus) solid currentColor; outline-offset: var(--spacing-gap-xs); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--spacing-padding-md); top: -100px; z-index: 60; background: var(--surface-inverse); color: var(--text-inverse); padding: var(--spacing-padding-sm) var(--spacing-padding-md); }
+.skip:focus { top: var(--spacing-padding-md); }
+
+/* Ülariba: logo vasakul, keel ja menüü paremal. Tumeda pinna peal roosa (is-dark). */
+.top {
+  position: fixed; inset: 0 0 auto; z-index: 40; display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 36px var(--gutter) 22px; pointer-events: none; transition: color 0.3s, background-color 0.3s;
+  background: var(--surface-default);
+}
+.top.is-dark { background: var(--surface-inverse); }
+.top.is-hero { background: transparent; }
+.top > * { pointer-events: auto; }
+.top.is-dark, .side.is-dark { color: var(--text-inverse); }
+.logo { display: inline-flex; flex-direction: column; text-decoration: none; font-weight: var(--font-weight-semibold); font-size: 26px; line-height: 0.88; letter-spacing: -0.03em; }
+/* Avaekraanil on logo suurelt all vasakul, kerides läheb üles väikeseks (--p failist leht.js) */
+.top .logo { transform-origin: left top; transform: translateY(calc((1 - var(--p, 1)) * (100svh - 36px - 46px * 2.2 - 44px))) scale(calc(1 + (1 - var(--p, 1)) * 1.2)); }
+.top-right { display: flex; align-items: center; gap: var(--spacing-gap-xl); padding-top: 6px; }
+.lang { display: inline-flex; gap: var(--spacing-gap-md); font-size: 15px; font-weight: var(--font-weight-regular); }
+.lang[hidden] { display: none; }
+.lang button { opacity: 0.45; }
+.lang button[aria-pressed="true"] { opacity: 1; }
+.burger { width: 34px; height: 26px; display: grid; align-content: space-between; justify-items: end; }
+.burger i { display: block; height: 2px; background: currentColor; transition: transform 0.3s, width 0.3s, opacity 0.2s; }
+.burger i:nth-child(1) { width: 24px; } .burger i:nth-child(2) { width: 34px; } .burger i:nth-child(3) { width: 24px; justify-self: start; }
+.burger[aria-expanded="true"] i:nth-child(1) { width: 34px; transform: translateY(12px) rotate(45deg); }
+.burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] i:nth-child(3) { width: 34px; transform: translateY(-12px) rotate(-45deg); }
+
+/* Menüü: tume täisekraan, suured peened lingid */
+.menu {
+  position: fixed; inset: 0; z-index: 30; background: var(--surface-inverse); color: var(--text-inverse);
+  display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-gap-md); padding: 0 var(--gutter);
+}
+.menu[hidden] { display: none; }
+.menu a { font-size: var(--font-size-display); line-height: 1.1; text-decoration: none; width: fit-content; }
+.menu a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+/* Külgsilt: jaotise nimi püsti vasakus servas */
+.side {
+  position: fixed; left: calc(var(--gutter) * 0.42); top: 30vh; z-index: 35; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 14px; font-weight: var(--font-weight-regular); letter-spacing: 0.06em; transition: color 0.3s, opacity 0.3s;
+}
+/* Ruut sildi ees, sama keel mis kursoril */
+.side::before { content: ''; display: inline-block; width: 9px; height: 9px; background: currentColor; margin-inline-end: 12px; }
+
+/* „+“ märk */
+.plus { position: absolute; width: 11px; height: 11px; pointer-events: none; }
+.plus::before, .plus::after { content: ''; position: absolute; background: currentColor; }
+.plus::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.plus::after { top: 5px; left: 0; height: 1px; width: 11px; }
+
+/* Avaekraan */
+.hero { position: relative; overflow: hidden; min-height: 100svh; padding: clamp(150px, 21svh, 200px) var(--gutter) 0; }
+.hero h1 { font-size: var(--font-size-display); font-weight: var(--font-weight-display); line-height: 1.11; letter-spacing: -0.01em; max-width: 12.5em; text-wrap: balance; }
+.hero-sub { margin-top: clamp(28px, 5svh, 60px); font-size: var(--font-size-title); line-height: 1; }
+.js .hero h1, .js .hero-sub { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.js .hero-sub { transition-delay: 0.15s; }
+.js .is-in .hero h1, .js .is-in .hero-sub { opacity: 1; transform: none; }
+
+/* Avaekraani mäng „segadusest kord“ (js/kord.js): laiali ruudud, mille kursor paika lahendab */
+.play { position: absolute; right: 0; top: 96px; bottom: 0; z-index: 0; width: 47vw; }
+.play i { position: absolute; left: 0; top: 0; display: block; will-change: transform; }
+.hero h1, .hero-sub { position: relative; z-index: 1; pointer-events: none; }
+.hero h1 { max-width: min(12.5em, 44vw); }
+.js .play { opacity: 0; transition: opacity 1s ease 0.2s; }
+.js .is-in .play { opacity: 1; }
+
+/* Suur tekst: lõik on tuhm, kuni jõuab ekraani keskele */
+.copy { padding: clamp(96px, 18svh, 200px) var(--gutter) clamp(96px, 16svh, 180px); display: flex; flex-direction: column; gap: clamp(40px, 9svh, 110px); }
+.copy p { max-width: 17.5em; font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; transition: opacity 0.5s; }
+.copy b { font-weight: var(--font-weight-semibold); }
+.js .copy p { opacity: 0.28; }
+.js .copy p.is-on { opacity: 1; }
+
+/* Tööplokid: värviline plokk töö kohta, kerides jäävad üksteise peale */
+.blocks { padding: 0 0 clamp(64px, 12svh, 140px) var(--gutter); }
+.blocks-list { display: flex; flex-direction: column; gap: clamp(24px, 5svh, 56px); }
+.blk {
+  position: sticky; top: calc(118px + var(--i) * 12px); margin-left: var(--ml, 0);
+  height: min(68svh, 620px); min-height: 420px; overflow: hidden;
+  background: var(--bg); color: var(--fg); padding: clamp(24px, 4.2vw, 64px) clamp(20px, 4.2vw, 64px);
+}
+.blk:first-child { --ml: 25vw; }
+.blk { display: block; text-decoration: none; }
+.blk-title, .blk-tags { position: relative; z-index: 1; font-size: var(--font-size-title); line-height: 1.2; max-width: 22em; }
+.blk-title { font-weight: var(--font-weight-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.blk-img { position: absolute; right: clamp(20px, 4.2vw, 64px); bottom: 0; width: min(58%, 720px); aspect-ratio: 16 / 10; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); transform: translateY(calc(var(--y, 0) * 1px)); }
+.blk-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.blk-img.is-scroll { container-type: size; }
+.blk-img.is-scroll img { height: auto; object-fit: fill; animation: blk-scroll 30s ease-in-out infinite; }
+@keyframes blk-scroll { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(calc(-100% + 100cqh)); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .blk-img.is-scroll img { animation: none; } }
+.blk-arrow { position: absolute; left: clamp(20px, 4.2vw, 64px); bottom: clamp(24px, 4.2vw, 56px); width: 44px; height: 14px; }
+.blk-arrow::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1.5px; background: currentColor; }
+.blk-arrow::after { content: ''; position: absolute; right: 0; top: 1px; width: 11px; height: 11px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+
+/* Projektileht (too.html, js/too.js): pealkiri, värviline päiseplokk töö pildiga, andmed ja kirjeldus,
+   pildid, jooksev „Võta ühendust“, järgmise töö plokk */
+.p-head { position: relative; padding: clamp(150px, 21svh, 200px) var(--gutter) clamp(40px, 7svh, 72px); }
+.p-back { display: inline-block; margin-bottom: var(--spacing-gap-xl); font-size: 15px; font-weight: var(--font-weight-regular); text-decoration: none; }
+.p-back::before { content: ''; display: inline-block; width: 9px; height: 9px; background: currentColor; margin-right: 12px; }
+.p-back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.p-head h1 { font-size: var(--font-size-display); font-weight: var(--font-weight-display); line-height: 1.11; letter-spacing: -0.01em; }
+.p-tags { margin-top: var(--spacing-gap-lg); font-size: var(--font-size-title); line-height: 1.2; }
+.p-hero { margin-left: var(--gutter); background: var(--bg); padding: clamp(28px, 6vw, 96px) clamp(20px, 6vw, 96px); display: grid; place-items: center; overflow: hidden; }
+.p-hero img { width: min(100%, 1100px); max-height: 74svh; object-fit: contain; box-shadow: 0 30px 80px rgb(0 0 0 / 0.22); }
+.p-info { padding: clamp(64px, 12svh, 140px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--spacing-gap-xl) clamp(32px, 6vw, 96px); align-items: start; }
+.p-facts { display: grid; gap: var(--spacing-gap-xl); }
+.p-facts dt { font-size: 14px; font-weight: var(--font-weight-regular); color: var(--text-muted); margin-bottom: var(--spacing-gap-xs); }
+.p-facts dd { font-size: var(--font-size-md); line-height: 1.25; }
+.p-text { font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; }
+.p-lead { display: grid; gap: var(--spacing-gap-xl); justify-items: start; }
+.p-link { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border: 1px solid currentColor; font-size: var(--font-size-md); font-weight: var(--font-weight-regular); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.p-link::after { content: '↗'; }
+.p-link:hover { background: var(--text-default); color: var(--surface-default); }
+/* Töö lugu: pealkiri vasakul, tekst paremal, all pilt. Leid ja otsus kõrvuti, joon vahel. */
+.p-part { padding: 0 var(--gutter) clamp(64px, 12svh, 140px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--spacing-gap-xl) clamp(32px, 6vw, 96px); align-items: start; }
+.p-part h2 { font-size: var(--font-size-title); font-weight: var(--font-weight-regular); line-height: 1.2; }
+.p-part h2::before { content: ''; display: inline-block; width: 9px; height: 9px; background: currentColor; margin-right: 12px; vertical-align: 0.12em; }
+.p-body { display: grid; gap: var(--spacing-gap-lg); max-width: 46em; }
+.p-body > p { font-size: var(--font-size-md); line-height: 1.4; }
+.p-body > p:first-child { font-size: var(--font-size-title); line-height: 1.25; letter-spacing: -0.01em; }
+.p-pairs { list-style: none; margin: var(--spacing-gap-lg) 0 0; padding: 0; }
+.p-pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); padding: var(--spacing-gap-xl) 0; border-top: 1px solid var(--border-default, rgb(33 37 41 / 0.25)); }
+.p-pairs li:last-child { border-bottom: 1px solid var(--border-default, rgb(33 37 41 / 0.25)); }
+.p-pairs small { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: var(--spacing-gap-sm); }
+.p-pairs p { font-size: var(--font-size-md); line-height: 1.35; }
+.p-pairs div + div p { font-weight: var(--font-weight-regular); }
+.p-fig { grid-column: 1 / -1; margin: var(--spacing-gap-lg) 0 0; }
+.p-fig img { width: 100%; height: auto; display: block; }
+.p-fig video { width: 100%; height: auto; display: block; }
+.p-fig.is-tall img { width: min(100%, 720px); margin: 0 auto; }
+.p-fig figcaption { margin-top: var(--spacing-gap-md); font-size: 14px; color: var(--text-muted); }
+.p-gal { padding: 0 var(--gutter) clamp(64px, 12svh, 140px); display: grid; gap: clamp(20px, 3.4vw, 56px); }
+.p-gal img { width: 100%; height: auto; }
+.g-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3.4vw, 56px); align-items: start; }
+.p-gal img.g-one { width: min(100%, 720px); justify-self: center; }
+.p-call { display: block; text-decoration: none; }
+.p-next { position: relative; display: block; margin-left: var(--gutter); min-height: min(60svh, 560px); overflow: hidden; background: var(--bg); color: var(--fg); padding: clamp(24px, 4.2vw, 64px); text-decoration: none; }
+.p-next small { display: block; font-size: 14px; font-weight: var(--font-weight-regular); margin-bottom: var(--spacing-gap-md); }
+.p-next b { display: block; position: relative; z-index: 1; font-weight: var(--font-weight-display); font-size: var(--font-size-display); line-height: 1.1; letter-spacing: -0.01em; }
+.p-next span { display: block; position: relative; z-index: 1; margin-top: var(--spacing-gap-md); font-size: var(--font-size-title); }
+.p-next img { position: absolute; right: clamp(20px, 4.2vw, 64px); bottom: 0; width: min(46%, 620px); aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY(18%); }
+.p-next:hover img { transform: translateY(6%); }
+.p-end { height: clamp(64px, 12svh, 140px); }
+
+/* Jooksev rida */
+.marquee { overflow: hidden; padding: clamp(40px, 9svh, 110px) 0; }
+.marquee-track { display: flex; width: max-content; animation: jookse 38s linear infinite; }
+.marquee span { font-size: clamp(72px, 12.5vw, 180px); line-height: 1.1; letter-spacing: -0.02em; padding-right: 0.5em; white-space: nowrap; }
+@keyframes jookse { to { transform: translateX(-50%); } }
+
+/* Kõik tööd: nimekiri, hiire all tuleb pilt */
+.all { position: relative; padding: clamp(40px, 8svh, 100px) var(--gutter) clamp(96px, 16svh, 180px); }
+.all h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(32px, 6svh, 64px); }
+.all-list li { border-top: 1px solid var(--susi-500); transition: padding-left 0.3s; }
+.all-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--spacing-gap-xl); align-items: baseline; padding: 18px 0; text-decoration: none; }
+.all-list li:last-child { border-bottom: 1px solid var(--susi-500); }
+.all-list li:hover { padding-left: 16px; }
+.all-name { font-size: var(--font-size-title); line-height: 1.2; }
+.all-tags { font-size: var(--font-size-sm); color: var(--text-muted); }
+.all-peek { position: fixed; left: 0; top: 0; z-index: 20; width: 320px; aspect-ratio: 16 / 10; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.2s; transform: translate(var(--x, 0), var(--y, 0)); }
+.all-peek.is-on { opacity: 1; }
+.all-peek img { width: 100%; height: 100%; object-fit: cover; }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; padding: clamp(40px, 8svh, 100px) var(--gutter) clamp(96px, 16svh, 180px); }
+.about-img { aspect-ratio: 4 / 5; overflow: hidden; }
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-txt { display: flex; flex-direction: column; gap: 16px; max-width: 34em; }
+.about h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 16px; }
+.about p { font-size: var(--font-size-title); line-height: 1.35; }
+.about .about-lead { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -0.012em; margin-bottom: 16px; }
+.about-link { align-self: flex-start; margin-top: 16px; font-size: var(--font-size-title); }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about-img { aspect-ratio: 4 / 3; } }
+
+/* Kandiline kursor: täidetud ruut hiire all, raam tuleb järele.
+   Lingi peal raam pöördub teravikule, töö peal läheb suureks plussiga. Tumeda peal roosa (is-inv). */
+.has-cur, .has-cur * { cursor: none !important; }
+.cur { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; color: var(--susi-700); opacity: 0; transition: opacity 0.2s, color 0.2s; }
+.cur.is-on { opacity: 1; }
+.cur.is-inv { color: var(--roosa-500); }
+.cur i, .cur b { position: absolute; left: 0; top: 0; display: block; }
+.cur i { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: currentColor; transform: translate(var(--x, 0), var(--y, 0)); }
+.cur b { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 2px solid currentColor; transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--rot, 0deg)) scale(var(--s, 1)); transition: width 0.25s, height 0.25s, margin 0.25s, background-color 0.25s; }
+.cur b::before, .cur b::after { content: ''; position: absolute; left: 50%; top: 50%; background: currentColor; opacity: 0; transition: opacity 0.2s; }
+.cur b::before { width: 1.5px; height: 18px; margin: -9px 0 0 -0.75px; } .cur b::after { height: 1.5px; width: 18px; margin: -0.75px 0 0 -9px; }
+.cur.is-link { --rot: 45deg; }
+.cur.is-link i { opacity: 0; }
+.cur.is-link b { background: color-mix(in srgb, currentColor 14%, transparent); }
+.cur.is-work b { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+.cur.is-work b::before, .cur.is-work b::after { opacity: 1; }
+.cur.is-work i { opacity: 0; }
+.cur.is-art b { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+.cur.is-down { --s: 0.8; }
+
+/* Jalus */
+.foot { background: var(--surface-inverse); color: var(--text-inverse); padding: clamp(96px, 18svh, 200px) var(--gutter) 48px; }
+.foot h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; }
+.foot-mail { display: inline-block; margin-top: var(--spacing-gap-xl); font-size: var(--font-size-title); text-decoration-thickness: 1px; text-underline-offset: 0.16em; overflow-wrap: anywhere; }
+.foot-row { margin-top: clamp(96px, 18svh, 200px); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-gap-xl); flex-wrap: wrap; }
+.logo-foot { font-size: 40px; }
+.foot-links { display: flex; gap: var(--spacing-gap-xl); }
+.foot-links a { text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.foot-note { color: var(--text-inverse-muted); font-size: 15px; }
+
+@media (max-width: 900px) {
+  :root { --gutter: 20px; }
+  .top { padding-top: 20px; padding-bottom: 14px; }
+  .logo { font-size: 22px; }
+  .top .logo { transform: translateY(calc((1 - var(--p, 1)) * (100svh - 20px - 39px * 1.8 - 28px))) scale(calc(1 + (1 - var(--p, 1)) * 0.8)); }
+  .top-right { gap: var(--space-md); padding-top: 2px; }
+  .side { display: none; }
+  .hero { padding-top: 130px; }
+  .hero { min-height: 100svh; }
+  .hero h1 { max-width: none; }
+  .play { top: auto; bottom: 20svh; width: 100%; height: 38svh; }
+  .hero .plus + .plus { display: none; }
+  .blocks { padding-left: 0; }
+  .blk { top: calc(84px + var(--i) * 8px); height: auto; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; gap: 2px; }
+  .blk:first-child { --ml: 0; }
+  .blk-img { position: relative; right: auto; width: 100%; margin-top: 28px; transform: none; }
+  .blk-arrow { display: none; }
+  .all-list a { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
+  .all-peek { display: none; }
+  .p-head { padding-top: 120px; }
+  .p-hero, .p-next { margin-left: 0; }
+  .p-info { grid-template-columns: 1fr; }
+  .p-part { grid-template-columns: 1fr; }
+  .p-pairs li { grid-template-columns: 1fr; gap: var(--spacing-gap-lg); }
+  .g-pair { grid-template-columns: 1fr; }
+  .p-next { min-height: 0; padding-bottom: 0; }
+  .p-next img { position: relative; right: auto; width: 100%; margin-top: 28px; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .hero h1, .js .hero-sub { opacity: 1; transform: none; transition: none; }
+  .js .copy p { opacity: 1; }
+  .marquee-track { animation: none; }
+  .js .play { opacity: 1; transition: none; }
+  .blk-img { transform: none; }
+  .top .logo { transition: none; }
+}
