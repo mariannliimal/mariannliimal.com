@@ -1,39 +1,10 @@
 /* Tööde andmed, koostatud failist v3/js/andmed.js (koduleht/ehita.mjs). Ära muuda siin. */
 window.WORKS = [
  {
-  "img": "saaristo",
-  "title": "Saaristo.online",
-  "bg": "#FAAA6B",
-  "fg": "#121212",
-  "esil": 1,
-  "tags": [
-   "UX/UI, bränd ja logo, mobiilirakendus",
-   "UX/UI, brand and logo, mobile app"
-  ],
-  "meta": [
-   "Kilokode OY, Soome, 2025 kuni praegu",
-   "Kilokode OY, Finland, 2025 to present"
-  ],
-  "role": [
-   "Disainijuht: UX/UI, bränd ja logo",
-   "Design lead: UX/UI, brand and logo"
-  ],
-  "text": [
-   "Merenduse rakendus veebile, iOS-ile ja Androidile, kus purjetajad leiavad ja broneerivad sadamateenuseid. Tegin ka brändi ja logo. Juhin disaini ja töötan koos välise arendusmeeskonnaga.",
-   "A boating app for web, iOS and Android where sailors find and book harbour services. I also created the brand and the logo. I lead the design and work with an external development team."
-  ],
-  "more": [
-   [
-    "saaristo-2",
-    0
-   ]
-  ]
- },
- {
   "img": "tikirent",
   "title": "Tikirent, Kabi, Alexela",
-  "bg": "#24709B",
-  "fg": "#FFFFFF",
+  "bg": "#D9DBDE",
+  "fg": "#121212",
   "esil": 1,
   "tags": [
    "UX/UI, disainisüsteem, mobiilirakendus",
@@ -321,6 +292,35 @@ window.WORKS = [
      "The screen states the bank's reason and offers one action, with Apple Pay, Google Pay or another card as a fallback."
     ]
    }
+  ]
+ },
+ {
+  "img": "saaristo",
+  "title": "Saaristo.online",
+  "bg": "#FAAA6B",
+  "fg": "#121212",
+  "esil": 1,
+  "tags": [
+   "UX/UI, bränd ja logo, mobiilirakendus",
+   "UX/UI, brand and logo, mobile app"
+  ],
+  "meta": [
+   "Kilokode OY, Soome, 2025 kuni praegu",
+   "Kilokode OY, Finland, 2025 to present"
+  ],
+  "role": [
+   "Disainijuht: UX/UI, bränd ja logo",
+   "Design lead: UX/UI, brand and logo"
+  ],
+  "text": [
+   "Merenduse rakendus veebile, iOS-ile ja Androidile, kus purjetajad leiavad ja broneerivad sadamateenuseid. Tegin ka brändi ja logo. Juhin disaini ja töötan koos välise arendusmeeskonnaga.",
+   "A boating app for web, iOS and Android where sailors find and book harbour services. I also created the brand and the logo. I lead the design and work with an external development team."
+  ],
+  "more": [
+   [
+    "saaristo-2",
+    0
+   ]
   ]
  },
  {
@@ -787,7 +787,8 @@ window.WORKS = [
     "suvi-4",
     0
    ]
-  ]
+  ],
+  "esil": 1
  },
  {
   "img": "viisplus",
