@@ -213,6 +213,8 @@ ul { list-style: none; }
 .all-peek { position: fixed; left: 0; top: 0; z-index: 20; width: 320px; aspect-ratio: 16 / 10; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.2s; transform: translate(var(--x, 0), var(--y, 0)); }
 .all-peek.is-on { opacity: 1; }
 .all-peek img { width: 100%; height: 100%; object-fit: cover; }
+/* Pilt nimekirjas ainult hiirega, ka kitsas aknas */
+@media (hover: none), (pointer: coarse) { .all-peek { display: none; } }
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; padding: clamp(40px, 8svh, 100px) var(--gutter) clamp(96px, 16svh, 180px); }
 .about-img { aspect-ratio: 4 / 5; overflow: hidden; }
 .about-img img { width: 100%; height: 100%; object-fit: cover; }
@@ -272,7 +274,6 @@ ul { list-style: none; }
   .blk-img { position: relative; right: auto; width: 100%; margin-top: 28px; transform: none; }
   .blk-arrow { display: none; }
   .all-list a { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
-  .all-peek { display: none; }
   .p-head { padding-top: 120px; }
   .p-hero, .p-next { margin-left: 0; }
   .p-info { grid-template-columns: 1fr; }
