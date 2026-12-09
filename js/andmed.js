@@ -297,8 +297,8 @@ window.WORKS = [
  {
   "img": "saaristo",
   "title": "Saaristo.online",
-  "bg": "#FAAA6B",
-  "fg": "#121212",
+  "bg": "#1E3350",
+  "fg": "#FFFFFF",
   "esil": 1,
   "tags": [
    "UX/UI, bränd ja logo, mobiilirakendus",
