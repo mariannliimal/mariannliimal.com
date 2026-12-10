@@ -1085,18 +1085,18 @@ window.WORKS = [
  {
   "img": "maalid",
   "title": [
-   "Maalid",
-   "Paintings"
+   "Maalid, joonistused ja seinakollaažid",
+   "Paintings, drawings and wall collages"
   ],
   "bg": "#DBD5CB",
   "fg": "#121212",
   "tags": [
-   "Kõrvalprojekt, maal",
-   "Side project, painting"
+   "Kõrvalprojekt, maal, joonistus, seinakunst",
+   "Side project, painting, drawing, wall art"
   ],
   "meta": [
-   "Abstraktsed maastikud",
-   "Abstract landscapes"
+   "Abstraktsed maastikud, süsi ja pastell, seinakunst",
+   "Abstract landscapes, charcoal and pastel, wall art"
   ],
   "more": [
    [
@@ -1106,60 +1106,22 @@ window.WORKS = [
    [
     "maalid-3",
     1
-   ]
-  ]
- },
- {
-  "img": "joonistused",
-  "title": [
-   "Joonistused",
-   "Drawings"
-  ],
-  "bg": "#CABFAD",
-  "fg": "#121212",
-  "tags": [
-   "Kõrvalprojekt, süsi ja pastell",
-   "Side project, charcoal and pastel"
-  ],
-  "meta": [
-   "Süsi ja pastell",
-   "Charcoal and pastel"
-  ],
-  "more": [
+   ],
+   [
+    "joonistused",
+    1
+   ],
    [
     "joonistused-2",
     1
    ],
    [
-    "joonistused-3",
+    "joonistused-4",
     1
    ],
    [
-    "joonistused-4",
+    "plakatid",
     1
-   ]
-  ]
- },
- {
-  "img": "plakatid",
-  "title": [
-   "Plakatid ja joonistused",
-   "Posters and drawings"
-  ],
-  "bg": "#38373D",
-  "fg": "#FFFFFF",
-  "tags": [
-   "Kõrvalprojekt, seinakunst",
-   "Side project, wall art"
-  ],
-  "meta": [
-   "Seinakunst",
-   "Wall art"
-  ],
-  "more": [
-   [
-    "plakatid-2",
-    0
    ],
    [
     "plakatid-3",
@@ -1168,6 +1130,10 @@ window.WORKS = [
    [
     "plakatid-4",
     1
+   ],
+   [
+    "plakatid-2",
+    0
    ],
    [
     "plakatid-5",
