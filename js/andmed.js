@@ -991,6 +991,98 @@ window.WORKS = [
   ]
  },
  {
+  "img": "lelee",
+  "title": "Lelee",
+  "bg": "#F3E077",
+  "fg": "#121212",
+  "tags": [
+   "Bränding, logo",
+   "Branding, logo"
+  ],
+  "meta": [
+   "Logo",
+   "Logo"
+  ],
+  "more": [
+   [
+    "lelee-2",
+    0
+   ]
+  ]
+ },
+ {
+  "img": "gnir",
+  "title": "GNIR",
+  "bg": "#F4E8EA",
+  "fg": "#121212",
+  "tags": [
+   "Bränding, logo",
+   "Branding, logo"
+  ],
+  "meta": [
+   "Logo",
+   "Logo"
+  ],
+  "more": [
+   [
+    "gnir-2",
+    0
+   ],
+   [
+    "gnir-4",
+    0
+   ],
+   [
+    "gnir-3",
+    1
+   ]
+  ]
+ },
+ {
+  "img": "laoabi",
+  "title": "Laoabi",
+  "bg": "#CBCBCB",
+  "fg": "#121212",
+  "tags": [
+   "Bränding, logo",
+   "Branding, logo"
+  ],
+  "meta": [
+   "Logo",
+   "Logo"
+  ],
+  "more": [
+   [
+    "laoabi-2",
+    1
+   ],
+   [
+    "laoabi-3",
+    1
+   ]
+  ]
+ },
+ {
+  "img": "remko",
+  "title": "Remko",
+  "bg": "#A2C1C4",
+  "fg": "#121212",
+  "tags": [
+   "Bränding, logo",
+   "Branding, logo"
+  ],
+  "meta": [
+   "Logo, metallitöökoda ja autotöökoda",
+   "Logo, metal workshop and car workshop"
+  ],
+  "more": [
+   [
+    "remko-2",
+    0
+   ]
+  ]
+ },
+ {
   "img": "maalid",
   "title": [
    "Maalid",
@@ -1040,6 +1132,57 @@ window.WORKS = [
    ],
    [
     "joonistused-3",
+    1
+   ],
+   [
+    "joonistused-4",
+    1
+   ]
+  ]
+ },
+ {
+  "img": "plakatid",
+  "title": [
+   "Plakatid ja joonistused",
+   "Posters and drawings"
+  ],
+  "bg": "#38373D",
+  "fg": "#FFFFFF",
+  "tags": [
+   "Kõrvalprojekt, seinakunst",
+   "Side project, wall art"
+  ],
+  "meta": [
+   "Seinakunst",
+   "Wall art"
+  ],
+  "more": [
+   [
+    "plakatid-2",
+    0
+   ],
+   [
+    "plakatid-3",
+    1
+   ],
+   [
+    "plakatid-4",
+    1
+   ],
+   [
+    "plakatid-5",
+    0
+   ],
+   [
+    "plakatid-6",
+    0
+   ],
+   [
+    "plakatid-8",
+    0
+   ],
+   [
+    "plakatid-7",
     1
    ]
   ]
