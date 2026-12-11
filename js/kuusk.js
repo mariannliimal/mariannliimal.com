@@ -39,12 +39,13 @@
   function build() {
     const b = box.getBoundingClientRect();
     W = b.width; H = b.height;
-    const all = greet.getBoundingClientRect().height + 32, top = 8, boxH = Math.max(120, H - top - all);
-    s = Math.min(W * 0.98 / BW, boxH / BH);
-    ox = W / 2 - (BX + BW / 2) * s; oy = top + boxH / 2 - (BY + BH / 2) * s;
+    /* Tipu täht ulatub kuusest 120 ühikut kõrgemale, sellele jääb ruum üles */
+    const TAHT = 120, all = greet.getBoundingClientRect().height + 32, boxH = Math.max(120, H - 16 - all);
+    s = Math.min(W * 0.98 / BW, boxH / (BH + TAHT));
+    ox = W / 2 - (BX + BW / 2) * s; oy = 16 + (boxH - (BH + TAHT) * s) / 2 + TAHT * s - BY * s;
     greet.style.top = (oy + (BY + BH) * s + 16).toFixed(0) + 'px';
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = `<defs><radialGradient id="kuusk-valgus"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="play-valgus" cx="${W / 2}" cy="${oy + (BY + BH * 0.52) * s}" rx="${BW * s * 0.72}" ry="${BH * s * 0.62}" fill="url(#kuusk-valgus)"/>`;
+    svg.innerHTML = `<defs><radialGradient id="kuusk-valgus"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="play-valgus" cx="${W / 2}" cy="${oy + (BY + BH * 0.52) * s}" rx="${BW * s * 0.64}" ry="${BH * s * 0.56}" fill="url(#kuusk-valgus)"/>`;
     const old = pieces; pieces = [];
     TRI.forEach((t, i) => {
       const p = t.slice(1), mx = (p[0] + p[2] + p[4]) / 3, my = (p[1] + p[3] + p[5]) / 3;
