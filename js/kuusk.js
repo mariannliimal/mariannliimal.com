@@ -39,10 +39,10 @@
   function build() {
     const b = box.getBoundingClientRect();
     W = b.width; H = b.height;
-    const all = greet.getBoundingClientRect().height + 48, top = 24, boxH = Math.max(120, H - top - all);
-    s = Math.min(W * 0.8 / BW, boxH / BH);
+    const all = greet.getBoundingClientRect().height + 32, top = 8, boxH = Math.max(120, H - top - all);
+    s = Math.min(W * 0.98 / BW, boxH / BH);
     ox = W / 2 - (BX + BW / 2) * s; oy = top + boxH / 2 - (BY + BH / 2) * s;
-    greet.style.top = (oy + (BY + BH) * s + 24).toFixed(0) + 'px';
+    greet.style.top = (oy + (BY + BH) * s + 16).toFixed(0) + 'px';
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = `<defs><radialGradient id="kuusk-valgus"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="play-valgus" cx="${W / 2}" cy="${oy + (BY + BH * 0.52) * s}" rx="${BW * s * 0.72}" ry="${BH * s * 0.62}" fill="url(#kuusk-valgus)"/>`;
     const old = pieces; pieces = [];
@@ -171,14 +171,16 @@
   cv.className = 'lumi'; cv.setAttribute('aria-hidden', 'true');
   document.body.append(cv);
   const cx = cv.getContext('2d'), rnd = (a, b) => a + Math.random() * (b - a);
-  let W = 0, H = 0, snow = [], prev = 0, running = false;
+  let W = 0, H = 0, snow = [], prev = 0, running = false, alpha = 1;
+  /* Alla kerides hajub lumi ära, et see tööde vaatamist ei segaks */
+  const fade = () => { alpha = Math.max(0, 1 - scrollY / (innerHeight * 0.7)); cv.style.opacity = alpha.toFixed(2); start(); };
   function size() {
     const d = Math.min(2, devicePixelRatio || 1);
     W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
     snow = Array.from({ length: Math.round(Math.min(90, W * H / 13000)) }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(1.5, 4.5), v: rnd(14, 40), w: rnd(0, 6.28), a: rnd(0.55, 1) }));
   }
   function frame(now) {
-    if (document.hidden) { running = false; return; }
+    if (document.hidden || alpha <= 0) { running = false; return; }
     const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
     cx.clearRect(0, 0, W, H); cx.fillStyle = '#FFFFFF';
     snow.forEach(p => {
@@ -187,8 +189,9 @@
     });
     requestAnimationFrame(frame);
   }
-  const start = () => { if (!running && !document.hidden) { running = true; prev = 0; requestAnimationFrame(frame); } };
+  function start() { if (!running && !document.hidden && alpha > 0) { running = true; prev = 0; requestAnimationFrame(frame); } }
   document.addEventListener('visibilitychange', start);
+  addEventListener('scroll', fade, { passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
-  size(); start();
+  size(); fade();
 })();

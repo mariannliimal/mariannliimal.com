@@ -109,7 +109,7 @@ ul { list-style: none; }
 .js .is-in .hero h1, .js .is-in .hero-sub { opacity: 1; transform: none; }
 
 /* Avaekraani mäng „segadusest kord“ (js/kord.js): laiali ruudud, mille kursor paika lahendab */
-.play { position: absolute; right: 0; top: 96px; bottom: 0; z-index: 0; width: 47vw; }
+.play { position: absolute; right: 0; top: 80px; bottom: 0; z-index: 0; width: 50vw; }
 .play i { position: absolute; left: 0; top: 0; display: block; will-change: transform; }
 /* Jõulukuusk avaekraanil (js/kuusk.js), sama mis kaardil /joulud */
 .lumi { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
@@ -284,7 +284,7 @@ ul { list-style: none; }
   .hero { padding-top: 130px; }
   .hero { min-height: 100svh; }
   .hero h1 { max-width: none; }
-  .play { top: auto; bottom: 20svh; width: 100%; height: 38svh; }
+  .play { top: auto; bottom: 17svh; width: 100%; height: 44svh; }
   .hero .plus + .plus { display: none; }
   .blocks { padding-left: 0; }
   .blk { top: calc(84px + var(--i) * 8px); height: auto; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; gap: 2px; }
