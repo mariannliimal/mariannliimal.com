@@ -3,7 +3,7 @@
 
 (() => {
   const WORKS = window.WORKS || [];
-  const slug = new URLSearchParams(location.search).get('t');
+  const slug = (window.TOO_SLUG || new URLSearchParams(location.search).get('t'));
   const i = WORKS.findIndex(w => w.img === slug);
   if (i < 0) { location.replace('index.html#tood'); return; }
   const w = WORKS[i], next = WORKS[(i + 1) % WORKS.length];
