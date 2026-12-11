@@ -111,6 +111,24 @@ ul { list-style: none; }
 /* Avaekraani mäng „segadusest kord“ (js/kord.js): laiali ruudud, mille kursor paika lahendab */
 .play { position: absolute; right: 0; top: 96px; bottom: 0; z-index: 0; width: 47vw; }
 .play i { position: absolute; left: 0; top: 0; display: block; will-change: transform; }
+/* Jõulukuusk avaekraanil (js/kuusk.js), sama mis kaardil /joulud */
+.lumi { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
+.play svg, .play canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.play canvas { pointer-events: none; }
+.play polygon { will-change: transform; transition: fill-opacity 0.9s; }
+.play polygon.is-lit { fill-opacity: 0.95; transition-duration: 0.15s; }
+.play-valgus { opacity: 0; transition: opacity 1.6s; }
+.play.is-done .play-valgus { opacity: 1; }
+.play-ehe { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.play-ehe.is-sara { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); }
+.play.is-done .play-ehe { animation: ehe-sisse 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) calc(var(--i) * 60ms + 100ms) both, ehe-ruut var(--d) ease-in-out calc(var(--i) * 60ms + 800ms) infinite; }
+.play.is-done .play-ehe.is-sara { animation-name: ehe-sisse, ehe-sade; }
+@keyframes ehe-sisse { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1); } }
+@keyframes ehe-sade { 0%, 100% { transform: scale(1); } 45%, 55% { transform: scale(0.35) rotate(45deg); } }
+@keyframes ehe-ruut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5) rotate(90deg); } }
+.play-greet { position: absolute; left: 16px; right: 16px; text-align: center; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.2; font-weight: 300; text-wrap: balance; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 0.8s 0.5s, transform 0.8s 0.5s; }
+.play.is-done .play-greet { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .play.is-done .play-ehe { animation: none; transform: none; } .play-greet, .play-valgus { transition: none; } }
 .hero h1, .hero-sub { position: relative; z-index: 1; pointer-events: none; }
 .hero h1 { max-width: min(12.5em, 44vw); }
 .js .play { opacity: 0; transition: opacity 1s ease 0.2s; }
