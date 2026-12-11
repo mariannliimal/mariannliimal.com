@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7BFB4">
+<meta property="og:title" content="Soovin teile rahulikku jõuluaega">
+<meta property="og:image" content="https://mariannliimal.com/joulud/meil/joulukaart-et.png">
+<meta property="og:url" content="https://mariannliimal.com/joulud/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Rahulikku jõuluaega - Mariann Liimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..500&display=swap" rel="stylesheet">
+<style>
+/* Jõulukaart. Kuusk on Marianni varasem kujundus (Figma nHsEMmkpSBfTTPAGg4sFjJ, sõlm 24:16432),
+   värvid ja kiri tema lehelt mariannliimal.com. Tokenid Brand → Alias → Mapped. */
+:root {
+  /* Brand */
+  --roosa-500: #F7BFB4; --susi-700: #212529; --susi-900: #121212; --valge: #FFFFFF;
+  --roheline-500: #249E65; --kuusk-900: #375900; --kuusk-700: #65A317; --kuusk-600: #7A8C0D; --kuusk-500: #A3BC0C; --kuusk-300: #AAD500; --oranz-500: #F26A1B; --oranz-300: #FAAA6B; --sinine-700: #01308C;
+  /* Alias */
+  --pind: var(--roosa-500); --tekst: var(--susi-700);
+  --vahe-1: 4px; --vahe-2: 8px; --vahe-3: 12px; --vahe-4: 16px; --vahe-5: 32px; --vahe-6: 64px;
+  /* Mapped */
+  --kaart-pind: var(--pind); --kaart-tekst: var(--tekst);
+  --kuusk-tume: var(--kuusk-900); --kuusk-roheline: var(--kuusk-700); --kuusk-oliiv: var(--kuusk-600); --kuusk-hele: var(--kuusk-500); --kuusk-ere: var(--kuusk-300);
+  --ehe-sara: var(--valge); --ehe-soe: var(--oranz-300); --ehe-ere: var(--oranz-500);
+  --serv: var(--vahe-5);
+}
+@media (max-width: 700px) { :root { --serv: var(--vahe-4); } }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/1.4 'Albert Sans', system-ui, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+.stage { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage polygon { will-change: transform; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.stage polygon { transition: fill-opacity 0.9s; }
+.stage polygon.is-lit { fill-opacity: 0.95; transition-duration: 0.15s; }
+/* Ehted: valged neljaharulised sädemed ja soojad ruudud, mis vilguvad kumbki omas rütmis */
+.ehe { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.ehe.is-sara { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); }
+.is-done .ehe { animation: ehe-sisse 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4) calc(var(--i) * 60ms + 100ms) both, ehe-ruut var(--d) ease-in-out calc(var(--i) * 60ms + 800ms) infinite; }
+.is-done .ehe.is-sara { animation-name: ehe-sisse, ehe-sade; }
+@keyframes ehe-sisse { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1); } }
+@keyframes ehe-sade { 0%, 100% { transform: scale(1); } 45% { transform: scale(0.35) rotate(45deg); } 55% { transform: scale(0.35) rotate(45deg); } }
+@keyframes ehe-ruut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5) rotate(90deg); } }
+.is-still .ehe, .is-still.is-done .ehe { animation: none; transform: none; }
+
+.foot { position: fixed; left: var(--serv); right: var(--serv); bottom: var(--serv); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: var(--vahe-4); text-align: center; pointer-events: none; }
+.name { pointer-events: auto; color: inherit; text-decoration: none; font-size: 16px; line-height: 20px; font-weight: 400; }
+.greet { font-weight: 300; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.greet span { display: inline-block; opacity: 0; transform: translateY(0.4em); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 90ms + 500ms); }
+.is-done .greet span { opacity: 1; transform: none; }
+.again { position: fixed; right: var(--serv); bottom: var(--serv); z-index: 2; appearance: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 20px; padding: var(--vahe-1) 0; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.6s 1.6s, visibility 0s 1.6s; }
+.is-done .again { opacity: 1; visibility: visible; }
+.again:focus-visible, .name:focus-visible { outline: 2px solid var(--susi-900); outline-offset: var(--vahe-1); }
+.is-still .again { display: none; }
+.is-still .greet span { transition: none; }
+@media (max-width: 700px) { .greet { font-size: clamp(32px, 9.6vw, 44px); } .foot { bottom: calc(var(--serv) + 40px); } }
+.valgus { opacity: 0; transition: opacity 1.6s; }
+.is-done .valgus { opacity: 1; }
+.is-still .valgus { transition: none; }
+
+/* Kandiline kursor nagu portfoolios */
+.cur { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; color: var(--susi-700); opacity: 0; transition: opacity 0.2s; }
+.cur.is-on { opacity: 1; }
+.cur i, .cur b { position: absolute; left: 0; top: 0; display: block; }
+.cur i { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: currentColor; transform: translate(var(--x, 0), var(--y, 0)); }
+.cur b { width: 96px; height: 96px; margin: -48px 0 0 -48px; border: 2px solid currentColor; transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--rot, 0deg)) scale(var(--s, 1)); transition: width 0.25s, height 0.25s, margin 0.25s, background-color 0.25s; }
+.cur.is-link { --rot: 45deg; }
+.cur.is-link i { opacity: 0; }
+.cur.is-link b { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.cur.is-down { --s: 0.8; }
+.has-cur, .has-cur * { cursor: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .greet span, .again { transition: none; } .ehe, .is-done .ehe { animation: none; transform: none; } }
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><svg></svg><canvas></canvas></div>
+<div class="foot">
+  <p class="greet" data-et="Soovin teile rahulikku jõuluaega" data-en="Wishing you a peaceful Christmas season"></p>
+  <a class="name" href="https://mariannliimal.com">Mariann Liimal</a>
+</div>
+<button class="again" type="button" data-et="Uuesti" data-en="Again"></button>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const en = q.get('lang') === 'en';
+  const still = q.has('pilt');                       /* ?pilt=1: valmis kuusk e-kirja pildi jaoks */
+  const kaader = q.has('kaader') ? +q.get('kaader') : null;   /* ?kaader=0…1: üks kaader GIF-i jaoks */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  if (en) { root.lang = 'en'; document.title = 'A peaceful Christmas season - Mariann Liimal'; }
+  if (still || kaader !== null) root.classList.add('is-still');
+
+  /* Tekst: iga sõna eraldi, et tervitus tuleks sõnahaaval */
+  const greet = document.querySelector('.greet');
+  const txt = greet.dataset[en ? 'en' : 'et'];
+  greet.setAttribute('aria-label', txt);
+  greet.innerHTML = txt.split(' ').map((w, i) => `<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+  const again = document.querySelector('.again');
+  again.textContent = again.dataset[en ? 'en' : 'et'];
+
+  /* Kuuse kolmnurgad Figmast (raami 1754 × 2480 koordinaadid). Toon: t tume, r roheline, o oliiv, h hele, e ere */
+  const TRI = [
+    ['h',845,532,806,814,618,707], ['h',826,369,1109,642,900,742], ['o',794,486,1173,929,921,1051],
+    ['r',950,1082,542,837,849,599], ['t',871,262,1069,744,676,803], ['r',759,1011,925,1436,391,1582],
+    ['r',902,1262,663,1548,1220,1836], ['r',1194,1173,888,864,1043,729], ['h',1126,1115,519,1024,949,682],
+    ['r',1341,1159,517,1405,764,789], ['h',870,590,1234,864,920,1069], ['t',699,865,1482,1374,1060,1478],
+    ['e',970,993,1477,1526,1036,1650], ['e',843,939,472,1150,735,1398], ['t',808,934,734,1367,383,1330],
+    ['r',1257,1207,1003,1532,734,1289], ['r',1118,1165,1221,1845,673,1282], ['t',986,1443,678,1860,563,1512],
+    ['r',1333,1842,570,1712,1087,1498], ['t',1214,1923,1121,1350,1517,1739], ['t',1625,1984,416,1893,1363,1783],
+    ['t',1349,1958,129,1958,903,1576], ['e',568,1915,230,1755,763,1480], ['t',1017,2014,708,2023,878,1649],
+    ['r',589,1259,575,1759,301,1551], ['r',411,1424,817,1347,667,1679]
+  ];
+  /* Ehted: Figmas punased ja roosad ringid. Siin suured on valged sädemed, väikesed soojad ruudud, tipus täht */
+  const EHE = [[771,635,1],[1339,1873,1],[1062,922,1],[462,1873,1],[640,1615,1],[687,1157,1],[992,1445,1],
+               [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[871,262,2]];
+  /* Toonid ja läbipaistvus nagu Figmas */
+  const TOON = { t: ['--kuusk-tume', 0.6], r: ['--kuusk-roheline', 0.6], o: ['--kuusk-oliiv', 0.43], h: ['--kuusk-hele', 0.6], e: ['--kuusk-ere', 0.6] };
+  const BX = 129, BY = 262, BW = 1496, BH = 1761;   /* kuuse piirid raamis */
+
+  const stage = document.querySelector('.stage'), svg = stage.querySelector('svg');
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 12;
+  const rand = () => { if (kaader === null) return Math.random(); seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const rnd = (a, b) => a + rand() * (b - a);
+  let W = 0, H = 0, s = 1, ox = 0, oy = 0, pieces = [], ehted;
+
+  function build() {
+    W = innerWidth; H = innerHeight;
+    const wide = W > 700;
+    /* Kuusk seisab keskel, tervitus ja nimi selle all */
+    const footH = document.querySelector('.foot').getBoundingClientRect().height + (wide ? 32 : 56);
+    const top = wide ? 48 : 40, boxW = wide ? W * 0.6 : W - 32, boxH = Math.max(160, H - top - footH - 32);
+    s = Math.min(boxW / BW, boxH / BH);
+    ox = W / 2 - (BX + BW / 2) * s;
+    oy = top + boxH / 2 - (BY + BH / 2) * s;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = `<defs><radialGradient id="valgus"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse class="valgus" cx="${W / 2}" cy="${oy + (BY + BH * 0.52) * s}" rx="${BW * s * 0.72}" ry="${BH * s * 0.62}" fill="url(#valgus)"/>`;
+    const old = pieces; pieces = [];
+    TRI.forEach((t, i) => {
+      const p = t.slice(1), cx = (p[0] + p[2] + p[4]) / 3, cy = (p[1] + p[3] + p[5]) / 3;
+      const el = document.createElementNS(NS, 'polygon');
+      el.setAttribute('points', p.map((v, j) => ((v - (j % 2 ? cy : cx)) * s).toFixed(1)).join(' '));
+      el.setAttribute('fill', `var(${TOON[t[0]][0]})`); el.setAttribute('fill-opacity', TOON[t[0]][1]);
+      svg.append(el);
+      const pc = { el, gx: ox + cx * s, gy: oy + cy * s, k: old[i] ? old[i].k : 0, to: old[i] ? old[i].to : 0 };
+      scatter(pc); pieces.push(pc);
+    });
+    ehted = document.createElementNS(NS, 'g');
+    EHE.forEach((e, i) => {
+      const x = ox + e[0] * s, y = oy + e[1] * s, k = s * (wide ? 1 : 1.25);
+      const el = document.createElementNS(NS, 'path');
+      if (e[2]) {   /* säde: neljaharuline täht, tipus suurem */
+        const r = (e[2] === 2 ? 110 : 62) * k, n = r * 0.2;
+        el.setAttribute('d', `M${x} ${y - r}L${x + n} ${y - n}L${x + r} ${y}L${x + n} ${y + n}L${x} ${y + r}L${x - n} ${y + n}L${x - r} ${y}L${x - n} ${y - n}Z`);
+        el.setAttribute('class', 'ehe is-sara'); el.setAttribute('fill', 'var(--ehe-sara)');
+      } else {
+        const r = 30 * k;
+        el.setAttribute('d', `M${x - r} ${y - r}h${2 * r}v${2 * r}h${-2 * r}Z`);
+        el.setAttribute('class', 'ehe'); el.setAttribute('fill', `var(${i % 2 ? '--ehe-soe' : '--ehe-ere'})`);
+      }
+      el.style.setProperty('--i', i); el.style.setProperty('--d', (1.6 + ((i * 7) % 5) * 0.35).toFixed(2) + 's');
+      ehted.append(el);
+    });
+    svg.append(ehted);
+    paint();
+  }
+  function scatter(pc) {
+    pc.sx = rnd(W * 0.06, W * 0.94); pc.sy = rnd(H * 0.08, H * 0.92);
+    pc.sr = rnd(-140, 140); pc.ss = rnd(0.45, 1);
+  }
+  const ease = k => k * k * (3 - 2 * k);
+  function paint() {
+    pieces.forEach(pc => {
+      const e = ease(pc.k);
+      pc.x = pc.sx + (pc.gx - pc.sx) * e; pc.y = pc.sy + (pc.gy - pc.sy) * e;
+      pc.el.setAttribute('transform', `translate(${pc.x.toFixed(1)} ${pc.y.toFixed(1)}) rotate(${((1 - e) * pc.sr).toFixed(1)}) scale(${(pc.ss + (1 - pc.ss) * e).toFixed(3)})`);
+    });
+  }
+
+  /* Pidu: kui kuusk on koos, lendavad konfetid ja hakkab sadama ruudulist lund */
+  const cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
+  const VARV = ['#FFFFFF', '#F26A1B', '#249E65', '#01308C', '#FAAA6B', '#121212', '#FFFFFF'];
+  let bits = [], snow = [], snowK = 0;
+  function sizeCanvas() {
+    const d = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    snow = Array.from({ length: Math.round(Math.min(70, W * H / 14000)) }, () => ({ x: rnd(0, W), y: rnd(0, H), r: rnd(1.5, 4.5), v: rnd(12, 34), w: rnd(0, 6.28), a: rnd(0.5, 1) }));
+  }
+  function burst(x, y, n, force) {
+    for (let i = 0; i < n; i++) {
+      const a = rnd(-Math.PI, 0) * 1.15 + 0.24, v = rnd(0.35, 1) * force;
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - force * 0.25, r: rnd(4, 11), rot: rnd(0, 6.28), vr: rnd(-7, 7), c: VARV[Math.floor(rand() * VARV.length)], tri: rand() < 0.45, life: rnd(1.8, 3.2), t: 0 });
+    }
+  }
+  function party() {
+    const tx = ox + (BX + BW / 2) * s, top = oy + BY * s, f = Math.min(W, H) * 1.05;
+    burst(tx, top + BH * s * 0.35, 70, f); burst(tx - BW * s * 0.3, top + BH * s * 0.8, 30, f * 0.8); burst(tx + BW * s * 0.3, top + BH * s * 0.8, 30, f * 0.8);
+  }
+  function drawBits(dt) {
+    cx.clearRect(0, 0, W, H);
+    if (snowK > 0) {
+      cx.fillStyle = '#FFFFFF';
+      snow.forEach(p => {
+        p.y += p.v * dt; p.w += dt; if (p.y > H + 8) { p.y = -8; p.x = rnd(0, W); }
+        cx.globalAlpha = p.a * snowK; cx.fillRect(p.x + Math.sin(p.w) * 10 - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      });
+    }
+    bits = bits.filter(b => b.t < b.life);
+    bits.forEach(b => {
+      b.t += dt; b.vy += 900 * dt; b.vx *= 1 - 1.4 * dt; b.vy *= 1 - 1.4 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
+      cx.globalAlpha = Math.min(1, (b.life - b.t) * 2.5); cx.fillStyle = b.c;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.rot); cx.scale(1, Math.cos(b.t * 6 + b.rot));
+      if (b.tri) { cx.beginPath(); cx.moveTo(0, -b.r * 1.2); cx.lineTo(b.r, b.r * 0.8); cx.lineTo(-b.r, b.r * 0.8); cx.fill(); } else cx.fillRect(-b.r, -b.r, b.r * 2, b.r * 2);
+      cx.restore();
+    });
+    cx.globalAlpha = 1;
+  }
+  const done = on => root.classList.toggle('is-done', on);
+
+  build(); sizeCanvas();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); if (root.classList.contains('is-still')) { pieces.forEach(pc => { pc.k = pc.to = kaader === null ? 1 : Math.max(0, Math.min(1, kaader * 1.6 - (pieces.indexOf(pc) / pieces.length) * 0.6)); }); paint(); } });
+
+  /* Seisev pilt, üks kaader või vähendatud liikumine: kuusk on kohe koos */
+  if (still || reduce || kaader !== null) {
+    const n = pieces.length;
+    pieces.forEach((pc, i) => { pc.k = pc.to = kaader === null ? 1 : Math.max(0, Math.min(1, kaader * 1.6 - (i / n) * 0.6)); });
+    paint(); done(kaader === null || kaader >= 1);
+    snowK = root.classList.contains('is-done') ? 1 : 0;
+    if (kaader > 1) { party(); for (let i = 0; i < (kaader - 1) * 150; i++) drawBits(1 / 60); } else drawBits(0);
+    if (!reduce) return;
+    addEventListener('resize', () => { build(); sizeCanvas(); drawBits(0); });
+    again.hidden = true;
+    return;
+  }
+
+  /* Hiir või sõrm: kolmnurk, mis jääb raami alla, läheb oma kohale */
+  let px = -1e4, py = -1e4, active = false, lastIn = performance.now() - 1500, lastAuto = 0;
+  const point = e => { px = e.clientX; py = e.clientY; active = true; };
+  stage.addEventListener('pointerdown', e => { point(e); if (root.classList.contains('is-done')) burst(e.clientX, e.clientY, 26, Math.min(W, H) * 0.7); });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || e.buttons || e.pressure) point(e); }, { passive: true });
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') active = false; });
+  document.addEventListener('mouseleave', () => { active = false; });
+
+  let running = false, prev = 0, last = 0, lastLit = 0;
+  function frame(now) {
+    if (document.hidden) { running = false; return; }
+    /* Sama kiirus igal ekraanil, 60 ja 120 kaadrit sekundis */
+    const f = 1 - Math.pow(0.93, Math.min(100, now - (prev || now - 16.7)) / 16.7); prev = now;
+    const R = Math.max(72, Math.min(W, H) * 0.14);
+    let open = 0;
+    pieces.forEach(pc => {
+      if (pc.to < 1 && active && Math.hypot(pc.x - px, pc.y - py) < R) { pc.to = 1; lastIn = now; }
+      if (pc.to < 1) open++;
+      pc.k += (pc.to - pc.k) * f;
+    });
+    /* Kui kolm sekundit pole ükski kolmnurk kohale läinud, paneb kaart end ise kokku, üks korraga */
+    if (open && now - lastIn > 3000 && now - lastAuto > 240) {
+      const left = pieces.filter(pc => pc.to < 1);
+      left[Math.floor(Math.random() * left.length)].to = 1; lastAuto = now;
+    }
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    const isDone = root.classList.contains('is-done');
+    if (!open && !isDone && pieces.every(pc => pc.k > 0.9)) { done(true); party(); }
+    snowK += ((isDone ? 1 : 0) - snowK) * Math.min(1, dt * 1.5);
+    /* Tuled: valmis kuusel lööb aeg-ajalt mõni kolmnurk heledaks */
+    if (isDone && now - lastLit > 320) { const pc = pieces[Math.floor(Math.random() * pieces.length)]; pc.el.classList.add('is-lit'); setTimeout(() => pc.el.classList.remove('is-lit'), 260); lastLit = now; }
+    drawBits(dt);
+    paint();
+    requestAnimationFrame(frame);
+  }
+  const start = () => { if (!running && !document.hidden) { running = true; prev = 0; last = 0; requestAnimationFrame(frame); } };
+  document.addEventListener('visibilitychange', start);
+  again.addEventListener('click', () => {
+    done(false); active = false; bits = [];
+    pieces.forEach(pc => { scatter(pc); pc.to = 0; });
+    lastIn = performance.now(); lastAuto = 0;
+  });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); sizeCanvas(); }, 150); });
+  start();
+
+  /* Kandiline kursor, ainult hiirega seadmes */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const cur = document.createElement('div');
+    cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i><b></b>';
+    document.body.append(cur); root.classList.add('has-cur');
+    let x = 0, y = 0, fx = 0, fy = 0;
+    (function follow() {
+      fx += (x - fx) * 0.18; fy += (y - fy) * 0.18;
+      cur.style.setProperty('--fx', fx.toFixed(1) + 'px'); cur.style.setProperty('--fy', fy.toFixed(1) + 'px');
+      requestAnimationFrame(follow);
+    })();
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      x = e.clientX; y = e.clientY;
+      if (!cur.classList.contains('is-on')) { fx = x; fy = y; cur.classList.add('is-on'); }
+      cur.style.setProperty('--x', x + 'px'); cur.style.setProperty('--y', y + 'px');
+      cur.classList.toggle('is-link', !!(e.target.closest && e.target.closest('a, button')));
+    }, { passive: true });
+    addEventListener('pointerdown', () => cur.classList.add('is-down'));
+    addEventListener('pointerup', () => cur.classList.remove('is-down'));
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget) cur.classList.remove('is-on'); });
+  }
+})();
+</script>
+</body>
+</html>
