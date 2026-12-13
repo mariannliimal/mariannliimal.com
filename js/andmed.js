@@ -889,6 +889,13 @@ window.WORKS = [
    "Kohanduva veebilehe UX/UI disain.",
    "UX/UI design for a responsive website."
   ],
+  "link": [
+   "https://claude.ai/artifact/7p6Dj1hd4F99BMSFteGDjh",
+   [
+    "Ava klikitav prototüüp",
+    "Open the clickable prototype"
+   ]
+  ],
   "story": [
    {
     "h": [
