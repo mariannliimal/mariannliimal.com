@@ -11,7 +11,7 @@
   const L = () => document.documentElement.lang === 'en' ? 1 : 0;
   const pick = v => Array.isArray(v) ? v[L()] : v;
   const T = {
-    back: ['Kõik tööd', 'All work'], what: ['Töö', 'Work'], who: ['Klient ja aeg', 'Client and time'],
+    back: ['Kõik tööd', 'All work'], home: ['Avaleht', 'Home'], what: ['Töö', 'Work'], who: ['Klient ja aeg', 'Client and time'],
     role: ['Minu roll', 'My role'], call: ['Võta ühendust', 'Get in touch'], next: ['Järgmine töö', 'Next project'],
     pic: ['pilt', 'image'], found: ['Mida nägin', 'What I saw'], did: ['Mida muutsin', 'What I changed']
   };
@@ -69,6 +69,7 @@
       </section>
       ${story()}
       ${gallery()}
+      <nav class="p-end"><a class="p-back" href="index.html#tood">${t('back')}</a><a class="p-home" href="index.html">${t('home')}</a></nav>
       <a class="p-call marquee" href="index.html#kontakt" aria-label="${t('call')}"><div class="marquee-track" aria-hidden="true">${call}</div></a>
       <a class="p-next"${next.fg === '#121212' ? '' : ' data-inv'} href="too.html?t=${next.img}" style="--bg:${next.bg};--fg:${next.fg}">
         <small>${t('next')}</small><b>${pick(next.title)}</b><span>${next.tags[L()]}</span>

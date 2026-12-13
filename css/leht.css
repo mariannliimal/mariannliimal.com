@@ -136,9 +136,11 @@ ul { list-style: none; }
 .js .is-in .play { opacity: 1; }
 
 /* Suur tekst: lõik on tuhm, kuni jõuab ekraani keskele */
-.copy { padding: clamp(96px, 18svh, 200px) var(--gutter) clamp(96px, 16svh, 180px); display: flex; flex-direction: column; gap: clamp(40px, 9svh, 110px); }
+.copy { padding: clamp(96px, 18svh, 200px) var(--gutter) clamp(96px, 16svh, 180px); display: flex; flex-direction: column; gap: clamp(32px, 6svh, 64px); }
+.copy p:first-child { margin-bottom: clamp(16px, 4svh, 48px); }
 .copy p { max-width: 17.5em; font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; transition: opacity 0.5s; }
 .copy b { font-weight: var(--font-weight-semibold); }
+.copy p span { display: block; margin-top: 8px; font-size: var(--font-size-title); line-height: 1.25; letter-spacing: 0; }
 .js .copy p { opacity: 0.28; }
 .js .copy p.is-on { opacity: 1; }
 
@@ -167,8 +169,12 @@ ul { list-style: none; }
 /* Projektileht (too.html, js/too.js): pealkiri, värviline päiseplokk töö pildiga, andmed ja kirjeldus,
    pildid, jooksev „Võta ühendust“, järgmise töö plokk */
 .p-head { position: relative; padding: clamp(150px, 21svh, 200px) var(--gutter) clamp(40px, 7svh, 72px); }
-.p-back { display: inline-block; margin-bottom: var(--spacing-gap-xl); font-size: 15px; font-weight: var(--font-weight-regular); text-decoration: none; }
-.p-back::before { content: ''; display: inline-block; width: 9px; height: 9px; background: currentColor; margin-right: 12px; }
+.p-back { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: var(--spacing-gap-lg); font-size: 16px; font-weight: var(--font-weight-regular); text-decoration: none; }
+/* Nooled on joonistatud (mask), mitte kirjamärgid: telefon teeb märgist ↗ emoji */
+.p-back::before { content: ''; flex: none; width: 22px; height: 12px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M21 6H1M6 1L1 6l5 5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M21 6H1M6 1L1 6l5 5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.p-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding: 0 var(--gutter) var(--spacing-gap-xl); }
+.p-end .p-back { margin-bottom: 0; }
+.p-home { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; text-underline-offset: 0.2em; }
 .p-back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .p-head h1 { font-size: var(--font-size-display); font-weight: var(--font-weight-display); line-height: 1.11; letter-spacing: -0.01em; }
 .p-tags { margin-top: var(--spacing-gap-lg); font-size: var(--font-size-title); line-height: 1.2; }
@@ -181,7 +187,7 @@ ul { list-style: none; }
 .p-text { font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; }
 .p-lead { display: grid; gap: var(--spacing-gap-xl); justify-items: start; }
 .p-link { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border: 1px solid currentColor; font-size: var(--font-size-md); font-weight: var(--font-weight-regular); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-.p-link::after { content: '↗'; }
+.p-link::after { content: ''; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 12L12 2M4 2h8v8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 12L12 2M4 2h8v8'/%3E%3C/svg%3E") center / contain no-repeat; }
 .p-link:hover { background: var(--text-default); color: var(--surface-default); }
 /* Töö lugu: pealkiri vasakul, tekst paremal, all pilt. Leid ja otsus kõrvuti, joon vahel. */
 .p-part { padding: 0 var(--gutter) clamp(64px, 12svh, 140px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--spacing-gap-xl) clamp(32px, 6vw, 96px); align-items: start; }
@@ -242,7 +248,7 @@ ul { list-style: none; }
 .about p { font-size: var(--font-size-title); line-height: 1.35; }
 .about .about-lead { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -0.012em; margin-bottom: 16px; }
 .about-link { align-self: flex-start; margin-top: 16px; font-size: var(--font-size-title); }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about-img { aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about-img { aspect-ratio: 4 / 5; max-width: 320px; } }
 
 /* Kandiline kursor: täidetud ruut hiire all, raam tuleb järele.
    Lingi peal raam pöördub teravikule, töö peal läheb suureks plussiga. Tumeda peal roosa (is-inv). */
@@ -291,7 +297,8 @@ ul { list-style: none; }
   .blk { top: calc(84px + var(--i) * 8px); height: auto; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; gap: 2px; }
   .blk:first-child { --ml: 0; }
   .blk-img { position: relative; right: auto; width: 100%; margin-top: 28px; transform: none; }
-  .blk-arrow { display: none; }
+  .blk-arrow { left: auto; right: 20px; top: 26px; bottom: auto; width: 32px; }
+  .blk-title { padding-right: 52px; }
   .all-list a { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
   .p-head { padding-top: 120px; }
   .p-hero, .p-next { margin-left: 0; }

@@ -45,11 +45,11 @@ const EN = {
   'about.p2': 'I studied at the Estonian Academy of Arts, then marketing and advertising at Tallinn University. I have worked in UX/UI design since 2022.',
   'about.p3': 'The marketing background is my advantage: I understand the target audience, the client\'s needs and what the project is for.',
   'copy.lead': 'I design digital services where every decision has a <b>reason</b> behind it.',
-  'copy.m1': '<b>I watch.</b> I test with real people, the youngest so far 14 and the oldest 72, and write down where they get stuck.',
-  'copy.m5': '<b>I weigh.</b> Research and mapping are one part. The decision also depends on the audience, the personas, the different situations and the business goals. Long experience in marketing, advertising and branding helps.',
-  'copy.m2': '<b>I decide.</b> My design is always considered and reasoned: every change states what I saw and why I chose it.',
-  'copy.m4': '<b>I find the concept.</b> I start from the audience and from design principles and rules, find a visual concept and combine it with the brand, or build the brand with the same method. A brand is a character of its own.',
-  'copy.m3': '<b>I build the system.</b> A design system in Figma, the words in the product and a prototype in code that developers can build from straight away.'
+  'copy.m1': '<b>I watch</b><span>Testing with real people</span>',
+  'copy.m5': '<b>I weigh</b><span>Audience, personas, business goals</span>',
+  'copy.m2': '<b>I decide</b><span>Every change has a reason</span>',
+  'copy.m4': '<b>I find the concept</b><span>A visual concept and the brand</span>',
+  'copy.m3': '<b>I build the system</b><span>A design system in Figma, a prototype in code</span>'
 };
 
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
