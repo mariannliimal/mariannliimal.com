@@ -45,7 +45,7 @@ const EN = {
   'about.p2': 'I studied at the Estonian Academy of Arts, then marketing and advertising at Tallinn University. I have worked in UX/UI design since 2022.',
   'about.p3': 'The marketing background is my advantage: I understand the target audience, the client\'s needs and what the project is for.',
   'copy.lead': 'I design digital services where every decision has a <b>reason</b> behind it.',
-  'copy.m1': '<b>I watch</b><span>Testing with real people</span>',
+  'copy.m1': '<b>I analyse</b><span>Testing with real people</span>',
   'copy.m5': '<b>I weigh</b><span>Audience, personas, business goals</span>',
   'copy.m2': '<b>I decide</b><span>Every change has a reason</span>',
   'copy.m4': '<b>I find the concept</b><span>A visual concept and the brand</span>',
