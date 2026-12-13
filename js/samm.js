@@ -4,7 +4,11 @@
 (function () {
   const box = document.querySelector('.copy-box');
   if (!box) return;
-  const N = 25, COLORS = ['#121212', '#01308C', '#249E65', '#F26A1B', '#FAAA6B'];
+  const N = 25;
+  // Lõppseis on brändi värviskaala: heledad toonid, korall, tellis, roheline, süsi (viis astet igaüht)
+  const SKAALA = ['#FFFFFF', '#FFF6F3', '#FDEBE6', '#FBDDD6', '#F9D0C7', '#EFA596', '#E88F7E', '#E07866', '#D2604D', '#C24F3D',
+    '#B04434', '#9A3A2D', '#843026', '#6C271F', '#561F19', '#8FB5A6', '#5F9482', '#3F7765', '#2B5F4E', '#1F4A3D',
+    '#8A8F94', '#666B70', '#464B50', '#2E3338', '#212529'];
   let seed = 20261213; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const S = [];
   // 0 segadus
@@ -16,11 +20,11 @@
   for (let i = 0; i < 13; i++) a.push([61 + (i % 3) * 11, 58 - Math.floor(i / 3) * 11, 0, 1]); S.push(a);
   // 3 raam (7 x 7 äär) ja üks suur ruut keskel
   a = []; for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (r === 0 || r === 6 || c === 0 || c === 6) a.push([6 + c * 13, 6 + r * 13, 0, 0.6]);
-  a.splice(12, 0, [45, 45, 0, 2.6]); S.push(a);
+  a.splice(12, 0, [45, 45, 0, 3]); S.push(a);
   // 4 kujund: teemant 1, 3, 5, 7, 5, 3, 1
   a = []; [1, 3, 5, 7, 5, 3, 1].forEach((n, r) => { for (let j = 0; j < n; j++) a.push([45 + (j - (n - 1) / 2) * 12, 45 + (r - 3) * 12, 45, 0.8]); }); S.push(a);
   // 5 värvitabel 5 x 5
-  a = []; for (let i = 0; i < N; i++) a.push([13 + (i % 5) * 16, 13 + Math.floor(i / 5) * 16, 0, 1.25]); S.push(a);
+  a = []; for (let i = 0; i < N; i++) a.push([13 + (i % 5) * 16, 13 + Math.floor(i / 5) * 16, 0, 1.9]); S.push(a);
 
   const els = Array.from({ length: N }, (_, i) => { const e = document.createElement('i'); e.style.setProperty('--i', i); box.appendChild(e); return e; });
   let cur = -1;
@@ -30,7 +34,7 @@
       const [x, y, r, s] = S[k][i];
       e.style.setProperty('--x', x.toFixed(2)); e.style.setProperty('--y', y.toFixed(2));
       e.style.setProperty('--r', r.toFixed(1) + 'deg'); e.style.setProperty('--s', s);
-      if (k === 5) e.style.setProperty('--c', COLORS[i % 5]); else e.style.removeProperty('--c');
+      if (k === 5) e.style.setProperty('--c', SKAALA[i]); else if (k === 3 && i === 12) e.style.setProperty('--c', '#1F4A3D'); else e.style.removeProperty('--c');
     });
   }
   const paras = [...document.querySelectorAll('.copy-txt p')];

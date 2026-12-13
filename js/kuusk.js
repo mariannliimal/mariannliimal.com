@@ -22,8 +22,9 @@
   ];
   const EHE = [[771,635,1],[1339,1873,1],[1062,922,1],[462,1873,1],[640,1615,1],[687,1157,1],[992,1445,1],
                [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[871,262,2]];
-  const TOON = { t: ['#375900', 0.6], r: ['#65A317', 0.6], o: ['#7A8C0D', 0.43], h: ['#A3BC0C', 0.6], e: ['#AAD500', 0.6] };
-  const VARV = ['#FFFFFF', '#F26A1B', '#249E65', '#01308C', '#FAAA6B', '#121212', '#FFFFFF'];
+  /* Palett 13.12.2026: üks jahe sügav roheline (roosa vastasvärv) viies heleduses, mitte erksad laimirohelised */
+  const TOON = { t: ['#1F4A3D', 0.9], r: ['#2B5F4E', 0.86], o: ['#3F7765', 0.8], h: ['#5F9482', 0.8], e: ['#8FB5A6', 0.78] };
+  const VARV = ['#FFFFFF', '#E07866', '#1F4A3D', '#9A3A2D', '#FDEBE6', '#212529', '#FFFFFF'];
   const BX = 129, BY = 262, BW = 1496, BH = 1761;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -66,7 +67,7 @@
       } else {
         const r = 30 * s;
         el.setAttribute('d', `M${x - r} ${y - r}h${2 * r}v${2 * r}h${-2 * r}Z`);
-        el.setAttribute('class', 'play-ehe'); el.setAttribute('fill', i % 2 ? '#FAAA6B' : '#F26A1B');
+        el.setAttribute('class', 'play-ehe'); el.setAttribute('fill', i % 2 ? '#FDEBE6' : '#E07866');
       }
       el.style.setProperty('--i', i); el.style.setProperty('--d', (1.6 + ((i * 7) % 5) * 0.35).toFixed(2) + 's');
       svg.append(el);
