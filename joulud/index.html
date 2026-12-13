@@ -19,7 +19,8 @@
 :root {
   /* Brand */
   --roosa-500: #F7BFB4; --susi-700: #212529; --susi-900: #121212; --valge: #FFFFFF;
-  --roheline-500: #249E65; --kuusk-900: #375900; --kuusk-700: #65A317; --kuusk-600: #7A8C0D; --kuusk-500: #A3BC0C; --kuusk-300: #AAD500; --oranz-500: #F26A1B; --oranz-300: #FAAA6B; --sinine-700: #01308C;
+  /* Palett 13.12.2026 nagu avalehel: roosa toonid ja jahe sügav roheline */
+  --roheline-500: #3F7765; --kuusk-900: #1F4A3D; --kuusk-700: #2B5F4E; --kuusk-600: #3F7765; --kuusk-500: #5F9482; --kuusk-300: #8FB5A6; --oranz-500: #E07866; --oranz-300: #FDEBE6; --sinine-700: #9A3A2D;
   /* Alias */
   --pind: var(--roosa-500); --tekst: var(--susi-700);
   --vahe-1: 4px; --vahe-2: 8px; --vahe-3: 12px; --vahe-4: 16px; --vahe-5: 32px; --vahe-6: 64px;
@@ -122,7 +123,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   const EHE = [[771,635,1],[1339,1873,1],[1062,922,1],[462,1873,1],[640,1615,1],[687,1157,1],[992,1445,1],
                [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[871,262,2]];
   /* Toonid ja läbipaistvus nagu Figmas */
-  const TOON = { t: ['--kuusk-tume', 0.6], r: ['--kuusk-roheline', 0.6], o: ['--kuusk-oliiv', 0.43], h: ['--kuusk-hele', 0.6], e: ['--kuusk-ere', 0.6] };
+  const TOON = { t: ['--kuusk-tume', 0.9], r: ['--kuusk-roheline', 0.86], o: ['--kuusk-oliiv', 0.8], h: ['--kuusk-hele', 0.8], e: ['--kuusk-ere', 0.78] };
   const BX = 129, BY = 262, BW = 1496, BH = 1761;   /* kuuse piirid raamis */
 
   const stage = document.querySelector('.stage'), svg = stage.querySelector('svg');
@@ -187,7 +188,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 
   /* Pidu: kui kuusk on koos, lendavad konfetid ja hakkab sadama ruudulist lund */
   const cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
-  const VARV = ['#FFFFFF', '#F26A1B', '#249E65', '#01308C', '#FAAA6B', '#121212', '#FFFFFF'];
+  const VARV = ['#FFFFFF', '#E07866', '#1F4A3D', '#9A3A2D', '#FDEBE6', '#212529', '#FFFFFF'];
   let bits = [], snow = [], snowK = 0;
   function sizeCanvas() {
     const d = Math.min(2, devicePixelRatio || 1);
