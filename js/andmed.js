@@ -889,6 +889,26 @@ window.WORKS = [
    "Kohanduva veebilehe UX/UI disain.",
    "UX/UI design for a responsive website."
   ],
+  "story": [
+   {
+    "h": [
+     "Prototüüp",
+     "Prototype"
+    ],
+    "p": [
+     "Tegin kliendile klikatava prototüübi: sama bränd, selgem ülesehitus ja otsing, kus saab küsida ka AI-abiliselt.",
+     "A clickable prototype for the client: the same brand, a clearer structure and a search where you can also ask an AI assistant."
+    ],
+    "vid": [
+     "little-family-hub",
+     "little-family-hub-video",
+     [
+      "Prototüüp liikumises: avaleht, otsing ja tegevuse leht",
+      "The prototype in motion: homepage, search and an activity page"
+     ]
+    ]
+   }
+  ],
   "more": [
    [
     "little-family-hub-2",
@@ -897,6 +917,14 @@ window.WORKS = [
    [
     "little-family-hub-3",
     0
+   ],
+   [
+    "little-family-hub-4",
+    1
+   ],
+   [
+    "little-family-hub-5",
+    1
    ]
   ]
  },
