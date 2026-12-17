@@ -1,4 +1,6 @@
-/* Sissejuhatuse joonis: 25 ruutu seavad end iga märksõna järgi ümber.
+/* Jaotise „Kuidas ma töötan“ joonis: 25 ruutu seavad end iga märksõna järgi ümber.
+   Jaotis on üks ekraan: ekraanile jõudes mängib joonis sammud ühe korra läbi ja jääb seisma,
+   rea puudutamine või hiir rea peal näitab selle sammu kohe.
    segadus -> tulbad (analüüsin) -> kaks hunnikut (kaalun) -> raam ja üks ruut (otsustan)
    -> kujund (leian kontseptsiooni) -> värvitabel (ehitan süsteemi). Ühikud on protsendid kasti laiusest. */
 (function () {
@@ -37,17 +39,30 @@
       if (k === 5) e.style.setProperty('--c', SKAALA[i]); else if (k === 3 && i === 12) e.style.setProperty('--c', '#1F4A3D'); else e.style.removeProperty('--c');
     });
   }
-  const paras = [...document.querySelectorAll('.copy-txt p')];
-  let tick = false;
-  function upd() {
-    tick = false;
-    const line = innerHeight * (matchMedia('(max-width: 900px)').matches ? 0.68 : 0.5);
-    let best = 0, d = Infinity;
-    paras.forEach((p, i) => { const r = p.getBoundingClientRect(), m = Math.abs((r.top + r.bottom) / 2 - line); if (m < d) { d = m; best = i; } });
-    set(best);
-    paras.forEach((p, i) => p.classList.toggle('is-now', i === best));
+  const how = document.querySelector('.how'), rows = [...document.querySelectorAll('.how-list li')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, STEP = 1700;
+  let timer = 0, played = false;
+  how.style.setProperty('--samm', STEP + 'ms');
+  function show(i, auto) {
+    set(i + 1);
+    rows.forEach((r, j) => r.classList.toggle('is-now', j === i));
+    how.classList.toggle('is-auto', !!auto);
   }
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-  addEventListener('resize', upd);
-  upd();
+  function play(i) {
+    show(i, true);
+    if (i < rows.length - 1) timer = setTimeout(() => play(i + 1), STEP);
+  }
+  function choose(i) { clearTimeout(timer); played = true; if (!rows[i].classList.contains('is-now') || how.classList.contains('is-auto')) show(i); }
+  rows.forEach((r, i) => {
+    r.addEventListener('click', () => choose(i));
+    r.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') choose(i); });
+  });
+  if (reduce || !('IntersectionObserver' in window)) { show(rows.length - 1); return; }
+  set(0);
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    if (!played) timer = setTimeout(() => play(0), 350);
+  }, { threshold: 0.6 });
+  io.observe(box);
 })();

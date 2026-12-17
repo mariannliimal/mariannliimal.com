@@ -1,7 +1,6 @@
 /* Avaleht bunkercreative.co.uk eeskujul.
-   1. Tööd: kuus esimest värviliste plokkidena, kõik nimekirjana (WORKS).
-   2. Kerimine: logo läheb suurest väikeseks (--p), lõigud süttivad ekraani keskel,
-      külgsilt näitab jaotist, ülariba läheb tumeda pinna peal roosaks.
+   1. Tööd: kuus esimest värviliste plokkidena, ülejäänud nimekirjana (WORKS).
+   2. Kerimine: logo läheb suurest väikeseks (--p), külgsilt näitab jaotist, ülariba läheb tumeda pinna peal roosaks.
    3. Menüü avaneb täisekraanile. */
 
 (() => {
@@ -24,9 +23,23 @@
         <div class="blk-img${w.pikk ? ' is-scroll' : ''}"><img src="images/work/${w.pikk || w.img}.jpg" alt="" loading="lazy"></div>
         <i class="blk-arrow" aria-hidden="true"></i>
       </a>`).join('');
-    if (list) list.innerHTML = WORKS.map(w => `<li data-img="${w.img}"><a href="too.html?t=${w.img}"><span class="all-name">${pick(w.title)}</span><span class="all-tags">${w.tags[L()]}</span></a></li>`).join('');
+    if (list) list.innerHTML = WORKS.filter(w => !w.esil).map(w => `<li data-img="${w.img}"><a href="too.html?t=${w.img}"><span class="all-name">${pick(w.title)}</span><span class="all-tags">${w.tags[L()]}</span></a></li>`).join('');
+    more();
     onScroll();
   }
+  /* Telefonis on nimekirjast näha kuus tööd, ülejäänud avab nupp (kitsas vaade failis leht.css) */
+  const moreBtn = $('.all-more'), FIRST = 6;
+  function more() {
+    if (!moreBtn) return;
+    const n = list.children.length - FIRST;
+    moreBtn.hidden = n <= 0 || list.classList.contains('is-open');
+    moreBtn.textContent = L() ? `Show ${n} more` : `Näita veel ${n}`;
+  }
+  if (moreBtn) moreBtn.addEventListener('click', () => {
+    list.classList.add('is-open'); moreBtn.hidden = true;
+    const next = $('a', list.children[FIRST]); if (next) next.focus({ preventScroll: true });
+    onScroll();
+  });
   $$('.lang button').forEach(b => b.addEventListener('click', draw));
 
   /* Pilt hiire all nimekirjas */
@@ -43,13 +56,12 @@
   if (list) list.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
 
   /* 2. Kerimine */
-  const top = $('.top'), foot = $('.foot'), paras = $$('.copy p'), sections = $$('[data-side]');
+  const top = $('.top'), foot = $('.foot'), sections = $$('[data-side]');
   let ticking = false;
   function onScroll() {
     ticking = false;
     const vh = innerHeight;
     document.documentElement.style.setProperty('--p', sub ? '1' : Math.min(1, scrollY / (vh * 0.55)).toFixed(3));
-    paras.forEach(p => { const r = p.getBoundingClientRect(); p.classList.toggle('is-on', r.top < vh * 0.62 && r.bottom > vh * 0.25); });
     const ft = foot.getBoundingClientRect().top;
     top.classList.toggle('is-dark', ft < 60 || !menu.hidden);
     top.classList.toggle('is-hero', scrollY < 30 && menu.hidden);

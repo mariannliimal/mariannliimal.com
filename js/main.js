@@ -39,7 +39,7 @@ const EN = {
   'hero.sub': 'UX/UI design, design systems and branding',
   'hero.art': 'Living drawing: orange and black striped cloth that falls into folds and moves',
   'skip.too': 'Skip to content',
-  'menu.open': 'Menu', 'blocks.title': 'Featured work', 'all.title': 'All work',
+  'menu.open': 'Menu', 'blocks.title': 'Featured work', 'all.title': 'More work', 'how.title': 'How I work',
   'about.title': 'About',
   'about.p1': 'I am Mariann, a UX/UI designer based in Tallinn and Málaga. Before that I spent over 15 years in marketing and branding, including advertising and media agencies.',
   'about.p2': 'I studied at the Estonian Academy of Arts, then marketing and advertising at Tallinn University. I have worked in UX/UI design since 2022.',

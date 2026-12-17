@@ -142,23 +142,26 @@ ul { list-style: none; }
 .js .play { opacity: 0; transition: opacity 1s ease 0.2s; }
 .js .is-in .play { opacity: 1; }
 
-/* Suur tekst: lõik on tuhm, kuni jõuab ekraani keskele */
-.copy { padding: clamp(96px, 18svh, 200px) var(--gutter) clamp(96px, 16svh, 180px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 96px); align-items: start; }
-.copy-txt { display: flex; flex-direction: column; gap: clamp(40px, 9svh, 96px); padding-bottom: 34svh; }
-/* Joonis: 25 ruutu, mis seavad end iga märksõna järgi ümber (js/samm.js) */
-.copy-fig { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; margin-top: -10svh; }
-.copy-box { position: relative; width: min(100%, 62svh); aspect-ratio: 1; container-type: inline-size; }
+/* Üks lause avaekraani ja tööde vahel */
+.lead { padding: clamp(64px, 12svh, 120px) var(--gutter); }
+.lead p { max-width: 17.5em; font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; text-wrap: balance; }
+.lead b { font-weight: var(--font-weight-semibold); }
+
+/* Kuidas ma töötan: viis rida ja joonis ühel ekraanil (js/samm.js). Aktiivse rea peale tõmmatakse joon. */
+.how { padding: clamp(64px, 12svh, 128px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.how h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(24px, 5svh, 48px); }
+.how-list { list-style: none; }
+.how-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 4px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgb(33 37 41 / 0.3); }
+.how-list b { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.1; font-weight: var(--font-weight-display); letter-spacing: -0.015em; }
+.how-list span { font-size: 16px; line-height: 1.35; }
+.how-list li::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--text-default); transform: scaleX(0); transform-origin: left; }
+.how-list li.is-now::before { transform: none; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.how.is-auto li.is-now::before { transition: transform var(--samm, 1700ms) linear; }
+.how-fig { display: grid; place-items: center; }
+/* Joonis: 25 ruutu, mis seavad end iga märksõna järgi ümber */
+.copy-box { position: relative; width: min(100%, 60svh); aspect-ratio: 1; container-type: inline-size; }
 .copy-box i { position: absolute; left: 0; top: 0; width: 10cqw; height: 10cqw; background: var(--c, var(--text-default)); transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw)) rotate(var(--r, 0deg)) scale(calc(var(--s, 1) * 0.66)); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.6s; transition-delay: calc(var(--i) * 12ms); }
-@media (prefers-reduced-motion: reduce) { .copy-box i { transition: none; } }
-.copy p:first-child { margin-bottom: clamp(48px, 12svh, 140px); }
-.copy p { max-width: 17.5em; font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; transition: opacity 0.5s; }
-.copy b { font-weight: var(--font-weight-semibold); }
-/* Märksõnad on rida joone all nagu tööde nimekiri: suur peen sõna vasakul, väike selgitus paremal */
-.copy-txt p + p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 8px 24px; align-items: baseline; max-width: none; padding-top: 20px; border-top: 1px solid var(--text-default); }
-.copy-txt p + p b { font-weight: var(--font-weight-display); letter-spacing: -0.02em; }
-.copy p span { display: block; font-size: 17px; line-height: 1.35; letter-spacing: 0; }
-.js .copy p { opacity: 0.28; }
-.js .copy p.is-on, .js .copy p.is-now { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .copy-box i, .how-list li.is-now::before { transition: none; } }
 
 /* Tööplokid: värviline plokk töö kohta, kerides jäävad üksteise peale */
 .blocks { padding: 0 0 clamp(64px, 12svh, 140px) var(--gutter); }
@@ -251,6 +254,7 @@ ul { list-style: none; }
 .all-list li:hover { padding-left: 16px; }
 .all-name { font-size: var(--font-size-title); line-height: 1.2; }
 .all-tags { font-size: var(--font-size-sm); color: var(--text-muted); }
+.all-more { display: none; }
 .all-peek { position: fixed; left: 0; top: 0; z-index: 20; width: 320px; aspect-ratio: 16 / 10; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.2s; transform: translate(var(--x, 0), var(--y, 0)); }
 .all-peek.is-on { opacity: 1; }
 .all-peek img { width: 100%; height: 100%; object-fit: cover; }
@@ -300,11 +304,22 @@ ul { list-style: none; }
 
 @media (max-width: 900px) {
   :root { --gutter: 20px; }
-  .copy { grid-template-columns: 1fr; gap: 0; padding-top: 64px; }
-  .copy-fig { order: -1; top: 64px; z-index: 2; height: 38svh; margin: 0 calc(var(--gutter) * -1); padding: 12px 0; background: var(--surface-default); }
-  .copy-box { width: auto; height: 100%; }
-  .copy-txt { padding-top: 24px; gap: 22svh; padding-bottom: 30svh; }
-  .copy-txt p + p { grid-template-columns: 1fr; }
+  .lead { padding-block: 32px 48px; }
+  /* Telefonis mahub kogu meetod ühele ekraanile: pealkiri, joonis, viis rida */
+  .how { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding-block: 48px; }
+  .how-txt { display: contents; }
+  .how h2 { order: 0; margin-bottom: 0; }
+  .how-fig { order: 1; }
+  .how-list { order: 2; }
+  .copy-box { width: min(100%, 32svh); }
+  .how-list li { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+  .how-list b { font-size: 24px; }
+  .how-list span { font-size: 15px; }
+  .marquee { padding: 24px 0; }
+  .all { padding-block: 32px 64px; }
+  .all-list:not(.is-open) li:nth-child(n + 7) { display: none; }
+  .all-more:not([hidden]) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 24px; border: 1px solid currentColor; font-size: 17px; }
+  .about { padding-block: 32px 64px; }
   .top { padding-top: 20px; padding-bottom: 14px; }
   .logo { font-size: 22px; }
   .top .logo { transform: translateY(calc((1 - var(--p, 1)) * (100svh - 20px - 39px * 1.8 - 28px))) scale(calc(1 + (1 - var(--p, 1)) * 0.8)); }
@@ -332,10 +347,16 @@ ul { list-style: none; }
   .p-next img { position: relative; right: auto; width: 100%; margin-top: 28px; transform: none; }
 }
 
+/* Madal telefon: kuusk ei tohi ulatuda alapealkirja peale */
+@media (max-width: 900px) and (max-height: 700px) {
+  .hero { padding-top: 88px; }
+  .hero-sub { margin-top: 20px; line-height: 1.15; }
+  .hero .plus { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .hero h1, .js .hero-sub { opacity: 1; transform: none; transition: none; }
-  .js .copy p { opacity: 1; }
   .marquee-track { animation: none; }
   .js .play { opacity: 1; transition: none; }
   .blk-img { transform: none; }

@@ -7,6 +7,9 @@
   const box = document.querySelector('.play');
   if (!box) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Telefonis ja puutega ei ole kursorit, mis kuuse kokku paneks, ja inimene kerib kohe edasi.
+     Seepärast on kuusk seal algusest peale kuusk: tükid on ainult veidi paigast ära ja lukustuvad alt üles umbes sekundiga. */
+  const kiire = matchMedia('(hover: none), (max-width: 900px)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   /* Toon: t tume, r roheline, o oliiv, h hele, e ere. Koordinaadid Figma raamis 1754 × 2480 */
   const TRI = [
@@ -79,6 +82,11 @@
     if (reduce) { box.classList.add('is-done'); snowK = 1; drawBits(0); }
   }
   function scatter(pc) {
+    if (kiire) {
+      pc.sx = pc.gx + (pc.gx - W / 2) * 0.22; pc.sy = pc.gy - H * 0.07;
+      pc.sr = rnd(-16, 16); pc.ss = 0.86; pc.wait = (1 - (pc.gy - oy - BY * s) / (BH * s)) * 650;
+      return;
+    }
     pc.sx = rnd(W * 0.06, W * 0.94); pc.sy = rnd(H * 0.06, H * 0.9);
     pc.sr = rnd(-140, 140); pc.ss = rnd(0.45, 1);
   }
@@ -98,6 +106,7 @@
   }
   function party() {
     const tx = W / 2, top = oy + BY * s, f = Math.min(W, H) * 1.05;
+    if (kiire) { burst(tx, top + BH * s * 0.2, 26, f * 0.8); return; }
     burst(tx, top + BH * s * 0.35, 60, f); burst(tx - BW * s * 0.3, top + BH * s * 0.8, 25, f * 0.8); burst(tx + BW * s * 0.3, top + BH * s * 0.8, 25, f * 0.8);
   }
   function drawBits(dt) {
@@ -134,19 +143,21 @@
     burst(e.clientX - b.left, e.clientY - b.top, 24, Math.min(W, H) * 0.7);
   });
 
-  let visible = true, running = false, prev = 0, lastHit = 0, lastAuto = 0, lastLit = 0;
+  let visible = true, running = false, prev = 0, lastHit = 0, lastAuto = 0, lastLit = 0, t0 = 0;
   function frame(now) {
     if (!visible) { running = false; return; }
+    if (!t0) t0 = now;
     if (!prev) { prev = now - 16.7; lastHit = now - 1500; }
     const ms = Math.min(100, now - prev), f = 1 - Math.pow(0.93, ms / 16.7), dt = ms / 1000; prev = now;
     const R = Math.max(64, Math.min(W, H) * 0.16);
     let open = 0;
     pieces.forEach(pc => {
       if (pc.to < 1 && inside && Math.hypot(pc.x - px, pc.y - py) < R) { pc.to = 1; lastHit = now; }
+      if (kiire && pc.to < 1 && now - t0 > 250 + pc.wait) pc.to = 1;
       if (pc.to < 1) open++;
       pc.k += (pc.to - pc.k) * f;
     });
-    if (open && now - lastHit > 3000 && now - lastAuto > 240) {
+    if (!kiire && open && now - lastHit > 2600 && now - lastAuto > 90) {
       const left = pieces.filter(pc => pc.to < 1);
       left[Math.floor(Math.random() * left.length)].to = 1; lastAuto = now;
     }
