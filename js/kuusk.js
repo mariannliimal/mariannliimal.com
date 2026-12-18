@@ -24,10 +24,12 @@
     ['r',589,1259,575,1759,301,1551], ['r',411,1424,817,1347,667,1679]
   ];
   const EHE = [[771,635,1],[1339,1873,1],[1062,922,1],[462,1873,1],[640,1615,1],[687,1157,1],[992,1445,1],
-               [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[871,262,2]];
+               [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[930,700,0],[840,1290,0],[1180,1760,0],[980,1130,0],[760,1790,0],[871,262,2]];
   /* Palett 13.12.2026: üks jahe sügav roheline (roosa vastasvärv) viies heleduses, mitte erksad laimirohelised */
   const TOON = { t: ['#1F4A3D', 0.9], r: ['#2B5F4E', 0.86], o: ['#3F7765', 0.8], h: ['#5F9482', 0.8], e: ['#8FB5A6', 0.78] };
-  const VARV = ['#FFFFFF', '#E07866', '#1F4A3D', '#9A3A2D', '#FDEBE6', '#212529', '#FFFFFF'];
+  /* 18.12.2026: sama mis meili jõulukaardil, heledad ehted ja ümarad otsad */
+  const VARV = ['#FFFFFF', '#FDEBE6', '#F7BFB4', '#8FB5A6', '#1F4A3D', '#FFFFFF'];
+  const EHE_V = ['#F7BFB4', '#FDEBE6', '#8FB5A6', '#FDEBE6'];
   const BX = 129, BY = 262, BW = 1496, BH = 1761;
   const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -53,8 +55,14 @@
     const old = pieces; pieces = [];
     TRI.forEach((t, i) => {
       const p = t.slice(1), mx = (p[0] + p[2] + p[4]) / 3, my = (p[1] + p[3] + p[5]) / 3;
-      const el = document.createElementNS(NS, 'polygon');
-      el.setAttribute('points', p.map((v, j) => ((v - (j % 2 ? my : mx)) * s).toFixed(1)).join(' '));
+      const el = document.createElementNS(NS, 'path'); el.setAttribute('class', 'tykk');
+      /* ümarad otsad: iga tipp lõigatakse ära ja asendatakse kaarega */
+      const q3 = [0, 1, 2].map(j => [(p[j * 2] - mx) * s, (p[j * 2 + 1] - my) * s]), R = 26 * s;
+      el.setAttribute('d', q3.map((v, j) => {
+        const a = q3[(j + 2) % 3], b = q3[(j + 1) % 3], da = Math.hypot(a[0] - v[0], a[1] - v[1]), db = Math.hypot(b[0] - v[0], b[1] - v[1]);
+        const ra = Math.min(R, da * 0.3) / da, rb = Math.min(R, db * 0.3) / db;
+        return `${j ? 'L' : 'M'}${(v[0] + (a[0] - v[0]) * ra).toFixed(1)} ${(v[1] + (a[1] - v[1]) * ra).toFixed(1)}Q${v[0].toFixed(1)} ${v[1].toFixed(1)} ${(v[0] + (b[0] - v[0]) * rb).toFixed(1)} ${(v[1] + (b[1] - v[1]) * rb).toFixed(1)}`;
+      }).join('') + 'Z');
       el.setAttribute('fill', TOON[t[0]][0]); el.setAttribute('fill-opacity', TOON[t[0]][1]);
       svg.append(el);
       const k0 = reduce ? 1 : old[i] ? old[i].k : 0, to0 = reduce ? 1 : old[i] ? old[i].to : 0;
@@ -68,9 +76,9 @@
         el.setAttribute('d', `M${x} ${y - r}L${x + n} ${y - n}L${x + r} ${y}L${x + n} ${y + n}L${x} ${y + r}L${x - n} ${y + n}L${x - r} ${y}L${x - n} ${y - n}Z`);
         el.setAttribute('class', 'play-ehe is-sara'); el.setAttribute('fill', '#FFFFFF');
       } else {
-        const r = 30 * s;
-        el.setAttribute('d', `M${x - r} ${y - r}h${2 * r}v${2 * r}h${-2 * r}Z`);
-        el.setAttribute('class', 'play-ehe'); el.setAttribute('fill', i % 2 ? '#FDEBE6' : '#E07866');
+        const r = 36 * s, c = r * 0.45, g = 2 * r - 2 * c;   /* ümarate nurkadega ruut */
+        el.setAttribute('d', `M${x - r + c} ${y - r}h${g}q${c} 0 ${c} ${c}v${g}q0 ${c} ${-c} ${c}h${-g}q${-c} 0 ${-c} ${-c}v${-g}q0 ${-c} ${c} ${-c}Z`);
+        el.setAttribute('class', 'play-ehe'); el.setAttribute('fill', EHE_V[i % 4]);
       }
       el.style.setProperty('--i', i); el.style.setProperty('--d', (1.6 + ((i * 7) % 5) * 0.35).toFixed(2) + 's');
       svg.append(el);
@@ -112,10 +120,10 @@
   function drawBits(dt) {
     cx.clearRect(0, 0, W, H);
     if (snowK > 0.01) {
-      cx.fillStyle = '#FFFFFF';
+      cx.fillStyle = document.documentElement.dataset.teema === 'tume' ? '#FFFFFF' : '#F2C9BF';
       snow.forEach(p => {
         p.y += p.v * dt; p.w += dt; if (p.y > H + 8) { p.y = -8; p.x = rnd(0, W); }
-        cx.globalAlpha = p.a * snowK; cx.fillRect(p.x + Math.sin(p.w) * 10 - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        cx.globalAlpha = p.a * snowK; cx.beginPath(); cx.arc(p.x + Math.sin(p.w) * 10, p.y, p.r, 0, 6.283); cx.fill();
       });
     }
     bits = bits.filter(b => b.t < b.life);
@@ -196,13 +204,12 @@
     if (document.hidden || alpha <= 0) { running = false; return; }
     const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
     cx.clearRect(0, 0, W, H);
-    /* Heledal hallil ei paista valge lumi välja, seepärast on helbel seal õrn vari */
-    const vari = document.documentElement.dataset.teema !== 'tume';
+    /* Heledal pinnal on lumi õrnroosad täpid nagu meili jõulukaardil, tumedal valged */
+    const lumi = document.documentElement.dataset.teema === 'tume' ? '#FFFFFF' : '#F2C9BF';
     snow.forEach(p => {
       p.y += p.v * dt; p.w += dt; if (p.y > H + 8) { p.y = -8; p.x = rnd(0, W); }
       const x = p.x + Math.sin(p.w) * 10 - p.r, y = p.y - p.r;
-      if (vari) { cx.globalAlpha = p.a * 0.16; cx.fillStyle = '#212529'; cx.fillRect(x - 1, y - 1, p.r * 2 + 2, p.r * 2 + 3); }
-      cx.globalAlpha = p.a; cx.fillStyle = '#FFFFFF'; cx.fillRect(x, y, p.r * 2, p.r * 2);
+      cx.globalAlpha = p.a; cx.fillStyle = lumi; cx.beginPath(); cx.arc(x + p.r, y + p.r, p.r, 0, 6.283); cx.fill();
     });
     requestAnimationFrame(frame);
   }
