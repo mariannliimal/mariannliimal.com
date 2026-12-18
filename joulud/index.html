@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#E07866">
+<meta name="theme-color" content="#F5F0E8">
 <meta property="og:title" content="Soovin teile rahulikku jõuluaega">
 <meta property="og:image" content="https://mariannliimal.com/joulud/meil/joulukaart-et.png">
 <meta property="og:url" content="https://mariannliimal.com/joulud/">
@@ -22,7 +22,7 @@
   /* Palett 13.12.2026 nagu avalehel: roosa toonid ja jahe sügav roheline */
   --roheline-500: #3F7765; --kuusk-900: #1F4A3D; --kuusk-700: #2B5F4E; --kuusk-600: #3F7765; --kuusk-500: #5F9482; --kuusk-300: #8FB5A6; --oranz-500: #E07866; --oranz-300: #FDEBE6; --sinine-700: #9A3A2D;
   /* Alias */
-  --pind: var(--oranz-500); --tekst: var(--valge);
+  --kreem-50: #F5F0E8; --pind: var(--kreem-50); --tekst: var(--kuusk-900); --lumi: var(--valge);
   --vahe-1: 4px; --vahe-2: 8px; --vahe-3: 12px; --vahe-4: 16px; --vahe-5: 32px; --vahe-6: 64px;
   /* Mapped */
   --kaart-pind: var(--pind); --kaart-tekst: var(--tekst);
@@ -36,10 +36,10 @@ html, body { height: 100%; }
 body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/1.4 'Albert Sans', system-ui, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
 .stage { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
 .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.stage polygon { will-change: transform; }
+.stage .tykk { will-change: transform; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-.stage polygon { transition: fill-opacity 0.9s; }
-.stage polygon.is-lit { fill-opacity: 0.95; transition-duration: 0.15s; }
+.stage .tykk { transition: fill-opacity 0.9s; }
+.stage .tykk.is-lit { fill-opacity: 0.95; transition-duration: 0.15s; }
 /* Ehted: valged neljaharulised sädemed ja soojad ruudud, mis vilguvad kumbki omas rütmis */
 .ehe { transform-box: fill-box; transform-origin: center; transform: scale(0); }
 .ehe.is-sara { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); }
@@ -106,7 +106,9 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   const kaader = q.has('kaader') ? +q.get('kaader') : null;   /* ?kaader=0…1: üks kaader GIF-i jaoks */
   const film = q.has('aeg');                         /* ?aeg=0: video ja GIF-i kaadrid, window.kaart(sekundid) seab kaardi sellesse hetke */
   /* ?tekst=roheline: näidis tumerohelise tekstiga */
-  if (q.get('tekst') === 'roheline') document.documentElement.style.setProperty('--tekst', '#1F4A3D');
+  /* ?pind=roosa|hall|korall: näidised teise pinnaga (vaikimisi kreem) */
+  { const P = { roosa: ['#FDEBE6', '#1F4A3D'], hall: ['#EAE7E1', '#1F4A3D'], korall: ['#E07866', '#FFFFFF'] }[q.get('pind')];
+    if (P) { document.documentElement.style.setProperty('--pind', P[0]); document.documentElement.style.setProperty('--tekst', P[1]); } }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   if (en) { root.lang = 'en'; document.title = 'A peaceful Christmas season - Mariann Liimal'; }
@@ -164,8 +166,14 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
     const old = pieces; pieces = [];
     TRI.forEach((t, i) => {
       const p = t.slice(1), cx = (p[0] + p[2] + p[4]) / 3, cy = (p[1] + p[3] + p[5]) / 3;
-      const el = document.createElementNS(NS, 'polygon');
-      el.setAttribute('points', p.map((v, j) => ((v - (j % 2 ? cy : cx)) * s).toFixed(1)).join(' '));
+      const el = document.createElementNS(NS, 'path'); el.setAttribute('class', 'tykk');
+      /* ümarad otsad: iga tipp lõigatakse ära ja asendatakse kaarega */
+      const q3 = [0, 1, 2].map(j => [(p[j * 2] - cx) * s, (p[j * 2 + 1] - cy) * s]), R = 26 * s;
+      el.setAttribute('d', q3.map((v, j) => {
+        const a = q3[(j + 2) % 3], b = q3[(j + 1) % 3], da = Math.hypot(a[0] - v[0], a[1] - v[1]), db = Math.hypot(b[0] - v[0], b[1] - v[1]);
+        const ra = Math.min(R, da * 0.3) / da, rb = Math.min(R, db * 0.3) / db;
+        return `${j ? 'L' : 'M'}${(v[0] + (a[0] - v[0]) * ra).toFixed(1)} ${(v[1] + (a[1] - v[1]) * ra).toFixed(1)}Q${v[0].toFixed(1)} ${v[1].toFixed(1)} ${(v[0] + (b[0] - v[0]) * rb).toFixed(1)} ${(v[1] + (b[1] - v[1]) * rb).toFixed(1)}`;
+      }).join('') + 'Z');
       el.setAttribute('fill', `var(${TOON[t[0]][0]})`); el.setAttribute('fill-opacity', TOON[t[0]][1]);
       svg.append(el);
       /* sisseringjoon: sinna mahub sõna kõige paremini */
@@ -184,7 +192,8 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
         el.setAttribute('class', 'ehe is-sara'); el.setAttribute('fill', 'var(--ehe-sara)');
       } else {
         const r = 36 * k;
-        el.setAttribute('d', `M${x - r} ${y - r}h${2 * r}v${2 * r}h${-2 * r}Z`);
+        const c = r * 0.45, g = 2 * r - 2 * c;   /* ümarate nurkadega ruut */
+        el.setAttribute('d', `M${x - r + c} ${y - r}h${g}q${c} 0 ${c} ${c}v${g}q0 ${c} ${-c} ${c}h${-g}q${-c} 0 ${-c} ${-c}v${-g}q0 ${-c} ${c} ${-c}Z`);
         el.setAttribute('class', 'ehe'); el.setAttribute('fill', `var(--ehe-${i % 4 + 1})`);
       }
       el.style.setProperty('--i', i); el.style.setProperty('--d', (1.6 + ((i * 7) % 5) * 0.35).toFixed(2) + 's');
@@ -229,6 +238,8 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 
   /* Pidu: kui kuusk on koos, lendavad konfetid ja hakkab sadama ruudulist lund */
   const cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
+  /* heledal pinnal on lumi õrn roosa, korallil valge */
+  const LUMI = q.get('pind') === 'korall' ? '#FFFFFF' : '#F2C9BF';
   const VARV = ['#FFFFFF', '#FDEBE6', '#F7BFB4', '#8FB5A6', '#1F4A3D', '#FFFFFF'];
   let bits = [], snow = [], snowK = 0;
   function sizeCanvas() {
@@ -253,7 +264,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
       snow.forEach(p => {
         p.y += p.v * dt; p.w += dt; if (p.y > H + 8) { p.y = -8; p.x = rnd(0, W); }
         const x = p.x + Math.sin(p.w) * 10 - p.r, y = p.y - p.r;
-        cx.globalAlpha = p.a * snowK; cx.fillStyle = '#FFFFFF'; cx.fillRect(x, y, p.r * 2, p.r * 2);
+        cx.globalAlpha = p.a * snowK; cx.fillStyle = LUMI; cx.beginPath(); cx.arc(x + p.r, y + p.r, p.r, 0, 6.283); cx.fill();
       });
     }
     bits = bits.filter(b => b.t < b.life);
