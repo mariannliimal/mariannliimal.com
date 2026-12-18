@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#EAE7E1">
+<meta name="theme-color" content="#E07866">
 <meta property="og:title" content="Soovin teile rahulikku jõuluaega">
 <meta property="og:image" content="https://mariannliimal.com/joulud/meil/joulukaart-et.png">
 <meta property="og:url" content="https://mariannliimal.com/joulud/">
@@ -22,12 +22,12 @@
   /* Palett 13.12.2026 nagu avalehel: roosa toonid ja jahe sügav roheline */
   --roheline-500: #3F7765; --kuusk-900: #1F4A3D; --kuusk-700: #2B5F4E; --kuusk-600: #3F7765; --kuusk-500: #5F9482; --kuusk-300: #8FB5A6; --oranz-500: #E07866; --oranz-300: #FDEBE6; --sinine-700: #9A3A2D;
   /* Alias */
-  --pind: var(--hall-soe-100); --tekst: var(--susi-700);
+  --pind: var(--oranz-500); --tekst: var(--valge);
   --vahe-1: 4px; --vahe-2: 8px; --vahe-3: 12px; --vahe-4: 16px; --vahe-5: 32px; --vahe-6: 64px;
   /* Mapped */
   --kaart-pind: var(--pind); --kaart-tekst: var(--tekst);
   --kuusk-tume: var(--kuusk-900); --kuusk-roheline: var(--kuusk-700); --kuusk-oliiv: var(--kuusk-600); --kuusk-hele: var(--kuusk-500); --kuusk-ere: var(--kuusk-300);
-  --ehe-sara: var(--valge); --ehe-soe: var(--oranz-300); --ehe-ere: var(--oranz-500);
+  --ehe-sara: var(--valge); --ehe-1: var(--roosa-500); --ehe-2: var(--oranz-300); --ehe-3: var(--kuusk-300); --ehe-4: var(--oranz-300);
   --serv: var(--vahe-5);
 }
 @media (max-width: 700px) { :root { --serv: var(--vahe-4); } }
@@ -105,6 +105,8 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   const still = q.has('pilt');                       /* ?pilt=1: valmis kuusk e-kirja pildi jaoks */
   const kaader = q.has('kaader') ? +q.get('kaader') : null;   /* ?kaader=0…1: üks kaader GIF-i jaoks */
   const film = q.has('aeg');                         /* ?aeg=0: video ja GIF-i kaadrid, window.kaart(sekundid) seab kaardi sellesse hetke */
+  /* ?tekst=roheline: näidis tumerohelise tekstiga */
+  if (q.get('tekst') === 'roheline') document.documentElement.style.setProperty('--tekst', '#1F4A3D');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   if (en) { root.lang = 'en'; document.title = 'A peaceful Christmas season - Mariann Liimal'; }
@@ -136,7 +138,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   ];
   /* Ehted: Figmas punased ja roosad ringid. Siin suured on valged sädemed, väikesed soojad ruudud, tipus täht */
   const EHE = [[771,635,1],[1339,1873,1],[1062,922,1],[462,1873,1],[640,1615,1],[687,1157,1],[992,1445,1],
-               [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[871,262,2]];
+               [734,875,0],[1133,1248,0],[1299,1575,0],[548,1445,0],[911,1693,0],[864,445,0],[930,700,0],[840,1290,0],[1180,1760,0],[980,1130,0],[760,1790,0],[871,262,2]];
   /* Toonid ja läbipaistvus nagu Figmas */
   const TOON = { t: ['--kuusk-tume', 0.9], r: ['--kuusk-roheline', 0.86], o: ['--kuusk-oliiv', 0.8], h: ['--kuusk-hele', 0.8], e: ['--kuusk-ere', 0.78] };
   const BX = 129, BY = 262, BW = 1496, BH = 1761;   /* kuuse piirid raamis */
@@ -181,9 +183,9 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
         el.setAttribute('d', `M${x} ${y - r}L${x + n} ${y - n}L${x + r} ${y}L${x + n} ${y + n}L${x} ${y + r}L${x - n} ${y + n}L${x - r} ${y}L${x - n} ${y - n}Z`);
         el.setAttribute('class', 'ehe is-sara'); el.setAttribute('fill', 'var(--ehe-sara)');
       } else {
-        const r = 30 * k;
+        const r = 36 * k;
         el.setAttribute('d', `M${x - r} ${y - r}h${2 * r}v${2 * r}h${-2 * r}Z`);
-        el.setAttribute('class', 'ehe'); el.setAttribute('fill', `var(${i % 2 ? '--ehe-soe' : '--ehe-ere'})`);
+        el.setAttribute('class', 'ehe'); el.setAttribute('fill', `var(--ehe-${i % 4 + 1})`);
       }
       el.style.setProperty('--i', i); el.style.setProperty('--d', (1.6 + ((i * 7) % 5) * 0.35).toFixed(2) + 's');
       ehted.append(el);
@@ -227,7 +229,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 
   /* Pidu: kui kuusk on koos, lendavad konfetid ja hakkab sadama ruudulist lund */
   const cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
-  const VARV = ['#FFFFFF', '#E07866', '#1F4A3D', '#9A3A2D', '#FDEBE6', '#212529', '#FFFFFF'];
+  const VARV = ['#FFFFFF', '#FDEBE6', '#F7BFB4', '#8FB5A6', '#1F4A3D', '#FFFFFF'];
   let bits = [], snow = [], snowK = 0;
   function sizeCanvas() {
     const d = Math.min(2, devicePixelRatio || 1);
@@ -251,7 +253,6 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
       snow.forEach(p => {
         p.y += p.v * dt; p.w += dt; if (p.y > H + 8) { p.y = -8; p.x = rnd(0, W); }
         const x = p.x + Math.sin(p.w) * 10 - p.r, y = p.y - p.r;
-        cx.globalAlpha = p.a * snowK * 0.16; cx.fillStyle = '#212529'; cx.fillRect(x - 1, y - 1, p.r * 2 + 2, p.r * 2 + 3);
         cx.globalAlpha = p.a * snowK; cx.fillStyle = '#FFFFFF'; cx.fillRect(x, y, p.r * 2, p.r * 2);
       });
     }
