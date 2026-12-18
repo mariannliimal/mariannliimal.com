@@ -50,17 +50,19 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 @keyframes ehe-ruut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5) rotate(90deg); } }
 .is-still .ehe, .is-still.is-done .ehe { animation: none; transform: none; }
 
-.foot { position: fixed; left: var(--serv); right: var(--serv); bottom: var(--serv); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: var(--vahe-4); text-align: center; pointer-events: none; }
-.name { pointer-events: auto; color: inherit; text-decoration: none; font-size: 16px; line-height: 20px; font-weight: 400; }
+.foot { position: fixed; left: var(--serv); right: var(--serv); bottom: calc(var(--serv) + 52px); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: var(--vahe-4); text-align: center; pointer-events: none; }
+/* Soovija nimi tervituse all, veebilehe viide eraldi all servas */
+.name { font-size: 20px; line-height: 24px; font-weight: 400; }
+.site { position: fixed; left: 0; right: 0; bottom: var(--serv); z-index: 2; width: max-content; margin: 0 auto; color: inherit; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.02em; }
 .greet { font-weight: 300; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
 .greet span { display: inline-block; opacity: 0; transform: translateY(0.4em); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 90ms + 500ms); }
 .is-done .greet span { opacity: 1; transform: none; }
 .again { position: fixed; right: var(--serv); bottom: var(--serv); z-index: 2; appearance: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 20px; padding: var(--vahe-1) 0; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.6s 1.6s, visibility 0s 1.6s; }
 .is-done .again { opacity: 1; visibility: visible; }
-.again:focus-visible, .name:focus-visible { outline: 2px solid var(--susi-900); outline-offset: var(--vahe-1); }
+.again:focus-visible, .site:focus-visible { outline: 2px solid var(--susi-900); outline-offset: var(--vahe-1); }
 .is-still .again { display: none; }
 .is-still .greet span { transition: none; }
-@media (max-width: 700px) { .greet { font-size: clamp(32px, 9.6vw, 44px); } .foot { bottom: calc(var(--serv) + 40px); } }
+@media (max-width: 700px) { .greet { font-size: clamp(32px, 9.6vw, 44px); } html:not(.is-still) .site { margin: 0; left: var(--serv); bottom: calc(var(--serv) + 4px); } }
 .valgus { opacity: 0; transition: opacity 1.6s; }
 .is-done .valgus { opacity: 1; }
 .is-still .valgus { transition: none; }
@@ -84,8 +86,9 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 <div class="stage" aria-hidden="true"><svg></svg><canvas></canvas></div>
 <div class="foot">
   <p class="greet" data-et="Soovin teile rahulikku jõuluaega" data-en="Wishing you a peaceful Christmas season"></p>
-  <a class="name" href="https://mariannliimal.com">Mariann Liimal</a>
+  <p class="name">Mariann</p>
 </div>
+<a class="site" href="https://mariannliimal.com">mariannliimal.com</a>
 <button class="again" type="button" data-et="Uuesti" data-en="Again"></button>
 
 <script>
@@ -138,7 +141,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
     W = innerWidth; H = innerHeight;
     const wide = W > 700;
     /* Kuusk seisab keskel, tervitus ja nimi selle all */
-    const footH = document.querySelector('.foot').getBoundingClientRect().height + (wide ? 32 : 56);
+    const footH = document.querySelector('.foot').getBoundingClientRect().height + (wide ? 84 : 68);
     const top = wide ? 48 : 40, boxW = wide ? W * 0.6 : W - 32, boxH = Math.max(160, H - top - footH - 32);
     s = Math.min(boxW / BW, boxH / BH);
     ox = W / 2 - (BX + BW / 2) * s;
