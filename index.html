@@ -6,7 +6,7 @@
 <title>Mariann Liimal - UX/UI disain ja bränding</title>
 <meta name="description" content="Mariann Liimal - UX/UI designer and brand builder in Tallinn and Málaga. Visual problem solver.">
 <meta name="author" content="Mariann Liimal">
-<meta name="theme-color" content="#F7BFB4">
+<meta name="theme-color" content="#EAE7E1">
 <meta property="og:title" content="Mariann Liimal">
 <meta property="og:description" content="Service design, UX/UI and branding in Tallinn and Málaga.">
 <meta property="og:type" content="website">
@@ -19,9 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=89">
-<link rel="stylesheet" href="css/leht.css?v=89">
+<link rel="stylesheet" href="css/tokens.css?v=92">
+<link rel="stylesheet" href="css/leht.css?v=92">
 <script>document.documentElement.classList.add('js');</script>
+<script src="js/teema.js?v=92"></script>
 </head>
 <body>
 
@@ -34,12 +35,14 @@
       <button type="button" data-lang="et" aria-pressed="true">ET</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </span>
+    <button type="button" class="teema" aria-pressed="false" aria-label="Tume režiim" data-i18n-aria="teema"></button>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menüü" data-i18n-aria="menu.open"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <nav class="menu" id="menu" aria-label="Peamenüü" data-i18n-aria="nav.label" hidden>
   <a href="#tood" data-i18n="nav.work">Tööd</a>
+  <a href="#teenused" data-i18n="nav.services">Teenused</a>
   <a href="#meetod" data-i18n="nav.method">Meetod</a>
   <a href="#minust" data-i18n="nav.about">Minust</a>
   <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
@@ -63,6 +66,18 @@
   <section class="blocks" id="tood" aria-labelledby="tood-title" data-side="Valitud tööd" data-side-en="Featured work">
     <h2 class="sr-only" id="tood-title" data-i18n="blocks.title">Valitud tööd</h2>
     <div class="blocks-list"></div>
+  </section>
+
+  <section class="svc" id="teenused" aria-labelledby="teenused-title" data-side="Teenused" data-side-en="Services">
+    <h2 id="teenused-title" data-i18n="svc.title">Teenused</h2>
+    <ul class="svc-list">
+      <li><b data-i18n="svc.brand">Brändistrateegia ja visuaalne identiteet</b><span class="svc-ex" data-tood="kaksteist saaristo pro-space"></span></li>
+      <li><b data-i18n="svc.web">Veebidisain ja veebiarendus</b><span class="svc-ex" data-tood="develly kaksteist eramaa"></span></li>
+      <li><b data-i18n="svc.ux">UX/UI ja digitoodete disain</b><span class="svc-ex" data-tood="tikirent saaristo wolt"></span></li>
+      <li><b data-i18n="svc.graafika">Graafiline disain ja pakendidisain</b><span class="svc-ex" data-tood="themo"></span></li>
+      <li><b data-i18n="svc.foto">Fotograafia ja fototöötlus</b><span class="svc-ex" data-tood="themo"></span></li>
+      <li><b data-i18n="svc.loov">Loovjuhtimine</b><span class="svc-ex" data-tood="bolt tele2 finest"></span></li>
+    </ul>
   </section>
 
   <section class="how" id="meetod" aria-labelledby="meetod-title" data-side="Kuidas ma töötan" data-side-en="How I work">
@@ -113,10 +128,10 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=89"></script>
-<script src="js/andmed.js?v=89"></script>
-<script src="js/leht.js?v=89"></script>
-<script src="js/samm.js?v=89"></script>
-<script src="js/kuusk.js?v=89"></script>
+<script src="js/main.js?v=92"></script>
+<script src="js/andmed.js?v=92"></script>
+<script src="js/leht.js?v=92"></script>
+<script src="js/samm.js?v=92"></script>
+<script src="js/kuusk.js?v=92"></script>
 </body>
 </html>

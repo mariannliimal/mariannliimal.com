@@ -14,6 +14,9 @@
   --mets-300: #8FB5A6;
   --mets-500: #3F7765;
   --mets-700: #1F4A3D;
+  /* Lehe pind 18.12.2026: soe hele hall, tume režiim lülitist. Roosa on aktsent, mitte pind. */
+  --hall-soe-100: #EAE7E1; --hall-soe-200: #DEDAD2; --hall-soe-700: #55504A;
+  --hall-tume-900: #1C1E20; --hall-tume-800: #26292C; --hall-hele-50: #F2EFEA; --hall-hele-300: #B4B0AA;
   --susi-500: #212529;
   --susi-700: #121212;
   --font-family-albert: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -26,22 +29,36 @@
   --font-weight-heading: var(--font-weight-light);
   --font-weight-body: var(--font-weight-light);
   --font-weight-label: var(--font-weight-medium);
+  /* Alias: lehe pind ja tint. Taustakatsetus (allpool) kirjutab üle ainult need. */
+  --color-page: var(--hall-soe-100);
+  --color-page-subtle: var(--hall-soe-200);
+  --color-ink: var(--susi-500);
+  --color-ink-muted: var(--hall-soe-700);
+  --color-dark: var(--susi-700);
+  --color-on-dark: var(--roosa-500);
+  --color-on-dark-muted: #D0D0D0;
   /* Mapped */
-  --surface-default: var(--roosa-500);
-  --surface-subtle: var(--roosa-600);
-  --surface-inverse: var(--susi-700);
-  --text-default: var(--susi-500);
-  --text-muted: #5E4F4E;
-  --text-inverse: var(--roosa-500);
-  --text-inverse-muted: #D0D0D0;
-  --border-strong: var(--susi-500);
-  --border-focus: var(--susi-500);
-  --border-focus-inverse: var(--roosa-500);
+  --surface-default: var(--color-page);
+  --surface-subtle: var(--color-page-subtle);
+  --surface-inverse: var(--color-dark);
+  --text-default: var(--color-ink);
+  --text-muted: var(--color-ink-muted);
+  --text-inverse: var(--color-on-dark);
+  --text-inverse-muted: var(--color-on-dark-muted);
+  --border-strong: var(--color-ink);
+  --border-focus: var(--color-ink);
+  --border-focus-inverse: var(--color-on-dark);
   --gutter: 8.33vw;
   --font-size-display: clamp(40px, 6.25vw, 90px);
   --font-size-lead: clamp(26px, 4vw, 58px);
   --font-size-title: clamp(22px, 2.1vw, 30px);
 }
+
+/* Tume režiim (Marianni valik 18.12.2026): lüliti ülaribal, js/teema.js paneb html-ile data-teema="tume".
+   Üle kirjutatakse ainult Alias-tasand, roosa jääb tumeda pinna teksti aktsendiks. */
+:root[data-teema="tume"] { --color-page: var(--hall-tume-900); --color-page-subtle: var(--hall-tume-800); --color-ink: var(--hall-hele-50); --color-ink-muted: var(--hall-hele-300); --color-dark: #0D0E0F; }
+:root[data-teema="tume"] .play.is-done .play-valgus { opacity: 0.22; }
+:root[data-teema="tume"] .copy-box i { box-shadow: 0 0 0 1px rgb(242 239 234 / 0.14); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -77,6 +94,11 @@ ul { list-style: none; }
 .lang[hidden] { display: none; }
 .lang button { opacity: 0.45; }
 .lang button[aria-pressed="true"] { opacity: 1; }
+/* Tumeda režiimi lüliti: pooleks täidetud ruut, sama keel mis kursoril ja külgsildil */
+.teema { position: relative; width: 44px; height: 44px; margin: -9px -8px -9px 0; display: grid; place-items: center; }
+.teema::before { content: ''; width: 20px; height: 20px; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.teema[aria-pressed="true"]::before { transform: rotate(180deg); }
+body, .top { transition: background-color 0.4s, color 0.4s; }
 .burger { width: 34px; height: 26px; display: grid; align-content: space-between; justify-items: end; }
 .burger i { display: block; height: 2px; background: currentColor; transition: transform 0.3s, width 0.3s, opacity 0.2s; }
 .burger i:nth-child(1) { width: 24px; } .burger i:nth-child(2) { width: 34px; } .burger i:nth-child(3) { width: 24px; justify-self: start; }
@@ -147,11 +169,20 @@ ul { list-style: none; }
 .lead p { max-width: 17.5em; font-size: var(--font-size-lead); line-height: 1.14; letter-spacing: -0.012em; text-wrap: balance; }
 .lead b { font-weight: var(--font-weight-semibold); }
 
+/* Teenused: mida saab tellida, iga rea kõrval tööd, mis seda näitavad */
+.svc { padding: clamp(64px, 12svh, 128px) var(--gutter) 0; }
+.svc h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(24px, 5svh, 48px); }
+.svc-list li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--border-strong); }
+.svc-list li:last-child { border-bottom: 1px solid var(--border-strong); }
+.svc-list b { font-size: clamp(22px, 2.6vw, 38px); line-height: 1.12; font-weight: var(--font-weight-display); letter-spacing: -0.015em; }
+.svc-ex { font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.svc-ex a { color: var(--text-default); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
 /* Kuidas ma töötan: viis rida ja joonis ühel ekraanil (js/samm.js). Aktiivse rea peale tõmmatakse joon. */
 .how { padding: clamp(64px, 12svh, 128px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .how h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(24px, 5svh, 48px); }
 .how-list { list-style: none; }
-.how-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 4px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid rgb(33 37 41 / 0.3); }
+.how-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 4px 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .how-list b { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.1; font-weight: var(--font-weight-display); letter-spacing: -0.015em; }
 .how-list span { font-size: 16px; line-height: 1.35; }
 .how-list li::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--text-default); transform: scaleX(0); transform-origin: left; }
@@ -216,8 +247,8 @@ ul { list-style: none; }
 .p-body > p { font-size: var(--font-size-md); line-height: 1.4; }
 .p-body > p:first-child { font-size: var(--font-size-title); line-height: 1.25; letter-spacing: -0.01em; }
 .p-pairs { list-style: none; margin: var(--spacing-gap-lg) 0 0; padding: 0; }
-.p-pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); padding: var(--spacing-gap-xl) 0; border-top: 1px solid var(--border-default, rgb(33 37 41 / 0.25)); }
-.p-pairs li:last-child { border-bottom: 1px solid var(--border-default, rgb(33 37 41 / 0.25)); }
+.p-pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); padding: var(--spacing-gap-xl) 0; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.p-pairs li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .p-pairs small { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: var(--spacing-gap-sm); }
 .p-pairs p { font-size: var(--font-size-md); line-height: 1.35; }
 .p-pairs div + div p { font-weight: var(--font-weight-regular); }
@@ -248,9 +279,9 @@ ul { list-style: none; }
 /* Kõik tööd: nimekiri, hiire all tuleb pilt */
 .all { position: relative; padding: clamp(40px, 8svh, 100px) var(--gutter) clamp(96px, 16svh, 180px); }
 .all h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(32px, 6svh, 64px); }
-.all-list li { border-top: 1px solid var(--susi-500); transition: padding-left 0.3s; }
+.all-list li { border-top: 1px solid var(--border-strong); transition: padding-left 0.3s; }
 .all-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--spacing-gap-xl); align-items: baseline; padding: 18px 0; text-decoration: none; }
-.all-list li:last-child { border-bottom: 1px solid var(--susi-500); }
+.all-list li:last-child { border-bottom: 1px solid var(--border-strong); }
 .all-list li:hover { padding-left: 16px; }
 .all-name { font-size: var(--font-size-title); line-height: 1.2; }
 .all-tags { font-size: var(--font-size-sm); color: var(--text-muted); }
@@ -274,9 +305,11 @@ ul { list-style: none; }
 /* Kandiline kursor: täidetud ruut hiire all, raam tuleb järele.
    Lingi peal raam pöördub teravikule, töö peal läheb suureks plussiga. Tumeda peal roosa (is-inv). */
 .has-cur, .has-cur * { cursor: none !important; }
-.cur { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; color: var(--susi-700); opacity: 0; transition: opacity 0.2s, color 0.2s; }
+.cur { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; color: var(--text-default); opacity: 0; transition: opacity 0.2s, color 0.2s; }
 .cur.is-on { opacity: 1; }
-.cur.is-inv { color: var(--roosa-500); }
+.cur.is-inv { color: var(--text-inverse); }
+/* Heleda tööploki peal alati tume (loeb tumeda tausta korral) */
+.cur.is-ink { color: var(--susi-700); }
 .cur i, .cur b { position: absolute; left: 0; top: 0; display: block; }
 .cur i { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: currentColor; transform: translate(var(--x, 0), var(--y, 0)); }
 .cur b { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 2px solid currentColor; transform: translate(var(--fx, 0), var(--fy, 0)) rotate(var(--rot, 0deg)) scale(var(--s, 1)); transition: width 0.25s, height 0.25s, margin 0.25s, background-color 0.25s; }
@@ -315,6 +348,9 @@ ul { list-style: none; }
   .how-list li { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
   .how-list b { font-size: 24px; }
   .how-list span { font-size: 15px; }
+  .svc { padding-top: 48px; }
+  .svc-list li { grid-template-columns: 1fr; padding: 12px 0; }
+  .svc-ex a { display: inline-block; padding: 6px 0; }
   .marquee { padding: 24px 0; }
   .all { padding-block: 32px 64px; }
   .all-list:not(.is-open) li:nth-child(n + 7) { display: none; }

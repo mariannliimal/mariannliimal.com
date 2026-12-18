@@ -55,13 +55,20 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 .name { font-size: 20px; line-height: 24px; font-weight: 400; }
 .site { position: fixed; left: 0; right: 0; bottom: var(--serv); z-index: 2; width: max-content; margin: 0 auto; color: inherit; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.02em; }
 .greet { font-weight: 300; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
-.greet span { display: inline-block; opacity: 0; transform: translateY(0.4em); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 90ms + 500ms); }
-.is-done .greet span { opacity: 1; transform: none; }
+.greet .w { display: inline-block; white-space: nowrap; }
+/* Tervitus tuleb tähthaaval: iga täht tõuseb, pöördub paika ja läheb teravaks */
+.greet .ch { display: inline-block; opacity: 0; transform: translateY(0.7em) rotate(9deg); filter: blur(8px); transition: opacity 0.7s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.7s; transition-delay: calc(var(--i) * 34ms + 500ms); }
+.is-done .greet .ch { opacity: 1; transform: none; filter: none; }
+.name { opacity: 0; transform: translateY(8px); transition: opacity 0.8s 1.9s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.9s; }
+.is-done .name { opacity: 1; transform: none; }
+.is-still .name { transition: none; }
+/* Soovisõnad kuuse tükkidel */
+.sona { fill: var(--valge, #fff); font-weight: 400; letter-spacing: 0.01em; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .again { position: fixed; right: var(--serv); bottom: var(--serv); z-index: 2; appearance: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 20px; padding: var(--vahe-1) 0; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.6s 1.6s, visibility 0s 1.6s; }
 .is-done .again { opacity: 1; visibility: visible; }
 .again:focus-visible, .site:focus-visible { outline: 2px solid var(--susi-900); outline-offset: var(--vahe-1); }
 .is-still .again { display: none; }
-.is-still .greet span { transition: none; }
+.is-still .greet .ch { transition: none; }
 @media (max-width: 700px) { .greet { font-size: clamp(32px, 9.6vw, 44px); } html:not(.is-still) .site { margin: 0; left: var(--serv); bottom: calc(var(--serv) + 4px); } }
 .valgus { opacity: 0; transition: opacity 1.6s; }
 .is-done .valgus { opacity: 1; }
@@ -79,7 +86,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 .cur.is-down { --s: 0.8; }
 .has-cur, .has-cur * { cursor: none !important; }
 
-@media (prefers-reduced-motion: reduce) { .greet span, .again { transition: none; } .ehe, .is-done .ehe { animation: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .greet .ch, .name, .again { transition: none; } .ehe, .is-done .ehe { animation: none; transform: none; } }
 </style>
 </head>
 <body>
@@ -107,7 +114,11 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   const greet = document.querySelector('.greet');
   const txt = greet.dataset[en ? 'en' : 'et'];
   greet.setAttribute('aria-label', txt);
-  greet.innerHTML = txt.split(' ').map((w, i) => `<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+  let chI = 0;
+  greet.innerHTML = txt.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="ch" style="--i:${chI++}">${c}</span>`).join('')}</span>`).join(' ');
+  /* Head soovid: iga sõna sõidab oma kuusetüki peal kohale (lause „Soovin teile …“ jätk) */
+  const SONAD = en ? ['laughter', 'warmth', 'health', 'peace', 'light', 'rest', 'time', 'snow', 'joy'] : ['puhkust', 'soojust', 'valgust', 'tervist', 'rõõmu', 'naeru', 'rahu', 'aega', 'lund'];
+  const RUUT = [4, 0, 8, 2, 6, 1, 7, 3, 5];
   const again = document.querySelector('.again');
   again.textContent = again.dataset[en ? 'en' : 'et'];
 
@@ -135,7 +146,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   let seed = 12;
   const rand = () => { if (kaader === null && !film) return Math.random(); seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const rnd = (a, b) => a + rand() * (b - a);
-  let W = 0, H = 0, s = 1, ox = 0, oy = 0, pieces = [], ehted;
+  let W = 0, H = 0, s = 1, ox = 0, oy = 0, pieces = [], ehted, tt = still || kaader !== null ? 9 : 0;
 
   function build() {
     W = innerWidth; H = innerHeight;
@@ -155,7 +166,10 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
       el.setAttribute('points', p.map((v, j) => ((v - (j % 2 ? cy : cx)) * s).toFixed(1)).join(' '));
       el.setAttribute('fill', `var(${TOON[t[0]][0]})`); el.setAttribute('fill-opacity', TOON[t[0]][1]);
       svg.append(el);
-      const pc = { el, gx: ox + cx * s, gy: oy + cy * s, k: old[i] ? old[i].k : 0, to: old[i] ? old[i].to : 0 };
+      /* sisseringjoon: sinna mahub sõna kõige paremini */
+      const la = Math.hypot(p[2] - p[4], p[3] - p[5]), lb = Math.hypot(p[0] - p[4], p[1] - p[5]), lc = Math.hypot(p[0] - p[2], p[1] - p[3]), per = la + lb + lc;
+      const pc = { el, tone: t[0], ph: (i * 2.399) % 6.283, ix: (la * p[0] + lb * p[2] + lc * p[4]) / per - cx, iy: (la * p[1] + lb * p[3] + lc * p[5]) / per - cy,
+        inr: Math.abs((p[2] - p[0]) * (p[5] - p[1]) - (p[4] - p[0]) * (p[3] - p[1])) / per, gx: ox + cx * s, gy: oy + cy * s, k: old[i] ? old[i].k : 0, to: old[i] ? old[i].to : 0 };
       scatter(pc); pieces.push(pc);
     });
     ehted = document.createElementNS(NS, 'g');
@@ -175,18 +189,39 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
       ehted.append(el);
     });
     svg.append(ehted);
+    /* Üheksa suurimat tumedat tükki kannavad sõna, pikem sõna suuremal tükil */
+    const sg = document.createElementNS(NS, 'g');
+    pieces.filter(pc => pc.tone === 't' || pc.tone === 'r').sort((a, b) => b.inr - a.inr).slice(0, SONAD.length).forEach((pc, j) => {
+      pc.cell = RUUT[j]; pc.j = j; scatter(pc);
+      pc.txt = document.createElementNS(NS, 'text'); pc.txt.setAttribute('class', 'sona'); pc.txt.textContent = SONAD[j]; sg.append(pc.txt);
+    });
+    svg.append(sg);
     paint();
   }
   function scatter(pc) {
     pc.sx = rnd(W * 0.06, W * 0.94); pc.sy = rnd(H * 0.08, H * 0.92);
-    pc.sr = rnd(-140, 140); pc.ss = rnd(0.45, 1);
+    pc.sr = rnd(-140, 140); pc.ss = rnd(0.4, 0.85);
+    if (pc.cell != null) {   /* sõnaga tükk: oma ruut kolm korda kolm võrgus, suurem ja vähem viltu, et sõna oleks loetav */
+      const cw = W * 0.84 / 3, ch = H * 0.74 / 3;
+      pc.sx = W * 0.08 + (pc.cell % 3 + rnd(0.34, 0.66)) * cw; pc.sy = H * 0.09 + (Math.floor(pc.cell / 3) + rnd(0.34, 0.66)) * ch;
+      pc.sr = rnd(-24, 24); pc.ss = Math.min(1.4, Math.max(0.62, (W > 700 ? 50 : 42) / (pc.inr * s)));
+    }
   }
   const ease = k => k * k * (3 - 2 * k);
   function paint() {
     pieces.forEach(pc => {
-      const e = ease(pc.k);
-      pc.x = pc.sx + (pc.gx - pc.sx) * e; pc.y = pc.sy + (pc.gy - pc.sy) * e;
-      pc.el.setAttribute('transform', `translate(${pc.x.toFixed(1)} ${pc.y.toFixed(1)}) rotate(${((1 - e) * pc.sr).toFixed(1)}) scale(${(pc.ss + (1 - pc.ss) * e).toFixed(3)})`);
+      const e = ease(pc.k), fl = reduce ? 0 : 1 - e;
+      /* laiali olles tükid hõljuvad vaikselt */
+      pc.x = pc.sx + (pc.gx - pc.sx) * e + Math.sin(tt * 0.6 + pc.ph) * 8 * fl; pc.y = pc.sy + (pc.gy - pc.sy) * e + Math.cos(tt * 0.5 + pc.ph * 1.7) * 10 * fl;
+      const rot = (1 - e) * pc.sr + Math.sin(tt * 0.4 + pc.ph) * 5 * fl, sc = pc.ss + (1 - pc.ss) * e;
+      pc.el.setAttribute('transform', `translate(${pc.x.toFixed(1)} ${pc.y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+      if (pc.txt) {
+        const a = rot * Math.PI / 180, k = s * sc, sisse = Math.max(0, Math.min(1, (tt - 0.25 - pc.j * 0.1) / 0.7)), ara = Math.max(0, Math.min(1, (e - 0.3) / 0.45));
+        pc.txt.setAttribute('x', (pc.x + (pc.ix * Math.cos(a) - pc.iy * Math.sin(a)) * k).toFixed(1));
+        pc.txt.setAttribute('y', (pc.y + (pc.ix * Math.sin(a) + pc.iy * Math.cos(a)) * k + (1 - sisse) * 10).toFixed(1));
+        pc.txt.setAttribute('font-size', Math.max(13, Math.min(26, pc.inr * k * 0.5)).toFixed(1));
+        pc.txt.setAttribute('opacity', (sisse * (1 - ara)).toFixed(3));
+      }
     });
   }
 
@@ -235,16 +270,18 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
 
   /* Film: kogu kaart on aja funktsioon, et video ja GIF tuleksid iga kord ühesugused (skriptid kaustas ../joulukaart-tee) */
   if (film) {
-    const T0 = 0.7, TA = 3.4, DUR = 1.2, TD = T0 + TA, cl = v => Math.max(0, Math.min(1, v));
-    const spans = [...greet.querySelectorAll('span')], n = pieces.length;
+    const T0 = 2.3, TA = 3.4, DUR = 1.2, TD = T0 + TA, cl = v => Math.max(0, Math.min(1, v));
+    const spans = [...greet.querySelectorAll('.ch')], nimi = document.querySelector('.name'), n = pieces.length;
     const jrk = pieces.map((_, i) => [rand(), i]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
     let simT = 0, peol = false;
     window.kaart = t => {
       const ehed = [...svg.querySelectorAll('.ehe')], valgus = svg.querySelector('.valgus'), u = t - TD;
+      tt = t;
       jrk.forEach((pi, o) => { const pc = pieces[pi]; pc.k = cl((t - T0 - (o / n) * (TA - DUR)) / DUR); pc.el.style.transition = 'none'; });
       paint();
       valgus.style.opacity = cl(u / 1.6);
-      spans.forEach((sp, i) => { const p = cl((u - 0.5 - i * 0.09) / 0.8), e = 1 - Math.pow(1 - p, 3); sp.style.opacity = p; sp.style.transform = `translateY(${((1 - e) * 0.4).toFixed(3)}em)`; });
+      spans.forEach((sp, i) => { const p = cl((u - 0.5 - i * 0.034) / 0.8), e = 1 - Math.pow(1 - p, 3); sp.style.opacity = p; sp.style.transform = `translateY(${((1 - e) * 0.7).toFixed(3)}em) rotate(${((1 - e) * 9).toFixed(2)}deg)`; sp.style.filter = p < 1 ? `blur(${((1 - p) * 8).toFixed(1)}px)` : 'none'; });
+      { const p = cl((u - 1.9) / 0.8), e = 1 - Math.pow(1 - p, 3); nimi.style.opacity = p; nimi.style.transform = `translateY(${((1 - e) * 8).toFixed(1)}px)`; }
       ehed.forEach((el, i) => {
         const p = cl((u - 0.1 - i * 0.06) / 0.7), c = 2.2, back = 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2);
         const d = 1.6 + ((i * 7) % 5) * 0.35, ph = u > 0.8 + i * 0.06 ? ((u - 0.8 - i * 0.06) % d) / d : 0, m = (1 - Math.cos(ph * 2 * Math.PI)) / 2;
@@ -302,7 +339,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
       const left = pieces.filter(pc => pc.to < 1);
       left[Math.floor(Math.random() * left.length)].to = 1; lastAuto = now;
     }
-    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; tt += dt;
     const isDone = root.classList.contains('is-done');
     if (!open && !isDone && pieces.every(pc => pc.k > 0.9)) { done(true); party(); }
     snowK += ((isDone ? 1 : 0) - snowK) * Math.min(1, dt * 1.5);
@@ -315,7 +352,7 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   const start = () => { if (!running && !document.hidden) { running = true; prev = 0; last = 0; requestAnimationFrame(frame); } };
   document.addEventListener('visibilitychange', start);
   again.addEventListener('click', () => {
-    done(false); active = false; bits = [];
+    done(false); active = false; bits = []; tt = 0;
     pieces.forEach(pc => { scatter(pc); pc.to = 0; });
     lastIn = performance.now(); lastAuto = 0;
   });

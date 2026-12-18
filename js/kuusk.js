@@ -195,10 +195,14 @@
   function frame(now) {
     if (document.hidden || alpha <= 0) { running = false; return; }
     const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
-    cx.clearRect(0, 0, W, H); cx.fillStyle = '#FFFFFF';
+    cx.clearRect(0, 0, W, H);
+    /* Heledal hallil ei paista valge lumi välja, seepärast on helbel seal õrn vari */
+    const vari = document.documentElement.dataset.teema !== 'tume';
     snow.forEach(p => {
       p.y += p.v * dt; p.w += dt; if (p.y > H + 8) { p.y = -8; p.x = rnd(0, W); }
-      cx.globalAlpha = p.a; cx.fillRect(p.x + Math.sin(p.w) * 10 - p.r, p.y - p.r, p.r * 2, p.r * 2);
+      const x = p.x + Math.sin(p.w) * 10 - p.r, y = p.y - p.r;
+      if (vari) { cx.globalAlpha = p.a * 0.16; cx.fillStyle = '#212529'; cx.fillRect(x - 1, y - 1, p.r * 2 + 2, p.r * 2 + 3); }
+      cx.globalAlpha = p.a; cx.fillStyle = '#FFFFFF'; cx.fillRect(x, y, p.r * 2, p.r * 2);
     });
     requestAnimationFrame(frame);
   }

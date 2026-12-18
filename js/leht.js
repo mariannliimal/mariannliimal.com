@@ -24,6 +24,8 @@
         <i class="blk-arrow" aria-hidden="true"></i>
       </a>`).join('');
     if (list) list.innerHTML = WORKS.filter(w => !w.esil).map(w => `<li data-img="${w.img}"><a href="too.html?t=${w.img}"><span class="all-name">${pick(w.title)}</span><span class="all-tags">${w.tags[L()]}</span></a></li>`).join('');
+    /* Teenuse rea näited: lingid töödele, mis andmefailis olemas on */
+    $$('.svc-ex').forEach(el => { el.innerHTML = el.dataset.tood.split(' ').map(k => WORKS.find(w => w.img === k)).filter(Boolean).map(w => `<a href="too.html?t=${w.img}">${pick(w.title)}</a>`).join(', '); });
     more();
     onScroll();
   }
@@ -111,6 +113,7 @@
       cur.classList.toggle('is-work', work);
       cur.classList.toggle('is-link', !work && !!(el && el.closest('a, button')));
       cur.classList.toggle('is-art', !!(el && el.closest('.play')));
+      cur.classList.toggle('is-ink', !!(el && el.closest('.blk:not([data-inv]), .p-next:not([data-inv])')));
       cur.classList.toggle('is-inv', !!(el && el.closest('.foot, .menu, [data-inv], .top.is-dark')));
     }
     addEventListener('pointermove', e => {
