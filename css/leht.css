@@ -178,6 +178,14 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
 .svc-ex { font-size: 16px; line-height: 1.5; color: var(--text-muted); }
 .svc-ex a { color: var(--text-default); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
+/* Kliendi tagasiside: üks tsitaat suures kirjas, all klient lingina tööle. */
+.quote { padding: clamp(48px, 10svh, 112px) var(--gutter); }
+.quote figure { max-width: 24em; font-size: clamp(22px, 2.9vw, 42px); }
+.quote blockquote { text-indent: -0.42em; line-height: 1.2; letter-spacing: -0.012em; text-wrap: pretty; }
+.quote figcaption { margin-top: clamp(20px, 4svh, 36px); font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+.quote figcaption a { color: var(--text-default); text-decoration-thickness: 1px; text-underline-offset: 0.2em; margin-right: 8px; }
+@media (max-width: 600px) { .quote blockquote { text-indent: 0; } }
+
 /* Kuidas ma töötan: viis rida ja joonis ühel ekraanil (js/samm.js). Aktiivse rea peale tõmmatakse joon. */
 .how { padding: clamp(64px, 12svh, 128px) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .how h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(24px, 5svh, 48px); }

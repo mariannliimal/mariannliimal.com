@@ -40,6 +40,8 @@ const EN = {
   'hero.art': 'Living drawing: orange and black striped cloth that falls into folds and moves',
   'skip.too': 'Skip to content',
   'menu.open': 'Menu', 'teema': 'Dark mode', 'blocks.title': 'Featured work', 'all.title': 'More work', 'how.title': 'How I work', 'nav.services': 'Services', 'svc.title': 'Services',
+  'quote.title': 'Client feedback', 'quote.who': 'interior architecture studio',
+  'quote.text': '“I liked that it started with questions, to understand the work and our expectations, rather than going straight to a price quote. The option to split the work into stages. And how precisely the result matched the brief. The whole design is thought through, justified and logical.”',
   'svc.brand': 'Brand strategy and visual identity', 'svc.web': 'Web design and development', 'svc.ux': 'UX/UI and digital product design',
   'svc.graafika': 'Graphic and packaging design', 'svc.foto': 'Photography and retouching', 'svc.loov': 'Creative direction',
   'about.title': 'About',
