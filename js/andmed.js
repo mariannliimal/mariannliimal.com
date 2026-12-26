@@ -702,12 +702,12 @@ window.WORKS = [
     ],
     "p": [
      [
-      "Avalehe hero on ettevõtte otsing: ettevõtja sisestab nime, registrikoodi või KMKR numbri. Kohe selle all on valija, kus ta alustab ettevõtte eesmärgist, vastab neljale küsimusele, üks korraga, ja näeb lõpus sobivaid teenuseid koos põhjendusega. Ta ei pea teadma, mis vahe on toetusel ja käendusel.",
-      "The homepage hero is a company search: the entrepreneur enters a name, registry code or VAT number. Right below it is a chooser where they start from the company's goal, answer four questions, one at a time, and ends with the services that fit and why. They do not need to know the difference between a grant and a guarantee."
+      "Avalehe hero on ettevõtte otsing: ettevõtja sisestab nime, registrikoodi või KMKR numbri. Otsingu all on ettevõtte eesmärgid. Eesmärgi valides avaneb valija, kus ta vastab neljale küsimusele, üks korraga, ja näeb lõpus sobivaid teenuseid koos põhjendusega. Ta ei pea teadma, mis vahe on toetusel ja käendusel.",
+      "The homepage hero is a company search: the entrepreneur enters a name, registry code or VAT number. Below the search are the company goals. Picking a goal opens a chooser where they answer four questions, one at a time, and end with the services that fit and why. They do not need to know the difference between a grant and a guarantee."
      ],
      [
-      "Teine tee on otsing nime või registrikoodi järgi. Leht loeb äriregistri avaandmed ja näitab kohe, mis sobib. See ei ole sisselogimine, ülaribal on kirjas „Vaatad ettevõttena“ ja kõrval „Eemalda“.",
-      "The other path is a search by name or registry code. The page reads the open data of the business register and shows right away what fits. It is not a login: the top bar says “Viewing as company” with “Remove” next to it."
+      "Kui ettevõtja otsib oma ettevõtte, loeb leht äriregistri avaandmed ja näitab kohe teenuseid, mis võiksid sobida. See ei ole sisselogimine: ülaribal on valitud ettevõtte nimi ja registrikood ning kõrval „Muuda ettevõtet“ ja „Tühista valik“.",
+      "When the entrepreneur searches for their company, the page reads the open data of the business register and shows right away the services that could fit. It is not a login: the top bar shows the selected company’s name and registry code, with “Change company” and “Clear selection” next to it."
      ],
      [
       "Iga vastus on tavaline link, mis lisab aadressile parameetri. Leht töötab ilma skriptita, iga samm on jagatav ja tagasinupp töötab. Põhjendus tuleb teenuse sobivusväljadest reeglite järgi, mitte keelemudelist.",
@@ -727,8 +727,8 @@ window.WORKS = [
       "eis-13",
       0,
       [
-       "Pärast ettevõtte valimist näitab avaleht kohe, kas ettevõte sobib",
-       "After a company is picked the homepage shows right away whether it qualifies"
+       "Ettevõtte vaade: nimi ja äriregistri andmed, ülaribal valitud ettevõte",
+       "The company view: name and business register data, the selected company in the top bar"
       ]
      ],
      [
@@ -743,16 +743,24 @@ window.WORKS = [
       "eis-3",
       1,
       [
-       "Teenuse leht: sobivus sinu ettevõttele, toetuse näitajad ja sinu sammud",
-       "The service page: fit for your company, the key figures of the grant and your steps"
+       "Teenuse leht ettevõtte vaates: kas toetus sobib, toetuse suurus ja taotlemine",
+       "The service page in the company view: whether the grant fits, its size and how to apply"
+      ]
+     ],
+     [
+      "eis-16",
+      0,
+      [
+       "Sammud taotluseni",
+       "Steps to the application"
       ]
      ],
      [
       "eis-14",
       0,
       [
-       "Sündmused nimekirjana, ilma kalendrita",
-       "Events as a list, without a calendar"
+       "Sündmused avalehel nimekirjana kuude kaupa, ilma kalendrita",
+       "Events on the homepage as a list by month, without a calendar"
       ]
      ],
      [
@@ -762,6 +770,26 @@ window.WORKS = [
        "Abiline külgpaneelis, ettepanek disainisüsteemi",
        "The assistant in a side panel, a proposal to the design system"
       ]
+     ]
+    ]
+   },
+   {
+    "h": [
+     "Töötav prototüüp",
+     "Working prototype"
+    ],
+    "p": [
+     [
+      "Prototüüp ei ole klikitav Figma vaade, vaid töötav veebiplatvorm, mille Develly arendajad ehitasid Directuse ja Next.js-iga. Üks sisuhaldus teenindab kümmet EIS-i veebi, eis.ee-st Work in Estonia’ni. Plokid ja kujundus on ühised, sisu ja brändivärv on iga saidi oma.",
+      "The prototype is not a clickable Figma view but a working web platform that the Develly developers built with Directus and Next.js. One content system serves ten EIS websites, from eis.ee to Work in Estonia. Blocks and design are shared, content and brand colour belong to each site."
+     ],
+     [
+      "Ettevõtte otsing kasutab e-äriregistri avaandmeid, mis uuenevad iga päev. Sobivuse tingimused on teenuse andmeväljad. Tehisaru agent loeb tingimuste teksti ja pakub väljadele väärtused, toimetaja kontrollib ja kinnitab. Enne kinnitust on tulemus alati „võib sobida“. Iga leht on ka Markdownina, et tehisaru tööriistad saaksid sisu lugeda.",
+      "The company search uses the open data of the e-Business Register, refreshed every day. Eligibility conditions are data fields of the service. An AI agent reads the text of the conditions and proposes values for the fields, an editor checks and confirms them. Until then the result is always “may fit”. Every page is also available as Markdown, so AI tools can read the content."
+     ],
+     [
+      "Viimases voorus tegin disainiparandused otse prototüübi koodis, kokku 91 muudatust: värvid ainult DDS-i tokenitest, päise otsing, kiibid, numbririba ja teenusekaardid DDS-i komponentide järgi, ettevõtte vaade, toetuse kalkulaator ja teenuselehtede tekstid eis.ee sõnastuse järgi.",
+      "In the last round I made the design fixes directly in the prototype code, 91 changes in total: colours only from DDS tokens, the header search, chips, the numbers strip and the service cards following DDS components, the company view, a grant calculator and the service page copy following the wording of eis.ee."
      ]
     ]
    },
