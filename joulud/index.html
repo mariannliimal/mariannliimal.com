@@ -110,6 +110,8 @@ body { background: var(--kaart-pind); color: var(--kaart-tekst); font: 300 16px/
   /* ?pind=roosa|hall|korall: näidised teise pinnaga (vaikimisi kreem) */
   { const P = { roosa: ['#FDEBE6', '#1F4A3D'], hall: ['#EAE7E1', '#1F4A3D'], korall: ['#E07866', '#FFFFFF'] }[q.get('pind')];
     if (P) { document.documentElement.style.setProperty('--pind', P[0]); document.documentElement.style.setProperty('--tekst', P[1]); } }
+  /* ?nimi=0: ilma allkirjata (sotsiaalmeedia videod 23.12) */
+  if (q.get('nimi') === '0') document.querySelector('.name').style.display = 'none';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   if (en) { root.lang = 'en'; document.title = 'A peaceful Christmas season - Mariann Liimal'; }

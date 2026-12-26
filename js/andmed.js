@@ -295,35 +295,6 @@ window.WORKS = [
   ]
  },
  {
-  "img": "saaristo",
-  "title": "Saaristo.online",
-  "bg": "#1E3350",
-  "fg": "#FFFFFF",
-  "esil": 1,
-  "tags": [
-   "UX/UI, bränd ja logo, mobiilirakendus",
-   "UX/UI, brand and logo, mobile app"
-  ],
-  "meta": [
-   "Kilokode OY, Soome, 2025 kuni praegu",
-   "Kilokode OY, Finland, 2025 to present"
-  ],
-  "role": [
-   "Disainijuht: UX/UI, bränd ja logo",
-   "Design lead: UX/UI, brand and logo"
-  ],
-  "text": [
-   "Merenduse rakendus veebile, iOS-ile ja Androidile, kus purjetajad leiavad ja broneerivad sadamateenuseid. Tegin ka brändi ja logo. Juhin disaini ja töötan koos välise arendusmeeskonnaga.",
-   "A boating app for web, iOS and Android where sailors find and book harbour services. I also created the brand and the logo. I lead the design and work with an external development team."
-  ],
-  "more": [
-   [
-    "saaristo-2",
-    0
-   ]
-  ]
- },
- {
   "img": "kaksteist",
   "title": "Stuudio Kaksteist",
   "bg": "#EDEDED",
@@ -563,6 +534,359 @@ window.WORKS = [
    [
     "kaksteist-10",
     1
+   ]
+  ]
+ },
+ {
+  "img": "eis",
+  "title": "EIS",
+  "bg": "#E4EAF6",
+  "fg": "#121212",
+  "esil": 1,
+  "tags": [
+   "UX/UI, teenuseteekond, avalik sektor",
+   "UX/UI, service journey, public sector"
+  ],
+  "meta": [
+   "Ettevõtluse ja Innovatsiooni Sihtasutus, riigihanke proovitöö, 2026",
+   "Enterprise Estonia (EIS), public tender trial assignment, 2026"
+  ],
+  "role": [
+   "UX/UI disainer: analüüs, persoonad, teekond, prototüüp riigi disainisüsteemil",
+   "UX/UI designer: analysis, personas, journey, prototype on the state design system"
+  ],
+  "facts": [
+   [
+    [
+     "Uuring",
+     "Research"
+    ],
+    [
+     "Praeguse lehe analüüs plokk ploki haaval, 13 valukohta, kolm persoonat, kasutajatest ettevõtjaga, neli versiooni",
+     "Block-by-block analysis of the current site, 13 pain points, three personas, a user test with an entrepreneur, four iterations"
+    ]
+   ],
+   [
+    [
+     "Meeskond",
+     "Team"
+    ],
+    [
+     "Develly OÜ pakkumuse meeskond",
+     "The Develly OÜ bid team"
+    ]
+   ]
+  ],
+  "text": [
+   "Teekond eis.ee avalehelt läbi kategoorialehe kolme teenuseni, nii et ettevõtja saab aru, mida talle pakutakse ja kas tema ettevõte sobib.",
+   "A journey on eis.ee from the homepage through a category page to three services, so that an entrepreneur understands what is on offer and whether their company qualifies."
+  ],
+  "story": [
+   {
+    "h": [
+     "Lähteolukord",
+     "Starting point"
+    ],
+    "p": [
+     [
+      "EIS viib oma veebid ühele platvormile ja riigi disainisüsteemile DDS 2.0. Proovitöö ülesanne oli kujundada teekond avalehelt kategoorialehe „Kasva ettevõttena“ kaudu kolme teenuse leheni.",
+      "Enterprise Estonia is moving its websites onto one platform and onto DDS 2.0, the state design system. The trial assignment was to design the journey from the homepage through the category page “Grow as a company” to three service pages."
+     ],
+     [
+      "Kasutajaid on kahel poolel. Ettevõtja otsib toetust, laenu või nõu. EIS-i sisutoimetaja peab sama sisu iga päev haldama.",
+      "There are users on two sides. The entrepreneur is looking for a grant, a loan or advice. The content editor at EIS has to manage the same content every day."
+     ]
+    ],
+    "img": [
+     "eis-2",
+     0
+    ],
+    "cap": [
+     "Praegune eis.ee avaleht: tunnuslause ja foto, ühtki nuppu ega välja",
+     "The current eis.ee homepage: a slogan and a photo, not a single button or field"
+    ]
+   },
+   {
+    "h": [
+     "Analüüs",
+     "Analysis"
+    ],
+    "p": [
+     [
+      "Enne joonistamist lugesin praeguse lehe plokk ploki haaval läbi. Iga analüüs on Figmas omaette leht disaini kõrval: avalehe hero, avalehe ülejäänud osad, kategoorialeht, sündmused, võrdlus Norra Innovasjon Norge avalehega ja tehisaru kasutus Eestis.",
+      "Before drawing anything I read the current site block by block. Each analysis is its own page in Figma next to the design: the homepage hero, the rest of the homepage, the category page, events, a comparison with the Innovasjon Norge homepage and the use of AI in Estonia."
+     ],
+     [
+      "Avaleht on üheksa plokki, millest kolm aitavad kasutajat edasi ja kuus räägivad EIS-ist. Hero ütleb, kes EIS on, aga mitte seda, mida kasutaja siin teha saab. Kategoorialeht liigitab sama 33 teenust kolmes eri loogikas ja näitab korraga üheksat.",
+      "The homepage is nine blocks, of which three move the user forward and six talk about EIS. The hero says who EIS is, not what the user can do here. The category page sorts the same 33 services by three different logics and shows nine at a time."
+     ],
+     [
+      "Leiud koondasin tabelisse: 13 valukohta, iga juures persoona, lahendus, koht prototüübis ja see, mis sisuhalduses muutub.",
+      "I gathered the findings into a table: 13 pain points, each with its persona, the solution, where it sits in the prototype and what changes in the content system."
+     ]
+    ],
+    "imgs": [
+     [
+      "eis-9",
+      1,
+      [
+       "Avalehe hero ja ülariba analüüs",
+       "Analysis of the homepage hero and top bar"
+      ]
+     ],
+     [
+      "eis-6",
+      0,
+      [
+       "Kolm persoonat: väikeettevõtja Tiina, käendust vajav Kaarel ja sisutoimetaja Siret",
+       "Three personas: Tiina the small business owner, Kaarel who needs a loan guarantee and Siret the content editor"
+      ]
+     ],
+     [
+      "eis-5",
+      0,
+      [
+       "Valukohtade tabel: persoona, valukoht, lahendus, koht prototüübis, muutus sisuhalduses",
+       "The pain point table: persona, pain point, solution, place in the prototype, change in the content system"
+      ]
+     ],
+     [
+      "eis-7",
+      0,
+      [
+       "Teekond avalehelt teenuseni, iga sammu juures valukohad, mida see lahendab",
+       "The journey from homepage to service, each step naming the pain points it solves"
+      ]
+     ]
+    ]
+   },
+   {
+    "h": [
+     "Kasutajatest",
+     "User test"
+    ],
+    "p": [
+     [
+      "Praegust lehte vaatas juhendamata üks tegutsev ettevõtja. Üks test on vähe ja see on töös ka nii kirjas, aga tema laused muutsid teekonna järjekorda.",
+      "One active entrepreneur looked at the current site without guidance. One test is thin, and the work says so, but what they said changed the order of the journey."
+     ],
+     [
+      "Neli leidu: sobivus tuleb enne sisu, tingimused on PDF-ides tekstina ja masin ei saa neid kontrollida, kaart ei ütle raha liiki ega protsessi pikkust, ja äriregister teab juba suurt osa sellest, mida ettevõtjalt küsitakse.",
+      "Four findings: eligibility comes before content, the conditions sit in PDFs as text where no machine can check them, the card states neither the type of money nor the length of the process, and the business register already knows much of what the entrepreneur is asked."
+     ]
+    ],
+    "img": [
+     "eis-8",
+     1
+    ],
+    "cap": [
+     "Kasutajatesti kokkuvõte Figmas: mida ettevõtja ütles ja mida see tähendab",
+     "The user test summary in Figma: what the entrepreneur said and what it means"
+    ]
+   },
+   {
+    "h": [
+     "Mida uuring muutis",
+     "What research changed"
+    ],
+    "pairs": 1,
+    "p": [
+     "Disain käis läbi neli versiooni. Iga muudatuse taga on analüüsi rida või testija lause.",
+     "The design went through four versions. Behind each change is a line from the analysis or a sentence from the tester."
+    ]
+   },
+   {
+    "h": [
+     "Lahendus",
+     "Solution"
+    ],
+    "p": [
+     [
+      "Avalehe hero on ettevõtte otsing: ettevõtja sisestab nime, registrikoodi või KMKR numbri. Kohe selle all on valija, kus ta alustab ettevõtte eesmärgist, vastab neljale küsimusele, üks korraga, ja näeb lõpus sobivaid teenuseid koos põhjendusega. Ta ei pea teadma, mis vahe on toetusel ja käendusel.",
+      "The homepage hero is a company search: the entrepreneur enters a name, registry code or VAT number. Right below it is a chooser where they start from the company's goal, answer four questions, one at a time, and ends with the services that fit and why. They do not need to know the difference between a grant and a guarantee."
+     ],
+     [
+      "Teine tee on otsing nime või registrikoodi järgi. Leht loeb äriregistri avaandmed ja näitab kohe, mis sobib. See ei ole sisselogimine, ülaribal on kirjas „Vaatad ettevõttena“ ja kõrval „Eemalda“.",
+      "The other path is a search by name or registry code. The page reads the open data of the business register and shows right away what fits. It is not a login: the top bar says “Viewing as company” with “Remove” next to it."
+     ],
+     [
+      "Iga vastus on tavaline link, mis lisab aadressile parameetri. Leht töötab ilma skriptita, iga samm on jagatav ja tagasinupp töötab. Põhjendus tuleb teenuse sobivusväljadest reeglite järgi, mitte keelemudelist.",
+      "Each answer is a plain link that adds a parameter to the address. The page works without scripts, every step can be shared and the back button works. The reasoning comes from the service’s eligibility fields by rules, not from a language model."
+     ]
+    ],
+    "imgs": [
+     [
+      "eis-10",
+      0,
+      [
+       "Valija teine samm: vastused on kaardid ettevõtja keeles",
+       "The second step of the chooser: answers are cards in the entrepreneur’s words"
+      ]
+     ],
+     [
+      "eis-13",
+      0,
+      [
+       "Pärast ettevõtte valimist näitab avaleht kohe, kas ettevõte sobib",
+       "After a company is picked the homepage shows right away whether it qualifies"
+      ]
+     ],
+     [
+      "eis-11",
+      0,
+      [
+       "Kategoorialeht valija tulemusega",
+       "The category page with the chooser result"
+      ]
+     ],
+     [
+      "eis-3",
+      1,
+      [
+       "Teenuse leht: sobivus sinu ettevõttele, toetuse näitajad ja sinu sammud",
+       "The service page: fit for your company, the key figures of the grant and your steps"
+      ]
+     ],
+     [
+      "eis-14",
+      0,
+      [
+       "Sündmused nimekirjana, ilma kalendrita",
+       "Events as a list, without a calendar"
+      ]
+     ],
+     [
+      "eis-15",
+      0,
+      [
+       "Abiline külgpaneelis, ettepanek disainisüsteemi",
+       "The assistant in a side panel, a proposal to the design system"
+      ]
+     ]
+    ]
+   },
+   {
+    "h": [
+     "Disainisüsteem",
+     "Design system"
+    ],
+    "p": [
+     [
+      "Vaated on ehitatud DDS 2.0 komponentidest, mitte nende koopiatest. Iga raami kõrval on Figmas märge, milliselt disainisüsteemi lehelt iga plokk pärit on. Puuduvad osad tegin süsteemi muutujatest ja märkisin ettepanekuks disainisüsteemi.",
+      "The screens are built from DDS 2.0 components, not from detached copies. Next to each frame in Figma is a note saying which design system page every block comes from. Missing pieces I built from the system’s variables and marked as proposals to the design system."
+     ],
+     [
+      "Plokkidel on Figmas sama nimi mis sisuhalduses, nii et toimetaja tunneb lehe osad ära. Näidistekstide asemele panin väikese Figma pistikprogrammiga päris sisu, kokku 476 teksti.",
+      "Blocks carry the same name in Figma as in the content system, so the editor recognises the parts of a page. I swapped sample text for real content with a small Figma plugin, 476 texts in total."
+     ]
+    ]
+   }
+  ],
+  "pairs": [
+   {
+    "f": [
+     "Avalehe hero ütleb, kes EIS on, aga ei paku ühtki tegevust. Otsing on luubiikooni taga.",
+     "The homepage hero says who EIS is and offers nothing to do. Search hides behind a magnifier icon."
+    ],
+    "d": [
+     "Hero on ettevõtte otsing kohe esimesel ekraanil, selle all valija, mis algab ettevõtte eesmärgist ja küsib neli küsimust.",
+     "The hero is a company search on the first screen, with a chooser below it that starts from the company's goal and asks four questions."
+    ]
+   },
+   {
+    "f": [
+     "Testija ütles: „Ma ei saa aru, mida nad mulle pakuvad, ja kas mu ettevõte üldse sobib.“",
+     "The tester said: “I don’t understand what they are offering me, or whether my company even qualifies.”"
+    ],
+    "d": [
+     "Sobivuse kontroll kolis teenuse lehelt avalehele. Ettevõtja sisestab registrikoodi, mitte käivet ja töötajate arvu.",
+     "The eligibility check moved from the service page to the homepage. The entrepreneur enters a registry code, not turnover and headcount."
+    ]
+   },
+   {
+    "f": [
+     "Sama testija küsis, kas raha tuleb tagasi maksta ja kas asi tasub vaeva.",
+     "The same tester asked whether the money has to be paid back and whether it is worth the effort."
+    ],
+    "d": [
+     "Teenuse kaardil on abi liik ja summa, teenuse lehel sammud ja aeg otsuseni.",
+     "The service card states the type of aid and the amount, the service page the steps and the time to a decision."
+    ]
+   },
+   {
+    "f": [
+     "Toetuse lehel oli silt „Avatud“, aga tekstis seisis, et vastuvõtt on lõppenud.",
+     "A grant page was labelled “Open” while its text said the intake had closed."
+    ],
+    "d": [
+     "Staatus, tähtaeg ja eelarve on andmeväljad, mitte vaba tekst. Tekstis neid ei korrata.",
+     "Status, deadline and budget are data fields, not free text. The text does not repeat them."
+    ]
+   },
+   {
+    "f": [
+     "Kategoorialeht näitas 33 teenusest üheksat, ülejäänud olid lehtedel kaks kuni neli. Staatuse järgi ei saanud filtreerida.",
+     "The category page showed nine of 33 services, the rest sat on pages two to four. There was no filter by status."
+    ],
+    "d": [
+     "Üks teenuste register filtritega kellele, teenuse tüüp ja staatus.",
+     "One service register with filters for audience, type of service and status."
+    ]
+   },
+   {
+    "f": [
+     "Sündmuste kalendris oli kolme sündmuse kohta 27 tühja päeva.",
+     "The events calendar had 27 empty days for three events."
+    ],
+    "d": [
+     "Kalendri asemel on nimekiri kuude kaupa, suure kuupäeva ja nupuga „Lisa kalendrisse“.",
+     "The calendar became a list by month, with a large date and an add to calendar button."
+    ]
+   },
+   {
+    "f": [
+     "Numbrite loendur luges ekraanilugejale iga arvu kaks korda.",
+     "The number counter read every figure to a screen reader twice."
+    ],
+    "d": [
+     "Animatsioon on ainult visuaalne ja numbrite plokk liikus sündmuste ja uudiste alla.",
+     "The animation is visual only, and the numbers block moved below events and news."
+    ]
+   }
+  ],
+  "more": [
+   [
+    "eis-4",
+    0
+   ]
+  ]
+ },
+ {
+  "img": "saaristo",
+  "title": "Saaristo.online",
+  "bg": "#1E3350",
+  "fg": "#FFFFFF",
+  "esil": 1,
+  "tags": [
+   "UX/UI, bränd ja logo, mobiilirakendus",
+   "UX/UI, brand and logo, mobile app"
+  ],
+  "meta": [
+   "Kilokode OY, Soome, 2025 kuni praegu",
+   "Kilokode OY, Finland, 2025 to present"
+  ],
+  "role": [
+   "Disainijuht: UX/UI, bränd ja logo",
+   "Design lead: UX/UI, brand and logo"
+  ],
+  "text": [
+   "Merenduse rakendus veebile, iOS-ile ja Androidile, kus purjetajad leiavad ja broneerivad sadamateenuseid. Tegin ka brändi ja logo. Juhin disaini ja töötan koos välise arendusmeeskonnaga.",
+   "A boating app for web, iOS and Android where sailors find and book harbour services. I also created the brand and the logo. I lead the design and work with an external development team."
+  ],
+  "more": [
+   [
+    "saaristo-2",
+    0
    ]
   ]
  },
