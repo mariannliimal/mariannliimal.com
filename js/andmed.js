@@ -2,7 +2,7 @@
 window.WORKS = [
  {
   "img": "tikirent",
-  "title": "Tikirent, Kabi, Alexela",
+  "title": "Alexela, Tikirent, Kabi",
   "bg": "#D9DBDE",
   "fg": "#121212",
   "esil": 1,
