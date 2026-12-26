@@ -306,7 +306,7 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
 .about-txt { display: flex; flex-direction: column; gap: 16px; max-width: 34em; }
 .about h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 16px; }
 .about p { font-size: var(--font-size-title); line-height: 1.35; }
-.about .about-lead { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -0.012em; margin-bottom: 16px; }
+.about .about-lead { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -0.012em; }
 .about-link { align-self: flex-start; margin-top: 16px; font-size: var(--font-size-title); }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
@@ -375,7 +375,8 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
   .play { top: auto; bottom: 17svh; width: 100%; height: 44svh; }
   .hero .plus + .plus { display: none; }
   .blocks { padding-left: 0; }
-  .blk { top: calc(84px + var(--i) * 8px); height: auto; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; gap: 2px; }
+  /* Telefonis ei jää plokid üksteise peale: muidu paistis eelmise töö pealkiri päise all poolikuna */
+  .blk { position: relative; top: auto; height: auto; min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; gap: 2px; }
   .blk:first-child { --ml: 0; }
   .blk-img { position: relative; right: auto; width: 100%; margin-top: 28px; transform: none; }
   .blk-arrow { left: auto; right: 20px; top: 26px; bottom: auto; width: 32px; }

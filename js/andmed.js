@@ -544,16 +544,16 @@ window.WORKS = [
   "fg": "#121212",
   "esil": 1,
   "tags": [
-   "UX/UI, teenuseteekond, avalik sektor",
-   "UX/UI, service journey, public sector"
+   "UX/UI, UX-tekstid, teenuseteekond, avalik sektor",
+   "UX/UI, UX writing, service journey, public sector"
   ],
   "meta": [
    "Ettevõtluse ja Innovatsiooni Sihtasutus, riigihanke proovitöö, 2026",
    "Enterprise Estonia (EIS), public tender trial assignment, 2026"
   ],
   "role": [
-   "UX/UI disainer: analüüs, persoonad, teekond, prototüüp riigi disainisüsteemil",
-   "UX/UI designer: analysis, personas, journey, prototype on the state design system"
+   "UX/UI disainer: analüüs, persoonad, teekond, lehtede tekstid, prototüüp riigi disainisüsteemil",
+   "UX/UI designer: analysis, personas, journey, page copy, prototype on the state design system"
   ],
   "facts": [
    [
