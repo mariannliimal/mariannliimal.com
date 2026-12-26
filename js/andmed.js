@@ -543,6 +543,13 @@ window.WORKS = [
   "bg": "#E4EAF6",
   "fg": "#121212",
   "esil": 1,
+  "link": [
+   "https://claude.ai/artifact/CuevuauSshAmDNYLNd2NKF",
+   [
+    "Ava klikitav prototüüp",
+    "Open the clickable prototype"
+   ]
+  ],
   "tags": [
    "UX/UI, UX-tekstid, teenuseteekond, avalik sektor",
    "UX/UI, UX writing, service journey, public sector"
