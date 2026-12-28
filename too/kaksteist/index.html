@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="et">
+<html lang="en">
 <head>
 <base href="../../">
 <meta charset="UTF-8">
@@ -26,36 +26,108 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/teema.js?v=101"></script>
 <script data-goatcounter="https://mariannliimal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://mariannliimal.com/too/kaksteist/#work","name":"Stuudio Kaksteist","url":"https://mariannliimal.com/too/kaksteist/","image":"https://mariannliimal.com/images/work/kaksteist.jpg","description":"A brand from scratch for an interior architecture studio: the core idea, logo and brand book, then a design system in Figma and a working website the client runs on their own.","keywords":"Brand, design system, website","inLanguage":"en","creator":{"@id":"https://mariannliimal.com/#mariann"},"isPartOf":{"@id":"https://mariannliimal.com/#website"}}</script>
 </head>
 <body data-page="too">
 
-<a class="skip" href="too/kaksteist/#sisu" data-i18n="skip.too">Liigu sisu juurde</a>
+<a class="skip" href="too/kaksteist/#sisu" data-i18n="skip.too">Skip to content</a>
 
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Mariann Liimal"><span>Mariann</span><span>Liimal</span></a>
+  <a class="logo" href="./" aria-label="Mariann Liimal"><span>Mariann</span><span>Liimal</span></a>
   <div class="top-right">
-    <span class="lang" role="group" aria-label="Keel" hidden>
+    <span class="lang" role="group" aria-label="Language" hidden>
       <button type="button" data-lang="et" aria-pressed="true">ET</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </span>
-    <button type="button" class="teema" aria-pressed="false" aria-label="Tume režiim" data-i18n-aria="teema"></button>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menüü" data-i18n-aria="menu.open"><i></i><i></i><i></i></button>
+    <button type="button" class="teema" aria-pressed="false" aria-label="Dark mode" data-i18n-aria="teema"></button>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i18n-aria="menu.open"><i></i><i></i><i></i></button>
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="Peamenüü" data-i18n-aria="nav.label" hidden>
-  <a href="index.html#tood" data-i18n="nav.work">Tööd</a>
-  <a href="index.html#teenused" data-i18n="nav.services">Teenused</a>
-  <a href="index.html#meetod" data-i18n="nav.method">Meetod</a>
-  <a href="index.html#kontakt" data-i18n="nav.contact">Kontakt</a>
+<nav class="menu" id="menu" aria-label="Main menu" data-i18n-aria="nav.label" hidden>
+  <a href="./#tood" data-i18n="nav.work">Work</a>
+  <a href="./#teenused" data-i18n="nav.services">Services</a>
+  <a href="./#meetod" data-i18n="nav.method">Method</a>
+  <a href="./#kontakt" data-i18n="nav.contact">Contact</a>
 </nav>
 
 <p class="side" aria-hidden="true"></p>
 
-<main id="sisu"></main>
+<main id="sisu" data-valmis>
+      <section class="p-head" data-side="Töö" data-side-en="Work">
+        <a class="p-back" href="./#tood">All work</a>
+        <h1>Stuudio Kaksteist</h1>
+        <p class="p-tags">Brand, design system, website</p>
+      </section>
+      <div class="p-hero" style="--bg:#EDEDED"><img src="images/work/kaksteist.jpg" alt="Stuudio Kaksteist"></div>
+      <section class="p-info">
+        <dl class="p-facts">
+          <div><dt>Client and time</dt><dd>Interior architecture studio, 2026</dd></div>
+          <div><dt>My role</dt><dd>Designer: brand and logo, brand book, design system, website design and build</dd></div>
+          <div><dt>Design system</dt><dd>355 variables in three tiers, 20 components, 10 text styles</dd></div><div><dt>Status</dt><dd>The site is built on Voog and goes public once the projects are photographed</dd></div>
+        </dl>
+        <div class="p-lead">
+          <p class="p-text">A brand from scratch for an interior architecture studio: the core idea, logo and brand book, then a design system in Figma and a working website the client runs on their own.</p>
+          <a class="p-link" href="https://claude.ai/artifact/GkCsXGFpLMPuJB8H6LGDT6" target="_blank" rel="noopener">Open the clickable prototype</a>
+        </div>
+      </section>
+      
+      <section class="p-part">
+        <h2>Brand</h2>
+        <div class="p-body">
+          <p>The core idea is “Twelve hours of light”: from a crisp morning to a warm evening. Light is the first material of a room, and the same idea explains the studio’s name.</p><p>The wordmark has three parts: a vertical word, a dot and the name. There are five colours, each with its own job and share, from the snow white base surface (60 %) to dawn blue, which takes only 3 %. There are three typefaces. The rule for imagery is that a photo shows the light on an object, not the object.</p>
+          
+        </div>
+        
+        <figure class="p-fig"><img src="images/work/kaksteist-2.jpg" alt="The wordmark, from the brand book" loading="lazy"><figcaption>The wordmark, from the brand book</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>From brand to design system</h2>
+        <div class="p-body">
+          <p>The values of the brand book went into Figma variables in three tiers. The first holds raw values, the second roles and the third usage: surface, text, border, icon. The third tier has desktop, tablet and phone modes, so the same view switches its columns, margins and heading sizes by itself.</p><p>Dawn blue got a precise job on the web. It is the colour of a moment: the place of an image before the photo loads, hover on a dark surface and the form confirmation. On a light surface it is never text, because the contrast is about 1.2:1. The contrast table holds 31 colour pairs and every text pair passes AA. The brand had no error colour, so I added one for the form.</p>
+          
+        </div>
+        
+        <figure class="p-fig"><img src="images/work/kaksteist-6.jpg" alt="The third tier: variables by usage" loading="lazy"><figcaption>The third tier: variables by usage</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>Website</h2>
+        <div class="p-body">
+          <p>Seven pages are designed for desktop and phone from the same components. On the homepage a drawing of a kitchen turns into a photo, because the studio’s work is the way from a drawing to a finished room.</p><p>I built the site on Voog myself: templates, HTML, CSS and JavaScript. Colours, type and spacing carry the same names in code as in Figma, so the design and the live site do not drift apart over time.</p>
+          
+        </div>
+        <figure class="p-fig"><video src="images/work/kaksteist.mp4" poster="images/work/kaksteist-video.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="The prototype in motion: homepage and projects"></video><figcaption>The prototype in motion: homepage and projects</figcaption></figure>
+        <figure class="p-fig"><img src="images/work/kaksteist-8.jpg" alt="Homepage" loading="lazy"><figcaption>Homepage</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>What client feedback changed</h2>
+        <div class="p-body">
+          <p>The client saw the design as a clickable prototype and gave feedback in two rounds.</p>
+          <ol class="p-pairs"><li><div><small>What I saw</small><p>The client wanted a gallery where every project stands apart, with a name and a little information.</p></div><div><small>What I changed</small><p>There is no separate gallery page, because two galleries side by side would confuse a visitor. Every project is a card on the projects page, with its name, place and year.</p></div></li><li><div><small>What I saw</small><p>On the project page the client liked the opening, but wanted less text and photos of different sizes in the middle.</p></div><div><small>What I changed</small><p>The text block and captions were removed. Photos come in different sizes and open large, with a counter, and you move by click, arrow keys or swipe.</p></div></li><li><div><small>What I saw</small><p>The staggered layout of the project overview felt untidy to the client on desktop.</p></div><div><small>What I changed</small><p>The overview is back in three equal columns.</p></div></li><li><div><small>What I saw</small><p>The client said projects differ too much to show prices.</p></div><div><small>What I changed</small><p>The services page lists four services with no prices or price ranges.</p></div></li></ol>
+        </div>
+        
+        
+      </section>
+      <section class="p-part">
+        <h2>Handover</h2>
+        <div class="p-body">
+          <p>The client adds content on their own. For that they got three guides: managing site content, changing the homepage image and making a copy of the Figma file.</p><p>The design system stays with the client. The same colours, type and components work for posts, presentations and offers, and the next designer or developer finds the rules in one place. I checked accessibility against WCAG 2.1 AA on all seven pages.</p>
+          
+        </div>
+        
+        <figure class="p-fig"><img src="images/work/kaksteist-9.jpg" alt="The form field in every state" loading="lazy"><figcaption>The form field in every state</figcaption></figure>
+      </section>
+      <section class="p-gal"><img class="" src="images/work/kaksteist-3.jpg" alt="Stuudio Kaksteist, image 2" loading="lazy"><img class="" src="images/work/kaksteist-4.jpg" alt="Stuudio Kaksteist, image 3" loading="lazy"><img class="" src="images/work/kaksteist-5.jpg" alt="Stuudio Kaksteist, image 4" loading="lazy"><img class="" src="images/work/kaksteist-7.jpg" alt="Stuudio Kaksteist, image 5" loading="lazy"><img class="" src="images/work/kaksteist-11.jpg" alt="Stuudio Kaksteist, image 6" loading="lazy"><img class="" src="images/work/kaksteist-12.jpg" alt="Stuudio Kaksteist, image 7" loading="lazy"><img class="g-one" onload="this.style.maxWidth=this.naturalWidth/2+'px'" src="images/work/kaksteist-10.jpg" alt="Stuudio Kaksteist, image 8" loading="lazy"></section>
+      <nav class="p-end"><a class="p-back" href="./#tood">All work</a><a class="p-home" href="./">Home</a></nav>
+      <a class="p-call marquee" href="./#kontakt" aria-label="Get in touch"><div class="marquee-track" aria-hidden="true"><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span></div></a>
+      <a class="p-next" href="too/eis/" style="--bg:#E4EAF6;--fg:#121212">
+        <small>Next project</small><b>EIS</b><span>UX/UI, UX writing, service journey, public sector</span>
+        <img src="images/work/eis.jpg" alt="" loading="lazy">
+      </a>
+      <div class="p-end"></div></main>
 
 <footer class="foot" id="kontakt" data-side="Kontakt" data-side-en="Contact">
-  <h2 data-i18n="foot.title">Räägime sinu tootest</h2>
+  <h2 data-i18n="foot.title">Let's talk about your product</h2>
   <a class="foot-mail" href="mailto:hello@mariannliimal.com">hello@mariannliimal.com</a>
   <div class="foot-row">
     <p class="logo logo-foot" aria-hidden="true"><span>Mariann</span><span>Liimal</span></p>

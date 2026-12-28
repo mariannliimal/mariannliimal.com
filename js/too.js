@@ -5,7 +5,7 @@
   const WORKS = window.WORKS || [];
   const slug = (window.TOO_SLUG || new URLSearchParams(location.search).get('t'));
   const i = WORKS.findIndex(w => w.img === slug);
-  if (i < 0) { location.replace('index.html#tood'); return; }
+  if (i < 0) { location.replace('./#tood'); return; }
   const w = WORKS[i], next = WORKS[(i + 1) % WORKS.length];
   const main = document.querySelector('main');
   const L = () => document.documentElement.lang === 'en' ? 1 : 0;
@@ -51,7 +51,7 @@
     const call = `<span>${t('call')}</span>`.repeat(8);
     main.innerHTML = `
       <section class="p-head" data-side="${T.what[0]}" data-side-en="${T.what[1]}">
-        <a class="p-back" href="index.html#tood">${t('back')}</a>
+        <a class="p-back" href="./#tood">${t('back')}</a>
         <h1>${title}</h1>
         <p class="p-tags">${w.tags[L()]}</p>
       </section>
@@ -69,14 +69,14 @@
       </section>
       ${story()}
       ${gallery()}
-      <nav class="p-end"><a class="p-back" href="index.html#tood">${t('back')}</a><a class="p-home" href="index.html">${t('home')}</a></nav>
-      <a class="p-call marquee" href="index.html#kontakt" aria-label="${t('call')}"><div class="marquee-track" aria-hidden="true">${call}</div></a>
-      <a class="p-next"${next.fg === '#121212' ? '' : ' data-inv'} href="too.html?t=${next.img}" style="--bg:${next.bg};--fg:${next.fg}">
+      <nav class="p-end"><a class="p-back" href="./#tood">${t('back')}</a><a class="p-home" href="./">${t('home')}</a></nav>
+      <a class="p-call marquee" href="./#kontakt" aria-label="${t('call')}"><div class="marquee-track" aria-hidden="true">${call}</div></a>
+      <a class="p-next"${next.fg === '#121212' ? '' : ' data-inv'} href="too/${next.img}/" style="--bg:${next.bg};--fg:${next.fg}">
         <small>${t('next')}</small><b>${pick(next.title)}</b><span>${next.tags[L()]}</span>
         <img src="images/work/${next.img}.jpg" alt="" loading="lazy">
       </a>
       <div class="p-end"></div>`;
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', draw));
-  draw();
+  if (!main.hasAttribute('data-valmis')) draw();
 })();

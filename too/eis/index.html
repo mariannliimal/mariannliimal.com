@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="et">
+<html lang="en">
 <head>
 <base href="../../">
 <meta charset="UTF-8">
@@ -26,36 +26,126 @@
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/teema.js?v=101"></script>
 <script data-goatcounter="https://mariannliimal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://mariannliimal.com/too/eis/#work","name":"EIS","url":"https://mariannliimal.com/too/eis/","image":"https://mariannliimal.com/images/work/eis.jpg","description":"A journey on eis.ee from the homepage through a category page to three services, so that an entrepreneur understands what is on offer and whether their company qualifies.","keywords":"UX/UI, UX writing, service journey, public sector","inLanguage":"en","creator":{"@id":"https://mariannliimal.com/#mariann"},"isPartOf":{"@id":"https://mariannliimal.com/#website"}}</script>
 </head>
 <body data-page="too">
 
-<a class="skip" href="too/eis/#sisu" data-i18n="skip.too">Liigu sisu juurde</a>
+<a class="skip" href="too/eis/#sisu" data-i18n="skip.too">Skip to content</a>
 
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Mariann Liimal"><span>Mariann</span><span>Liimal</span></a>
+  <a class="logo" href="./" aria-label="Mariann Liimal"><span>Mariann</span><span>Liimal</span></a>
   <div class="top-right">
-    <span class="lang" role="group" aria-label="Keel" hidden>
+    <span class="lang" role="group" aria-label="Language" hidden>
       <button type="button" data-lang="et" aria-pressed="true">ET</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </span>
-    <button type="button" class="teema" aria-pressed="false" aria-label="Tume režiim" data-i18n-aria="teema"></button>
-    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menüü" data-i18n-aria="menu.open"><i></i><i></i><i></i></button>
+    <button type="button" class="teema" aria-pressed="false" aria-label="Dark mode" data-i18n-aria="teema"></button>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-i18n-aria="menu.open"><i></i><i></i><i></i></button>
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="Peamenüü" data-i18n-aria="nav.label" hidden>
-  <a href="index.html#tood" data-i18n="nav.work">Tööd</a>
-  <a href="index.html#teenused" data-i18n="nav.services">Teenused</a>
-  <a href="index.html#meetod" data-i18n="nav.method">Meetod</a>
-  <a href="index.html#kontakt" data-i18n="nav.contact">Kontakt</a>
+<nav class="menu" id="menu" aria-label="Main menu" data-i18n-aria="nav.label" hidden>
+  <a href="./#tood" data-i18n="nav.work">Work</a>
+  <a href="./#teenused" data-i18n="nav.services">Services</a>
+  <a href="./#meetod" data-i18n="nav.method">Method</a>
+  <a href="./#kontakt" data-i18n="nav.contact">Contact</a>
 </nav>
 
 <p class="side" aria-hidden="true"></p>
 
-<main id="sisu"></main>
+<main id="sisu" data-valmis>
+      <section class="p-head" data-side="Töö" data-side-en="Work">
+        <a class="p-back" href="./#tood">All work</a>
+        <h1>EIS</h1>
+        <p class="p-tags">UX/UI, UX writing, service journey, public sector</p>
+      </section>
+      <div class="p-hero" style="--bg:#E4EAF6"><img src="images/work/eis.jpg" alt="EIS"></div>
+      <section class="p-info">
+        <dl class="p-facts">
+          <div><dt>Client and time</dt><dd>Enterprise Estonia (EIS), public tender trial assignment, 2026</dd></div>
+          <div><dt>My role</dt><dd>UX/UI designer: analysis, personas, journey, page copy, prototype on the state design system</dd></div>
+          <div><dt>Research</dt><dd>Block-by-block analysis of the current site, 13 pain points, three personas, a user test with an entrepreneur, four iterations</dd></div><div><dt>Team</dt><dd>The Develly OÜ bid team</dd></div>
+        </dl>
+        <div class="p-lead">
+          <p class="p-text">A journey on eis.ee from the homepage through a category page to three services, so that an entrepreneur understands what is on offer and whether their company qualifies.</p>
+          <a class="p-link" href="https://claude.ai/artifact/CuevuauSshAmDNYLNd2NKF" target="_blank" rel="noopener">Open the clickable prototype</a>
+        </div>
+      </section>
+      
+      <section class="p-part">
+        <h2>Starting point</h2>
+        <div class="p-body">
+          <p>Enterprise Estonia is moving its websites onto one platform and onto DDS 2.0, the state design system. The trial assignment was to design the journey from the homepage through the category page “Grow as a company” to three service pages.</p><p>There are users on two sides. The entrepreneur is looking for a grant, a loan or advice. The content editor at EIS has to manage the same content every day.</p>
+          
+        </div>
+        
+        <figure class="p-fig"><img src="images/work/eis-2.jpg" alt="The current eis.ee homepage: a slogan and a photo, not a single button or field" loading="lazy"><figcaption>The current eis.ee homepage: a slogan and a photo, not a single button or field</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>Analysis</h2>
+        <div class="p-body">
+          <p>Before drawing anything I read the current site block by block. Each analysis is its own page in Figma next to the design: the homepage hero, the rest of the homepage, the category page, events, a comparison with the Innovasjon Norge homepage and the use of AI in Estonia.</p><p>The homepage is nine blocks, of which three move the user forward and six talk about EIS. The hero says who EIS is, not what the user can do here. The category page sorts the same 33 services by three different logics and shows nine at a time.</p><p>I gathered the findings into a table: 13 pain points, each with its persona, the solution, where it sits in the prototype and what changes in the content system.</p>
+          
+        </div>
+        
+        <figure class="p-fig is-tall"><img src="images/work/eis-9.jpg" alt="Analysis of the homepage hero and top bar" loading="lazy"><figcaption>Analysis of the homepage hero and top bar</figcaption></figure><figure class="p-fig"><img src="images/work/eis-6.jpg" alt="Three personas: Tiina the small business owner, Kaarel who needs a loan guarantee and Siret the content editor" loading="lazy"><figcaption>Three personas: Tiina the small business owner, Kaarel who needs a loan guarantee and Siret the content editor</figcaption></figure><figure class="p-fig"><img src="images/work/eis-5.jpg" alt="The pain point table: persona, pain point, solution, place in the prototype, change in the content system" loading="lazy"><figcaption>The pain point table: persona, pain point, solution, place in the prototype, change in the content system</figcaption></figure><figure class="p-fig"><img src="images/work/eis-7.jpg" alt="The journey from homepage to service, each step naming the pain points it solves" loading="lazy"><figcaption>The journey from homepage to service, each step naming the pain points it solves</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>User test</h2>
+        <div class="p-body">
+          <p>One active entrepreneur looked at the current site without guidance. One test is thin, and the work says so, but what they said changed the order of the journey.</p><p>Four findings: eligibility comes before content, the conditions sit in PDFs as text where no machine can check them, the card states neither the type of money nor the length of the process, and the business register already knows much of what the entrepreneur is asked.</p>
+          
+        </div>
+        
+        <figure class="p-fig is-tall"><img src="images/work/eis-8.jpg" alt="The user test summary in Figma: what the entrepreneur said and what it means" loading="lazy"><figcaption>The user test summary in Figma: what the entrepreneur said and what it means</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>What research changed</h2>
+        <div class="p-body">
+          <p>The design went through four versions. Behind each change is a line from the analysis or a sentence from the tester.</p>
+          <ol class="p-pairs"><li><div><small>What I saw</small><p>The homepage hero says who EIS is and offers nothing to do. Search hides behind a magnifier icon.</p></div><div><small>What I changed</small><p>The hero is a company search on the first screen, with a chooser below it that starts from the company's goal and asks four questions.</p></div></li><li><div><small>What I saw</small><p>The tester said: “I don’t understand what they are offering me, or whether my company even qualifies.”</p></div><div><small>What I changed</small><p>The eligibility check moved from the service page to the homepage. The entrepreneur enters a registry code, not turnover and headcount.</p></div></li><li><div><small>What I saw</small><p>The same tester asked whether the money has to be paid back and whether it is worth the effort.</p></div><div><small>What I changed</small><p>The service card states the type of aid and the amount, the service page the steps and the time to a decision.</p></div></li><li><div><small>What I saw</small><p>A grant page was labelled “Open” while its text said the intake had closed.</p></div><div><small>What I changed</small><p>Status, deadline and budget are data fields, not free text. The text does not repeat them.</p></div></li><li><div><small>What I saw</small><p>The category page showed nine of 33 services, the rest sat on pages two to four. There was no filter by status.</p></div><div><small>What I changed</small><p>One service register with filters for audience, type of service and status.</p></div></li><li><div><small>What I saw</small><p>The events calendar had 27 empty days for three events.</p></div><div><small>What I changed</small><p>The calendar became a list by month, with a large date and an add to calendar button.</p></div></li><li><div><small>What I saw</small><p>The number counter read every figure to a screen reader twice.</p></div><div><small>What I changed</small><p>The animation is visual only, and the numbers block moved below events and news.</p></div></li></ol>
+        </div>
+        
+        
+      </section>
+      <section class="p-part">
+        <h2>Solution</h2>
+        <div class="p-body">
+          <p>The homepage hero is a company search: the entrepreneur enters a name, registry code or VAT number. Below the search are the company goals. Picking a goal opens a chooser where they answer four questions, one at a time, and end with the services that fit and why. They do not need to know the difference between a grant and a guarantee.</p><p>When the entrepreneur searches for their company, the page reads the open data of the business register and shows right away the services that could fit. It is not a login: the top bar shows the selected company’s name and registry code, with “Change company” and “Clear selection” next to it.</p><p>Each answer is a plain link that adds a parameter to the address. The page works without scripts, every step can be shared and the back button works. The reasoning comes from the service’s eligibility fields by rules, not from a language model.</p>
+          
+        </div>
+        
+        <figure class="p-fig"><img src="images/work/eis-10.jpg" alt="The second step of the chooser: answers are cards in the entrepreneur’s words" loading="lazy"><figcaption>The second step of the chooser: answers are cards in the entrepreneur’s words</figcaption></figure><figure class="p-fig"><img src="images/work/eis-13.jpg" alt="The company view: name and business register data, the selected company in the top bar" loading="lazy"><figcaption>The company view: name and business register data, the selected company in the top bar</figcaption></figure><figure class="p-fig"><img src="images/work/eis-11.jpg" alt="The category page with the chooser result" loading="lazy"><figcaption>The category page with the chooser result</figcaption></figure><figure class="p-fig is-tall"><img src="images/work/eis-3.jpg" alt="The service page in the company view: whether the grant fits, its size and how to apply" loading="lazy"><figcaption>The service page in the company view: whether the grant fits, its size and how to apply</figcaption></figure><figure class="p-fig"><img src="images/work/eis-16.jpg" alt="Steps to the application" loading="lazy"><figcaption>Steps to the application</figcaption></figure><figure class="p-fig"><img src="images/work/eis-14.jpg" alt="Events on the homepage as a list by month, without a calendar" loading="lazy"><figcaption>Events on the homepage as a list by month, without a calendar</figcaption></figure><figure class="p-fig"><img src="images/work/eis-15.jpg" alt="The assistant in a side panel, a proposal to the design system" loading="lazy"><figcaption>The assistant in a side panel, a proposal to the design system</figcaption></figure>
+      </section>
+      <section class="p-part">
+        <h2>Working prototype</h2>
+        <div class="p-body">
+          <p>The prototype is not a clickable Figma view but a working web platform that the Develly developers built with Directus and Next.js. One content system serves ten EIS websites, from eis.ee to Work in Estonia. Blocks and design are shared, content and brand colour belong to each site.</p><p>The company search uses the open data of the e-Business Register, refreshed every day. Eligibility conditions are data fields of the service. An AI agent reads the text of the conditions and proposes values for the fields, an editor checks and confirms them. Until then the result is always “may fit”. Every page is also available as Markdown, so AI tools can read the content.</p><p>In the last round I made the design fixes directly in the prototype code, 91 changes in total: colours only from DDS tokens, the header search, chips, the numbers strip and the service cards following DDS components, the company view, a grant calculator and the service page copy following the wording of eis.ee.</p>
+          
+        </div>
+        
+        
+      </section>
+      <section class="p-part">
+        <h2>Design system</h2>
+        <div class="p-body">
+          <p>The screens are built from DDS 2.0 components, not from detached copies. Next to each frame in Figma is a note saying which design system page every block comes from. Missing pieces I built from the system’s variables and marked as proposals to the design system.</p><p>Blocks carry the same name in Figma as in the content system, so the editor recognises the parts of a page. I swapped sample text for real content with a small Figma plugin, 476 texts in total.</p>
+          
+        </div>
+        
+        
+      </section>
+      <section class="p-gal"><img class="" src="images/work/eis-4.jpg" alt="EIS, image 2" loading="lazy"></section>
+      <nav class="p-end"><a class="p-back" href="./#tood">All work</a><a class="p-home" href="./">Home</a></nav>
+      <a class="p-call marquee" href="./#kontakt" aria-label="Get in touch"><div class="marquee-track" aria-hidden="true"><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span><span>Get in touch</span></div></a>
+      <a class="p-next" data-inv href="too/saaristo/" style="--bg:#1E3350;--fg:#FFFFFF">
+        <small>Next project</small><b>Saaristo.online</b><span>UX/UI, brand and logo, mobile app</span>
+        <img src="images/work/saaristo.jpg" alt="" loading="lazy">
+      </a>
+      <div class="p-end"></div></main>
 
 <footer class="foot" id="kontakt" data-side="Kontakt" data-side-en="Contact">
-  <h2 data-i18n="foot.title">Räägime sinu tootest</h2>
+  <h2 data-i18n="foot.title">Let's talk about your product</h2>
   <a class="foot-mail" href="mailto:hello@mariannliimal.com">hello@mariannliimal.com</a>
   <div class="foot-row">
     <p class="logo logo-foot" aria-hidden="true"><span>Mariann</span><span>Liimal</span></p>

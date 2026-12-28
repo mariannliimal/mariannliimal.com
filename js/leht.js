@@ -17,15 +17,15 @@
   const blocks = $('.blocks-list'), list = $('.all-list'), side = $('.side');
   function draw() {
     if (blocks) blocks.innerHTML = WORKS.filter(w => w.esil).map((w, i) => `
-      <a class="blk"${w.fg === '#FFFFFF' ? ' data-inv' : ''} href="too.html?t=${w.img}" style="--i:${i};--bg:${w.bg};--fg:${w.fg}">
+      <a class="blk"${w.fg === '#FFFFFF' ? ' data-inv' : ''} href="too/${w.img}/" style="--i:${i};--bg:${w.bg};--fg:${w.fg}">
         <h3 class="blk-title">${pick(w.title)}</h3>
         <p class="blk-tags">${w.tags[L()]}</p>
         <div class="blk-img${w.pikk ? ' is-scroll' : ''}"><img src="images/work/${w.pikk || w.img}.jpg" alt="" loading="lazy"></div>
         <i class="blk-arrow" aria-hidden="true"></i>
       </a>`).join('');
-    if (list) list.innerHTML = WORKS.filter(w => !w.esil).map(w => `<li data-img="${w.img}"><a href="too.html?t=${w.img}"><span class="all-name">${pick(w.title)}</span><span class="all-tags">${w.tags[L()]}</span></a></li>`).join('');
+    if (list) list.innerHTML = WORKS.filter(w => !w.esil).map(w => `<li data-img="${w.img}"><a href="too/${w.img}/"><span class="all-name">${pick(w.title)}</span><span class="all-tags">${w.tags[L()]}</span></a></li>`).join('');
     /* Teenuse rea näited: lingid töödele, mis andmefailis olemas on */
-    $$('.svc-ex').forEach(el => { el.innerHTML = el.dataset.tood.split(' ').map(k => WORKS.find(w => w.img === k)).filter(Boolean).map(w => `<a href="too.html?t=${w.img}">${pick(w.title)}</a>`).join(', '); });
+    $$('.svc-ex').forEach(el => { el.innerHTML = el.dataset.tood.split(' ').map(k => WORKS.find(w => w.img === k)).filter(Boolean).map(w => `<a href="too/${w.img}/">${pick(w.title)}</a>`).join(', '); });
     more();
     onScroll();
   }
