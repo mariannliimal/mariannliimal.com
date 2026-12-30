@@ -1,0 +1,32 @@
+/* Küpsiste riba, ainult avalikus versioonis (koduleht/ehita.mjs). Ainult Mapped-tokenid, teravad nurgad.
+   z-index 45: üle päise (40), sest avaekraani suur logo on all vasakul, alla kursori (100).
+   Avatud menüü ajal on riba peidus. */
+.nous {
+  position: fixed; left: var(--gutter); right: var(--gutter); bottom: var(--spacing-padding-md); z-index: 45;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-xl);
+  padding: var(--spacing-padding-md) var(--spacing-padding-lg);
+  background: var(--surface-inverse); color: var(--text-inverse);
+  border: var(--border-width-focus) solid var(--text-inverse);
+  font-size: var(--font-size-sm); line-height: 1.4;
+}
+.nous[hidden], body:has(.menu:not([hidden])) .nous { display: none; }
+.nous-txt { max-width: 46em; }
+.nous-txt a { color: inherit; text-underline-offset: 0.2em; }
+.nous-btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-md); flex: none; }
+.nous-btns button {
+  min-width: 9em; padding: var(--spacing-padding-sm) var(--spacing-padding-md);
+  font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 0; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.nous-btns button:hover, .nous-btns button:focus-visible { background: var(--text-inverse); color: var(--surface-inverse); }
+@media (max-width: 899px) {
+  .nous { left: var(--spacing-padding-md); right: var(--spacing-padding-md); flex-direction: column; align-items: stretch; gap: var(--spacing-gap-md); padding: var(--spacing-padding-md); font-size: var(--font-size-xs); }
+  .nous-btns button { min-width: 0; }
+}
+.p-privacy { padding: clamp(140px, 22svh, 220px) var(--gutter) var(--spacing-layout-section); max-width: calc(48em + 2 * var(--gutter)); }
+.p-privacy h1 { font-size: var(--font-size-display); font-weight: var(--font-weight-display); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: var(--spacing-gap-xl); }
+.p-privacy h2 { font-size: var(--font-size-title); font-weight: var(--font-weight-heading); margin: var(--spacing-gap-xl) 0 var(--spacing-gap-md); }
+.p-privacy p, .p-privacy li { font-size: var(--font-size-md); margin-bottom: var(--spacing-gap-md); }
+.p-privacy ul { padding-left: 1.2em; }
+.p-privacy a { color: inherit; text-underline-offset: 0.2em; }
+.p-privacy button { font: inherit; color: inherit; background: none; border: 1px solid currentColor; padding: var(--spacing-padding-sm) var(--spacing-padding-md); cursor: pointer; }
