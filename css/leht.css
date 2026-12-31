@@ -140,6 +140,7 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
 /* Avaekraan */
 .hero { position: relative; overflow: hidden; min-height: 100svh; padding: clamp(150px, 21svh, 200px) var(--gutter) 0; }
 .hero h1 { font-size: var(--font-size-display); font-weight: var(--font-weight-display); line-height: 1.11; letter-spacing: -0.01em; max-width: 12.5em; text-wrap: balance; }
+.hero-sub:empty { display: none; }
 .hero-sub { margin-top: clamp(28px, 5svh, 60px); font-size: var(--font-size-title); line-height: 1; }
 /* Avaekraani kaks sammu: tööd ja kontakt */
 .hero-cta { position: relative; z-index: 1; margin-top: clamp(24px, 4svh, 40px); display: flex; align-items: center; gap: 24px; font-size: 17px; font-weight: var(--font-weight-regular); }
