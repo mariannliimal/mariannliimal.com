@@ -7,7 +7,7 @@ window.WORKS = [
   "fg": "#121212",
   "esil": 1,
   "tags": [
-   "UX/UI, disainisüsteem, mobiilirakendus",
+   "Mobiilirakenduse UX/UI-disain ja disainisüsteem",
    "UX/UI, design system, mobile app"
   ],
   "meta": [
@@ -277,7 +277,7 @@ window.WORKS = [
   "fg": "#121212",
   "esil": 1,
   "tags": [
-   "Bränd, disainisüsteem, veebileht",
+   "Bränding, disainisüsteem ja veebidisain",
    "Brand, design system, website"
   ],
   "meta": [
@@ -527,7 +527,7 @@ window.WORKS = [
    ]
   ],
   "tags": [
-   "UX/UI, UX-tekstid, teenuseteekond, avalik sektor",
+   "UX/UI-disain, UX-tekstid ja kasutajateekond",
    "UX/UI, UX writing, service journey, public sector"
   ],
   "meta": [
@@ -879,7 +879,7 @@ window.WORKS = [
   "fg": "#FFFFFF",
   "esil": 1,
   "tags": [
-   "UX/UI, bränd ja logo, mobiilirakendus",
+   "Bränding ja mobiilirakenduse UX/UI-disain",
    "UX/UI, brand and logo, mobile app"
   ],
   "meta": [
@@ -907,7 +907,7 @@ window.WORKS = [
   "bg": "#FDECE8",
   "fg": "#121212",
   "tags": [
-   "Veebidisain, veebileht",
+   "Veebidisain",
    "Web design, website"
   ],
   "meta": [
@@ -1017,7 +1017,7 @@ window.WORKS = [
   "bg": "#DDF0F7",
   "fg": "#121212",
   "tags": [
-   "UX/UI uuring ja ümberkujundus",
+   "UX-uuring ja kasutajaliidese ümberkujundus",
    "UX/UI research and redesign"
   ],
   "meta": [
@@ -1087,7 +1087,7 @@ window.WORKS = [
   "bg": "#F0F4F3",
   "fg": "#121212",
   "tags": [
-   "Veebipoe uus kontseptsioon ja disain",
+   "Veebipoe kontseptsioon ja disain",
    "New concept and design for an online shop"
   ],
   "meta": [
@@ -1131,7 +1131,7 @@ window.WORKS = [
   "bg": "#021513",
   "fg": "#FFFFFF",
   "tags": [
-   "UX/UI, veebileht",
+   "Veebilehe UX/UI-disain",
    "UX/UI, website"
   ],
   "meta": [
@@ -1152,7 +1152,7 @@ window.WORKS = [
   "bg": "#FBE3EE",
   "fg": "#121212",
   "tags": [
-   "UX/UI, SaaS",
+   "SaaS-rakenduse UX/UI-disain",
    "UX/UI, SaaS"
   ],
   "meta": [
@@ -1166,7 +1166,7 @@ window.WORKS = [
   "bg": "#F2F2F2",
   "fg": "#121212",
   "tags": [
-   "UX/UI, veebileht",
+   "Veebilehe UX/UI-disain",
    "UX/UI, website"
   ],
   "meta": [
@@ -1180,7 +1180,7 @@ window.WORKS = [
   "bg": "#0C1E1E",
   "fg": "#F7BFB4",
   "tags": [
-   "UX/UI, veebileht",
+   "Veebilehe UX/UI-disain",
    "UX/UI, website"
   ],
   "meta": [
@@ -1213,7 +1213,7 @@ window.WORKS = [
   "bg": "#F1E6D6",
   "fg": "#121212",
   "tags": [
-   "UX/UI, veeb ja mobiil",
+   "Veebi- ja mobiilivaadete UX/UI-disain",
    "UX/UI, web and mobile"
   ],
   "meta": [
@@ -1276,7 +1276,7 @@ window.WORKS = [
   "bg": "#249E65",
   "fg": "#FFFFFF",
   "tags": [
-   "Idee ja tekst, tööandja bränd",
+   "Tööandja brändi kontseptsioon ja tekstid",
    "Idea and copy, employer brand"
   ],
   "meta": [
@@ -1290,7 +1290,7 @@ window.WORKS = [
   "bg": "#1A1A1A",
   "fg": "#F7BFB4",
   "tags": [
-   "Idee ja tekst, kampaania",
+   "Kampaania kontseptsioon ja tekstid",
    "Idea and copy, campaign"
   ],
   "meta": [
@@ -1314,7 +1314,7 @@ window.WORKS = [
   "bg": "#000056",
   "fg": "#FFFFFF",
   "tags": [
-   "Idee ja tekst, üritus",
+   "Sündmuse kontseptsioon ja tekstid",
    "Idea and copy, event"
   ],
   "meta": [
@@ -1338,7 +1338,7 @@ window.WORKS = [
   "bg": "#B8967F",
   "fg": "#121212",
   "tags": [
-   "Bränding, visuaalne identiteet",
+   "Bränding ja visuaalne identiteet",
    "Branding, visual identity"
   ],
   "meta": [
@@ -1366,7 +1366,7 @@ window.WORKS = [
   "bg": "#F3E077",
   "fg": "#121212",
   "tags": [
-   "Bränding, logo",
+   "Bränding ja logo",
    "Branding, logo"
   ],
   "meta": [
@@ -1386,7 +1386,7 @@ window.WORKS = [
   "bg": "#F4E8EA",
   "fg": "#121212",
   "tags": [
-   "Bränding, logo",
+   "Bränding ja logo",
    "Branding, logo"
   ],
   "meta": [
@@ -1414,7 +1414,7 @@ window.WORKS = [
   "bg": "#CBCBCB",
   "fg": "#121212",
   "tags": [
-   "Bränding, logo",
+   "Bränding ja logo",
    "Branding, logo"
   ],
   "meta": [
@@ -1438,7 +1438,7 @@ window.WORKS = [
   "bg": "#A2C1C4",
   "fg": "#121212",
   "tags": [
-   "Bränding, logo",
+   "Bränding ja logo",
    "Branding, logo"
   ],
   "meta": [
@@ -1461,7 +1461,7 @@ window.WORKS = [
   "bg": "#DBD5CB",
   "fg": "#121212",
   "tags": [
-   "Kõrvalprojekt, maal, joonistus, seinakunst",
+   "Loomingulised projektid",
    "Side project, painting, drawing, wall art"
   ],
   "meta": [
@@ -1529,7 +1529,7 @@ window.WORKS = [
   "bg": "#121212",
   "fg": "#F7BFB4",
   "tags": [
-   "Kõrvalprojekt, tootefoto, pakend",
+   "Tootefotograafia ja pakendidisain",
    "Side project, product photo, packaging"
   ],
   "meta": [

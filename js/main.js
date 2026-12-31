@@ -45,7 +45,7 @@ const EN = {
   'svc.brand': 'Brand strategy and visual identity', 'svc.web': 'Web design and development', 'svc.ux': 'UX/UI and digital product design',
   'svc.graafika': 'Graphic and packaging design', 'svc.foto': 'Photography and retouching', 'svc.loov': 'Creative direction',
   'hero.work': 'View work', 'hero.talk': 'Get in touch', 'about.more': 'Read more', 'foot.note': 'Tallinn and Málaga, 2027',
-  'mq.brand': 'Branding', 'mq.idee': 'Idea and copy',
+  'hero.title': 'Visual problem solver', 'mq.ux': 'UX/UI', 'mq.brand': 'Branding', 'mq.idee': 'Idea and copy',
   'about.title': 'About',
   'about.p1': 'I am Mariann, a UX/UI designer based in Tallinn and Málaga. Before that I spent over 15 years in marketing and branding, including advertising and media agencies.',
   'about.p2': 'I studied at the Estonian Academy of Arts, then marketing and advertising at Tallinn University. I have worked in UX/UI design since 2022.',

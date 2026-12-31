@@ -41,12 +41,12 @@
     riba.className = 'nous';
     riba.setAttribute('data-inv', '');
     const et = document.documentElement.lang === 'et';
-    riba.setAttribute('aria-label', et ? 'Küpsiste nõusolek' : 'Cookie consent');
+    riba.setAttribute('aria-label', et ? 'Küpsiste kasutamise nõusolek' : 'Cookie consent');
     riba.innerHTML = et ? `
-      <p class="nous-txt">Soovin kasutada Meta Pixeli küpsiseid, et näha, millised tööd külastajaid huvitavad, ja näidata oma töid uuesti Facebookis ja Instagramis. Enne sinu valikut ei salvestata midagi. <a href="privacy/">Privaatsusteade (inglise keeles)</a></p>
+      <p class="nous-txt">Kasutan sinu nõusolekul Meta Pixeli küpsiseid, et analüüsida lehe kasutamist ja näidata sulle oma töid Facebookis ning Instagramis. <a href="privacy/">Privaatsusteade (inglise keeles)</a></p>
       <div class="nous-btns">
         <button type="button" data-v="jah">Nõustun</button>
-        <button type="button" data-v="ei">Keeldun</button>
+        <button type="button" data-v="ei">Ei nõustu</button>
       </div>` : `
       <p class="nous-txt">I would like to use Meta Pixel cookies to see which work interests visitors and to show my work again on Facebook and Instagram. Nothing is set until you choose. <a href="privacy/">Privacy notice</a></p>
       <div class="nous-btns">
