@@ -51,7 +51,7 @@
     const call = `<span>${t('call')}</span>`.repeat(8);
     main.innerHTML = `
       <section class="p-head" data-side="${T.what[0]}" data-side-en="${T.what[1]}">
-        <a class="p-back" href="./#tood">${t('back')}</a>
+        <a class="p-back" href="${KP || './'}#tood">${t('back')}</a>
         <h1>${title}</h1>
         <p class="p-tags">${w.tags[L()]}</p>
       </section>
@@ -69,9 +69,9 @@
       </section>
       ${story()}
       ${gallery()}
-      <nav class="p-end"><a class="p-back" href="./#tood">${t('back')}</a><a class="p-home" href="./">${t('home')}</a></nav>
-      <a class="p-call marquee" href="./#kontakt" aria-label="${t('call')}"><div class="marquee-track" aria-hidden="true">${call}</div></a>
-      <a class="p-next"${next.fg === '#121212' ? '' : ' data-inv'} href="too/${next.img}/" style="--bg:${next.bg};--fg:${next.fg}">
+      <nav class="p-end"><a class="p-back" href="${KP || './'}#tood">${t('back')}</a><a class="p-home" href="${KP || './'}">${t('home')}</a></nav>
+      <a class="p-call marquee" href="${KP || './'}#kontakt" aria-label="${t('call')}"><div class="marquee-track" aria-hidden="true">${call}</div></a>
+      <a class="p-next"${next.fg === '#121212' ? '' : ' data-inv'} href="${KP}too/${next.img}/" style="--bg:${next.bg};--fg:${next.fg}">
         <small>${t('next')}</small><b>${pick(next.title)}</b><span>${next.tags[L()]}</span>
         <img src="images/work/${next.img}.jpg" alt="" loading="lazy">
       </a>

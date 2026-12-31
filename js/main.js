@@ -11,7 +11,7 @@ const EN = {
   'hero.scroll': 'Scroll for work',
   'filter.label': 'Category', 'filter.all': 'All', 'steer.back': 'Previous', 'steer.next': 'Next',
   'nav.label': 'Main menu',
-  'nav.work': 'Work', 'nav.method': 'Method', 'nav.about': 'About', 'nav.contact': 'Contact',
+  'nav.work': 'Work', 'nav.method': 'How I work', 'nav.about': 'About', 'nav.contact': 'Contact',
   'cat.ux': 'UX/UI', 'cat.brand': 'Branding', 'cat.idee': 'Idea and copy', 'cat.korval': 'Side projects',
   'cat.ux.desc': 'Web and mobile apps and public sector services. Research, journey, prototype and user testing.',
   'cat.brand.desc': 'Name, mark, type and colour from one carrying idea.',
@@ -44,6 +44,8 @@ const EN = {
   'quote.text': '“I liked that it started with questions, to understand the work and our expectations, rather than going straight to a price quote. The option to split the work into stages. And how precisely the result matched the brief. The whole design is thought through, justified and logical.”',
   'svc.brand': 'Brand strategy and visual identity', 'svc.web': 'Web design and development', 'svc.ux': 'UX/UI and digital product design',
   'svc.graafika': 'Graphic and packaging design', 'svc.foto': 'Photography and retouching', 'svc.loov': 'Creative direction',
+  'hero.work': 'View work', 'hero.talk': 'Get in touch', 'about.more': 'Read more', 'foot.note': 'Tallinn and Málaga, 2027',
+  'mq.brand': 'Branding', 'mq.idee': 'Idea and copy',
   'about.title': 'About',
   'about.p1': 'I am Mariann, a UX/UI designer based in Tallinn and Málaga. Before that I spent over 15 years in marketing and branding, including advertising and media agencies.',
   'about.p2': 'I studied at the Estonian Academy of Arts, then marketing and advertising at Tallinn University. I have worked in UX/UI design since 2022.',
@@ -81,11 +83,15 @@ function setLang(next) {
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   store.set('lang', lang);
 }
-$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+/* Keele valik. Kohalikus ja parooliga versioonis vahetab lüliti teksti kohapeal (vaikimisi inglise keel, ?lang=et või varasem valik).
+   Avalikus versioonis on kummalgi keelel oma staatiline leht (/ ja /et/): ehitaja paneb window.KEELED aadressid ja lüliti viib teisele lehele. */
+const KEELED = window.KEELED;
+$$('.lang button').forEach(b => b.addEventListener('click', () => {
+  if (KEELED) { if (b.getAttribute('aria-pressed') !== 'true') location.href = new URL(KEELED[b.dataset.lang], document.baseURI).href + location.hash; }
+  else setLang(b.dataset.lang);
+}));
 const startLang = new URLSearchParams(location.search).get('lang') || store.get('lang');
-/* Praegu ainult inglise keeles (Mariann 08.12.2026). Eesti keele tagasi toomiseks pane AINULT_EN = false ja võta html-ist .lang pealt hidden ära. */
-const AINULT_EN = true;
-if (AINULT_EN || startLang === 'en') setLang('en');
+setLang(KEELED ? document.documentElement.lang : (startLang === 'et' ? 'et' : 'en'));
 
 /* Kandev joon */
 const rules = $$('.rule');

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>window.KP = ""; window.KEELED = {"en":"./","et":"et/"};</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mariann Liimal - UX/UI design and branding</title>
@@ -18,16 +19,19 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mariannliimal.com/">
+<link rel="alternate" hreflang="en" href="https://mariannliimal.com/">
+<link rel="alternate" hreflang="et" href="https://mariannliimal.com/et/">
+<link rel="alternate" hreflang="x-default" href="https://mariannliimal.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=101">
-<link rel="stylesheet" href="css/leht.css?v=101">
+<link rel="stylesheet" href="css/tokens.css?v=102">
+<link rel="stylesheet" href="css/leht.css?v=102">
 <script>document.documentElement.classList.add('js');</script>
-<script src="js/teema.js?v=101"></script>
+<script src="js/teema.js?v=102"></script>
 <script data-goatcounter="https://mariannliimal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mariannliimal.com/#mariann","name":"Mariann Liimal","url":"https://mariannliimal.com/","image":"https://mariannliimal.com/images/mariann-portree.jpg","jobTitle":"UX/UI designer","email":"mailto:hello@mariannliimal.com","homeLocation":[{"@type":"Place","name":"Tallinn"},{"@type":"Place","name":"Málaga"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Estonian Academy of Arts"},{"@type":"CollegeOrUniversity","name":"Tallinn University"}],"knowsAbout":["Brand strategy and visual identity","Web design and development","UX/UI and digital product design","Graphic and packaging design","Photography and retouching","Creative direction"],"sameAs":["https://www.linkedin.com/in/mariann-liimal-49204983/","https://www.instagram.com/mariann_liimal"]},{"@type":"WebSite","@id":"https://mariannliimal.com/#website","name":"Mariann Liimal","url":"https://mariannliimal.com/","inLanguage":"en","publisher":{"@id":"https://mariannliimal.com/#mariann"}}]}</script>
-<link rel="stylesheet" href="nousolek.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mariannliimal.com/#mariann","name":"Mariann Liimal","url":"https://mariannliimal.com/","image":"https://mariannliimal.com/images/mariann-portree.jpg","jobTitle":"UX/UI designer","email":"mailto:hello@mariannliimal.com","homeLocation":[{"@type":"Place","name":"Tallinn"},{"@type":"Place","name":"Málaga"}],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Estonian Academy of Arts"},{"@type":"CollegeOrUniversity","name":"Tallinn University"}],"knowsAbout":["Brand strategy and visual identity","Web design and development","UX/UI and digital product design","Graphic and packaging design","Photography and retouching","Creative direction"],"sameAs":["https://www.linkedin.com/in/mariann-liimal-49204983/","https://www.instagram.com/mariann_liimal"]},{"@type":"WebSite","@id":"https://mariannliimal.com/#website","name":"Mariann Liimal","url":"https://mariannliimal.com/","inLanguage":["en","et"],"publisher":{"@id":"https://mariannliimal.com/#mariann"}}]}</script>
+<link rel="stylesheet" href="nousolek.css?v=2">
 </head>
 <body>
 
@@ -36,7 +40,13 @@
 <header class="top">
   <a class="logo" href="#algus" aria-label="Mariann Liimal"><span>Mariann</span><span>Liimal</span></a>
   <div class="top-right">
-    <span class="lang" role="group" aria-label="Language" hidden>
+    <nav class="top-nav" aria-label="Main menu" data-i18n-aria="nav.label">
+      <a href="#tood" data-i18n="nav.work">Work</a>
+      <a href="#teenused" data-i18n="nav.services">Services</a>
+      <a href="#minust" data-i18n="nav.about">About</a>
+      <a href="#kontakt" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="et" aria-pressed="true">ET</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </span>
@@ -48,7 +58,7 @@
 <nav class="menu" id="menu" aria-label="Main menu" data-i18n-aria="nav.label" hidden>
   <a href="#tood" data-i18n="nav.work">Work</a>
   <a href="#teenused" data-i18n="nav.services">Services</a>
-  <a href="#meetod" data-i18n="nav.method">Method</a>
+  <a href="#meetod" data-i18n="nav.method">How I work</a>
   <a href="#minust" data-i18n="nav.about">About</a>
   <a href="#kontakt" data-i18n="nav.contact">Contact</a>
 </nav>
@@ -62,6 +72,7 @@
     <i class="plus" style="left:50%;top:62%"></i>
     <h1 lang="en">Visual problem solver</h1>
     <p class="hero-sub" data-i18n="hero.sub">UX/UI design, design systems and branding</p>
+    <p class="hero-cta"><a class="btn" href="#tood" data-i18n="hero.work">View work</a><a href="#kontakt" data-i18n="hero.talk">Get in touch</a></p>
   </section>
 
   <section class="lead">
@@ -124,12 +135,12 @@
   <section class="svc" id="teenused" aria-labelledby="teenused-title" data-side="Teenused" data-side-en="Services">
     <h2 id="teenused-title" data-i18n="svc.title">Services</h2>
     <ul class="svc-list">
-      <li><b data-i18n="svc.brand">Brand strategy and visual identity</b><span class="svc-ex" data-tood="kaksteist saaristo pro-space"><a href="too/kaksteist/">Stuudio Kaksteist</a>, <a href="too/saaristo/">Saaristo.online</a>, <a href="too/pro-space/">Pro Space</a></span></li>
-      <li><b data-i18n="svc.web">Web design and development</b><span class="svc-ex" data-tood="develly kaksteist eramaa"><a href="too/develly/">Develly</a>, <a href="too/kaksteist/">Stuudio Kaksteist</a>, <a href="too/eramaa/">Eramaa Äripark</a></span></li>
-      <li><b data-i18n="svc.ux">UX/UI and digital product design</b><span class="svc-ex" data-tood="tikirent saaristo wolt"><a href="too/tikirent/">Alexela, Tikirent, Kabi</a>, <a href="too/saaristo/">Saaristo.online</a>, <a href="too/wolt/">Wolt</a></span></li>
-      <li><b data-i18n="svc.graafika">Graphic and packaging design</b><span class="svc-ex" data-tood="themo"><a href="too/themo/">Themo</a></span></li>
-      <li><b data-i18n="svc.foto">Photography and retouching</b><span class="svc-ex" data-tood="themo"><a href="too/themo/">Themo</a></span></li>
-      <li><b data-i18n="svc.loov">Creative direction</b><span class="svc-ex" data-tood="bolt tele2 finest"><a href="too/bolt/">Bolt</a>, <a href="too/tele2/">Tele2</a>, <a href="too/finest/">Finest Media</a></span></li>
+      <li><h3><button type="button" class="svc-btn" aria-expanded="false" data-i18n="svc.brand">Brand strategy and visual identity</button></h3><span class="svc-ex" data-tood="kaksteist saaristo pro-space"><a href="too/kaksteist/">Stuudio Kaksteist</a>, <a href="too/saaristo/">Saaristo.online</a>, <a href="too/pro-space/">Pro Space</a></span></li>
+      <li><h3><button type="button" class="svc-btn" aria-expanded="false" data-i18n="svc.web">Web design and development</button></h3><span class="svc-ex" data-tood="develly kaksteist eramaa"><a href="too/develly/">Develly</a>, <a href="too/kaksteist/">Stuudio Kaksteist</a>, <a href="too/eramaa/">Eramaa Äripark</a></span></li>
+      <li><h3><button type="button" class="svc-btn" aria-expanded="false" data-i18n="svc.ux">UX/UI and digital product design</button></h3><span class="svc-ex" data-tood="tikirent saaristo wolt"><a href="too/tikirent/">Alexela, Tikirent, Kabi</a>, <a href="too/saaristo/">Saaristo.online</a>, <a href="too/wolt/">Wolt</a></span></li>
+      <li><h3><button type="button" class="svc-btn" aria-expanded="false" data-i18n="svc.graafika">Graphic and packaging design</button></h3><span class="svc-ex" data-tood="themo"><a href="too/themo/">Themo</a></span></li>
+      <li><h3><button type="button" class="svc-btn" aria-expanded="false" data-i18n="svc.foto">Photography and retouching</button></h3><span class="svc-ex" data-tood="themo"><a href="too/themo/">Themo</a></span></li>
+      <li><h3><button type="button" class="svc-btn" aria-expanded="false" data-i18n="svc.loov">Creative direction</button></h3><span class="svc-ex" data-tood="bolt tele2 finest"><a href="too/bolt/">Bolt</a>, <a href="too/tele2/">Tele2</a>, <a href="too/finest/">Finest Media</a></span></li>
     </ul>
   </section>
 
@@ -155,7 +166,7 @@
     </figure>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>UX/UI</span><span>Branding</span><span>Idea and copy</span><span>UX/UI</span><span>Branding</span><span>Idea and copy</span><span>UX/UI</span><span>Branding</span><span>Idea and copy</span><span>UX/UI</span><span>Branding</span><span>Idea and copy</span></div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>UX/UI</span><span data-i18n="mq.brand">Branding</span><span data-i18n="mq.idee">Idea and copy</span><span>UX/UI</span><span data-i18n="mq.brand">Branding</span><span data-i18n="mq.idee">Idea and copy</span><span>UX/UI</span><span data-i18n="mq.brand">Branding</span><span data-i18n="mq.idee">Idea and copy</span><span>UX/UI</span><span data-i18n="mq.brand">Branding</span><span data-i18n="mq.idee">Idea and copy</span></div></div>
 
   <section class="all" id="koik" aria-labelledby="koik-title" data-side="Veel töid" data-side-en="More work">
     <h2 id="koik-title" data-i18n="all.title">More work</h2>
@@ -169,8 +180,11 @@
     <div class="about-txt">
       <h2 id="minust-title" data-i18n="about.title">About</h2>
       <p class="about-lead" data-i18n="about.p1">I am Mariann, a UX/UI designer based in Tallinn and Málaga. Before that I spent over 15 years in marketing and branding, including advertising and media agencies.</p>
+      <div class="about-more" id="minust-veel">
       <p data-i18n="about.p2">I studied at the Estonian Academy of Arts, then marketing and advertising at Tallinn University. I have worked in UX/UI design since 2022.</p>
       <p data-i18n="about.p3">The marketing background is my advantage: I understand the target audience, the client's needs and what the project is for.</p>
+      </div>
+      <button type="button" class="about-btn" aria-expanded="false" aria-controls="minust-veel" data-i18n="about.more">Read more</button>
       <a class="about-link" href="https://www.linkedin.com/in/mariann-liimal-49204983/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </section>
@@ -187,16 +201,16 @@
       <a href="privacy/">Privacy</a>
       <a href="privacy/" data-nousolek>Cookie settings</a>
     </p>
-    <p class="foot-note">Tallinn and Málaga, 2026</p>
+    <p class="foot-note" data-i18n="foot.note">Tallinn and Málaga, 2027</p>
   </div>
 </footer>
 
-<script src="js/main.js?v=101"></script>
-<script src="js/andmed.js?v=101"></script>
-<script src="js/leht.js?v=101"></script>
-<script src="js/samm.js?v=101"></script>
-<script src="js/kord.js?v=101"></script>
+<script src="js/main.js?v=102"></script>
+<script src="js/andmed.js?v=102"></script>
+<script src="js/leht.js?v=102"></script>
+<script src="js/samm.js?v=102"></script>
+<script src="js/kord.js?v=102"></script>
 <script>window.PIXEL_ID = "1985871716124435";</script>
-<script src="nousolek.js?v=1"></script>
+<script src="nousolek.js?v=2"></script>
 </body>
 </html>

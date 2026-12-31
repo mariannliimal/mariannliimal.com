@@ -90,7 +90,14 @@ ul { list-style: none; }
 /* Avaekraanil on logo suurelt all vasakul, kerides läheb üles väikeseks (--p failist leht.js) */
 .top .logo { transform-origin: left top; transform: translateY(calc((1 - var(--p, 1)) * (100svh - 36px - 46px * 2.2 - 44px))) scale(calc(1 + (1 - var(--p, 1)) * 1.2)); }
 .top-right { display: flex; align-items: center; gap: var(--spacing-gap-xl); padding-top: 6px; }
-.lang { display: inline-flex; gap: var(--spacing-gap-md); font-size: 15px; font-weight: var(--font-weight-regular); }
+.lang { display: inline-flex; font-size: 15px; font-weight: var(--font-weight-regular); }
+.lang button { min-width: 36px; min-height: 44px; margin-block: -9px; }
+/* Menüü lingid päises, ainult laias vaates (kitsas on kolme joone nupp) */
+.top-nav { display: flex; gap: clamp(20px, 2.4vw, 36px); font-size: 17px; font-weight: var(--font-weight-regular); }
+.top-nav a { text-decoration: none; padding-block: 10px; margin-block: -10px; }
+.top-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+@media (min-width: 901px) { .top .burger { display: none; } }
+@media (max-width: 900px) { .top-nav { display: none; } }
 .lang[hidden] { display: none; }
 .lang button { opacity: 0.45; }
 .lang button[aria-pressed="true"] { opacity: 1; }
@@ -99,7 +106,8 @@ ul { list-style: none; }
 .teema::before { content: ''; width: 20px; height: 20px; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
 .teema[aria-pressed="true"]::before { transform: rotate(180deg); }
 body, .top { transition: background-color 0.4s, color 0.4s; }
-.burger { width: 34px; height: 26px; display: grid; align-content: space-between; justify-items: end; }
+.burger { position: relative; width: 34px; height: 26px; display: grid; align-content: space-between; justify-items: end; }
+.burger::before { content: ''; position: absolute; inset: -9px -5px; }
 .burger i { display: block; height: 2px; background: currentColor; transition: transform 0.3s, width 0.3s, opacity 0.2s; }
 .burger i:nth-child(1) { width: 24px; } .burger i:nth-child(2) { width: 34px; } .burger i:nth-child(3) { width: 24px; justify-self: start; }
 .burger[aria-expanded="true"] i:nth-child(1) { width: 34px; transform: translateY(12px) rotate(45deg); }
@@ -133,6 +141,13 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
 .hero { position: relative; overflow: hidden; min-height: 100svh; padding: clamp(150px, 21svh, 200px) var(--gutter) 0; }
 .hero h1 { font-size: var(--font-size-display); font-weight: var(--font-weight-display); line-height: 1.11; letter-spacing: -0.01em; max-width: 12.5em; text-wrap: balance; }
 .hero-sub { margin-top: clamp(28px, 5svh, 60px); font-size: var(--font-size-title); line-height: 1; }
+/* Avaekraani kaks sammu: tööd ja kontakt */
+.hero-cta { position: relative; z-index: 1; margin-top: clamp(24px, 4svh, 40px); display: flex; align-items: center; gap: 24px; font-size: 17px; font-weight: var(--font-weight-regular); }
+.hero-cta a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.hero-cta .btn { padding: 0 22px; background: var(--text-default); color: var(--surface-default); text-decoration: none; transition: opacity 0.2s; }
+.hero-cta .btn:hover { opacity: 0.82; }
+.js .hero-cta { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease 0.3s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s; }
+.js .is-in .hero-cta { opacity: 1; transform: none; }
 .js .hero h1, .js .hero-sub { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .js .hero-sub { transition-delay: 0.15s; }
 .js .is-in .hero h1, .js .is-in .hero-sub { opacity: 1; transform: none; }
@@ -174,7 +189,9 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
 .svc h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(24px, 5svh, 48px); }
 .svc-list li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--border-strong); }
 .svc-list li:last-child { border-bottom: 1px solid var(--border-strong); }
-.svc-list b { font-size: clamp(22px, 2.6vw, 38px); line-height: 1.12; font-weight: var(--font-weight-display); letter-spacing: -0.015em; }
+.svc-list h3 { font: inherit; }
+.svc-btn { font-size: clamp(22px, 2.6vw, 38px); line-height: 1.12; font-weight: var(--font-weight-display); letter-spacing: -0.015em; text-align: left; }
+@media (min-width: 901px) { .svc-btn { pointer-events: none; } }
 .svc-ex { font-size: 16px; line-height: 1.5; color: var(--text-muted); }
 .svc-ex a { color: var(--text-default); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
@@ -307,6 +324,8 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
 .about h2 { font-size: var(--font-size-display); font-weight: var(--font-weight-heading); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 16px; }
 .about p { font-size: var(--font-size-title); line-height: 1.35; }
 .about .about-lead { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -0.012em; }
+.about-more { display: contents; }
+.about-btn { display: none; }
 .about-link { align-self: flex-start; margin-top: 16px; font-size: var(--font-size-title); }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
@@ -357,9 +376,31 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
   .how-list b { font-size: 24px; }
   .how-list span { font-size: 15px; }
   .svc { padding-top: 48px; }
-  .svc-list li { grid-template-columns: 1fr; padding: 12px 0; }
+  /* Teenused on telefonis akordion: rida, pluss paremal, puudutus avab seotud tööd */
+  .svc-list li { display: block; padding: 0; }
+  .svc-btn { position: relative; display: block; width: 100%; min-height: 52px; padding: 12px 40px 12px 0; font-size: 21px; }
+  .svc-btn::before, .svc-btn::after { content: ''; position: absolute; right: 4px; top: 50%; width: 15px; height: 1.5px; background: currentColor; transition: transform 0.25s; }
+  .svc-btn::after { transform: rotate(90deg); }
+  .svc-btn[aria-expanded="true"]::after { transform: none; }
+  .svc-ex { display: none; padding-bottom: 12px; }
+  .svc-list li.is-open .svc-ex { display: block; }
   .svc-ex a { display: inline-block; padding: 6px 0; }
-  .marquee { padding: 24px 0; }
+  /* Jooksev rida kordab telefonis avaekraani, seepärast seda seal ei ole */
+  .marquee:not(.p-call) { display: none; }
+  /* Meetod: selgitus on näha ainult aktiivsel sammul */
+  .how-list li:not(.is-now) span { display: none; }
+  /* Minust: esimene lõik, ülejäänu nupu taga */
+  .about-more:not(.is-open) { display: none; }
+  .about-more.is-open { display: flex; flex-direction: column; gap: 16px; }
+  .about-btn:not([hidden]) { display: inline-flex; align-self: flex-start; align-items: center; min-height: 44px; font-size: 18px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .about-link { margin-top: 0; min-height: 44px; display: inline-flex; align-items: center; }
+  .hero-cta { margin-top: 20px; gap: 20px; }
+  /* Töölehe tekst telefonis: väiksem kiri ja lahedam reavahe, leht on lühem ja loetavam */
+  .p-text { font-size: 22px; line-height: 1.3; }
+  .p-body > p { font-size: 18px; line-height: 1.45; }
+  .p-body > p:first-child { font-size: 20px; line-height: 1.4; }
+  .p-pairs p { font-size: 17px; line-height: 1.4; }
+  .p-facts dd { font-size: 18px; }
   .all { padding-block: 32px 64px; }
   .all-list:not(.is-open) li:nth-child(n + 7) { display: none; }
   .all-more:not([hidden]) { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 24px; border: 1px solid currentColor; font-size: 17px; }
@@ -372,7 +413,7 @@ body, .top { transition: background-color 0.4s, color 0.4s; }
   .hero { padding-top: 130px; }
   .hero { min-height: 100svh; }
   .hero h1 { max-width: none; }
-  .play { top: auto; bottom: 17svh; width: 100%; height: 44svh; }
+  .play { top: auto; bottom: 16svh; width: 100%; height: 38svh; }
   .hero .plus + .plus { display: none; }
   .blocks { padding-left: 0; }
   /* Telefonis ei jää plokid üksteise peale: muidu paistis eelmise töö pealkiri päise all poolikuna */
