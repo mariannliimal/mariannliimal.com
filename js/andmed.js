@@ -75,32 +75,8 @@ window.WORKS = [
       "tikirent-vana",
       0,
       [
-       "Tikirent, esimene kujundus",
-       "Tikirent, the first design"
-      ]
-     ],
-     [
-      "tikirent-2",
-      0,
-      [
-       "Tikirent, esimese kujunduse vood",
-       "Tikirent, flows of the first design"
-      ]
-     ],
-     [
-      "kabi-vana",
-      0,
-      [
-       "Kabi, esimene kujundus Läti turule, 2023",
-       "Kabi, the first design for the Latvian market, 2023"
-      ]
-     ],
-     [
-      "alexela-vana",
-      0,
-      [
-       "Alexela, esimene kujundus",
-       "Alexela, the first design"
+       "Tikirent ja Alexela, esimene kujundus",
+       "Tikirent and Alexela, the first design"
       ]
      ]
     ]
@@ -118,12 +94,12 @@ window.WORKS = [
    },
    {
     "h": [
-     "Vana ja uus kõrvuti",
-     "Old and new side by side"
+     "Uus kujundus",
+     "The new design"
     ],
     "p": [
-     "Igal pildil on hallil taustal vana vaade ja heledal taustal sama samm uues kujunduses. Näited on Tikirendi Rootsi versioonist.",
-     "In each image the old screen sits on the grey background and the same step in the new design on the light one. The examples are from the Swedish Tikirent version."
+     "Samad sammud uues kujunduses, mis on nüüd kasutusel. Näited on Tikirendi Rootsi versioonist.",
+     "The same steps in the new design, which is now in use. The examples are from the Swedish Tikirent version."
     ],
     "imgs": [
      [
@@ -152,7 +128,7 @@ window.WORKS = [
      ],
      [
       "tikirent-6",
-      0,
+      1,
       [
        "Ebaõnnestunud makse: panga põhjus, arve read ja üks järgmine samm",
        "Failed payment: the bank's reason, the invoice lines and one next step"
