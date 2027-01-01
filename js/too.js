@@ -11,7 +11,7 @@
   const L = () => document.documentElement.lang === 'en' ? 1 : 0;
   const pick = v => Array.isArray(v) ? v[L()] : v;
   const T = {
-    back: ['Kõik tööd', 'All work'], home: ['Avaleht', 'Home'], what: ['Töö', 'Work'], who: ['Klient ja aeg', 'Client and time'],
+    back: ['Kõik tööd', 'All work'], home: ['Avaleht', 'Home'], what: ['Töö', 'Work'], who: ['Projekt', 'Client and time'],
     role: ['Minu roll', 'My role'], call: ['Võta ühendust', 'Get in touch'], next: ['Järgmine töö', 'Next project'],
     pic: ['pilt', 'image'], found: ['Mida nägin', 'What I saw'], did: ['Mida muutsin', 'What I changed']
   };
@@ -32,7 +32,7 @@
      Kõik tekstid [eesti, inglise]. Paarid tulevad selle jaotise alla, millel on pairs: 1. */
   function story() {
     if (!w.story) return '';
-    const pairs = () => `<ol class="p-pairs">${(w.pairs || []).map(x => `<li><div><small>${t('found')}</small><p>${x.f[L()]}</p></div><div><small>${t('did')}</small><p>${x.d[L()]}</p></div></li>`).join('')}</ol>`;
+    const pairs = () => `<ol class="p-pairs">${(w.pairs || []).map(x => `<li><div><small>${(w.pl ? w.pl[0] : T.found)[L()]}</small><p>${x.f[L()]}</p></div><div><small>${(w.pl ? w.pl[1] : T.did)[L()]}</small><p>${x.d[L()]}</p></div></li>`).join('')}</ol>`;
     return w.story.map(s => `
       <section class="p-part">
         <h2>${s.h[L()]}</h2>
@@ -63,7 +63,7 @@
           ${(w.facts || []).map(f => `<div><dt>${f[0][L()]}</dt><dd>${f[1][L()]}</dd></div>`).join('')}
         </dl>
         <div class="p-lead">
-          ${w.text ? `<p class="p-text">${w.text[L()]}</p>` : ''}
+          ${w.text && w.text[L()] ? `<p class="p-text">${w.text[L()]}</p>` : ''}
           ${w.link ? `<a class="p-link" href="${w.link[0]}" target="_blank" rel="noopener">${w.link[1][L()]}</a>` : ''}
         </div>
       </section>
