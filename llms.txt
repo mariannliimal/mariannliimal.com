@@ -32,20 +32,20 @@ The marketing background is my advantage: I understand the target audience, the 
 - [Develly](https://mariannliimal.com/too/develly/): Web design, website. Develly OÜ, software company, 2026. A new one-page website for the software company Develly. The first screen is a design board: pixels build the logo mark, fall to dust and give way to a headline with selection boxes, as if the page were being worked on right now.
 - [Wolt](https://mariannliimal.com/too/wolt/): UX/UI research and redesign. UX/UI concept, April 2023. Research and redesign of the wolt.com desktop site. I tested the ordering flow with several people and identified the places that needed a solution.
 - [Su.Vi](https://mariannliimal.com/too/suvi/): New concept and design for an online shop. Su.Vi sunglasses, concept. Su.Vi glasses are a cool brand, but their website did not show it. I created a completely new concept for the brand, with more personality and cohesiveness, one that does not look like a random online shop. The old site was also scattered and its information was not structured.
-- [Viis+ Paigaldus](https://mariannliimal.com/too/viisplus/): UX/UI, website. Sticker installation company, Tallinn, April 2026.
-- [Taxy](https://mariannliimal.com/too/taxy/): UX/UI, SaaS. Accountant software, folder solution and design.
-- [Flegado](https://mariannliimal.com/too/flegado/): UX/UI, website. Nursing service website.
+- [Viis+ Paigaldus](https://mariannliimal.com/too/viisplus/): UX/UI, website. Sticker installation company, Tallinn, April 2026. I designed the website for Viis+ Paigaldus, a sticker installer based in Tallinn.
+- [Taxy](https://mariannliimal.com/too/taxy/): UX/UI, SaaS. Accountant software, folder solution and design. I designed the folder structure and user interface for the accounting software Taxy.
+- [Flegado](https://mariannliimal.com/too/flegado/): UX/UI, website. Nursing service website. I designed the website for Flegado nursing services.
 - [Eramaa Äripark](https://mariannliimal.com/too/eramaa/): UX/UI, website. Website, 2026. UX and UI design and development of the Eramaa Äripark website.
 - [Little Family Hub](https://mariannliimal.com/too/little-family-hub/): UX/UI, web and mobile. Web and mobile, Spain. UX/UI design for a responsive website.
-- [Bolt](https://mariannliimal.com/too/bolt/): Idea and copy, employer brand. Employer brand campaign.
-- [Tele2](https://mariannliimal.com/too/tele2/): Idea and copy, campaign. Talverevolutsioon 2024.
-- [Finest Media](https://mariannliimal.com/too/finest/): Idea and copy, event. Tour de Finest, winter days 2024.
-- [Pro Space](https://mariannliimal.com/too/pro-space/): Branding, visual identity. Visual identity.
-- [Lelee](https://mariannliimal.com/too/lelee/): Branding, logo. Logo.
-- [GNIR](https://mariannliimal.com/too/gnir/): Branding, logo. Logo.
-- [Laoabi](https://mariannliimal.com/too/laoabi/): Branding, logo. Logo.
-- [Remko](https://mariannliimal.com/too/remko/): Branding, logo. Logo, metal workshop and car workshop.
-- [Paintings, drawings and wall collages](https://mariannliimal.com/too/maalid/): Side project, painting, drawing, wall art. Abstract landscapes, charcoal and pastel, wall art.
+- [Bolt](https://mariannliimal.com/too/bolt/): Idea and copy, employer brand. Employer brand campaign. I created the concept and copy for Bolt’s employer brand campaign.
+- [Tele2](https://mariannliimal.com/too/tele2/): Idea and copy, campaign. Talverevolutsioon 2024. I created the concept and copy for the Tele2 campaign “Talverevolutsioon”.
+- [Finest Media](https://mariannliimal.com/too/finest/): Idea and copy, event. Tour de Finest, winter days 2024. I created the concept and copy for “Tour de Finest”, the Finest Media winter days.
+- [Pro Space](https://mariannliimal.com/too/pro-space/): Branding, visual identity. Visual identity. I created the visual identity for the Pro Space brand.
+- [Lelee](https://mariannliimal.com/too/lelee/): Branding, logo. Logo. Branding and logo design for Lelee.
+- [GNIR](https://mariannliimal.com/too/gnir/): Branding, logo. Logo. Branding and logo design for GNIR.
+- [Laoabi](https://mariannliimal.com/too/laoabi/): Branding, logo. Logo. Branding and logo design for Laoabi.
+- [Remko](https://mariannliimal.com/too/remko/): Branding, logo. Logo, metal workshop and car workshop. Branding and logo design for Remko, a metal and car workshop.
+- [Paintings, drawings and wall collages](https://mariannliimal.com/too/maalid/): Side project, painting, drawing, wall art. Abstract landscapes, charcoal and pastel, wall art. A selection of my own work: abstract landscape paintings, charcoal and pastel drawings, and wall collages.
 - [Themo](https://mariannliimal.com/too/themo/): Side project, product photo, packaging. Product photography and packaging. With a background in photography I also help create product photos and a visual language. This project covers Themo product photos and the packaging design for the DIN thermostat.
 
 ## Client feedback

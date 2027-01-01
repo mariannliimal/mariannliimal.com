@@ -1175,7 +1175,7 @@ window.WORKS = [
   "kirj": "Viis+ Paigaldus veebilehe UX/UI-disain. Tallinnas tegutseva kleebiste paigaldaja veebilehe kujundus, aprill 2026.",
   "text": [
    "Kujundasin Tallinnas tegutseva kleebiste paigaldaja Viis+ Paigaldus veebilehe.",
-   ""
+   "I designed the website for Viis+ Paigaldus, a sticker installer based in Tallinn."
   ],
   "role": [
    "Veebilehe UX/UI-disain",
@@ -1205,7 +1205,7 @@ window.WORKS = [
   "kirj": "Raamatupidamistarkvara Taxy UX/UI-disain: kaustade ülesehitus ja kasutajaliidese kujundus.",
   "text": [
    "Kujundasin raamatupidamistarkvara Taxy kaustade ülesehituse ja kasutajaliidese.",
-   ""
+   "I designed the folder structure and user interface for the accounting software Taxy."
   ],
   "role": [
    "SaaS-rakenduse UX/UI-disain",
@@ -1228,7 +1228,7 @@ window.WORKS = [
   "kirj": "Flegado õendusteenuste veebilehe kasutajakogemuse ja kasutajaliidese disain.",
   "text": [
    "Kujundasin Flegado õendusteenuste veebilehe.",
-   ""
+   "I designed the website for Flegado nursing services."
   ],
   "role": [
    "Veebilehe UX/UI-disain",
@@ -1357,7 +1357,7 @@ window.WORKS = [
   "kirj": "Bolti tööandja brändi kampaania loovkontseptsioon ja tekstid.",
   "text": [
    "Lõin Bolti tööandja brändi kampaania kontseptsiooni ja tekstid.",
-   ""
+   "I created the concept and copy for Bolt’s employer brand campaign."
   ],
   "role": [
    "Loovkontseptsioon ja tekstid",
@@ -1380,7 +1380,7 @@ window.WORKS = [
   "kirj": "Tele2 2024. aasta kampaania „Talverevolutsioon“ kontseptsioon ja tekstid.",
   "text": [
    "Lõin Tele2 kampaania „Talverevolutsioon“ kontseptsiooni ja tekstid.",
-   ""
+   "I created the concept and copy for the Tele2 campaign “Talverevolutsioon”."
   ],
   "role": [
    "Kampaania kontseptsioon ja tekstid",
@@ -1413,7 +1413,7 @@ window.WORKS = [
   "kirj": "Finest Media 2024. aasta talvepäevade „Tour de Finest“ kontseptsioon ja tekstid.",
   "text": [
    "Lõin Finest Media talvepäevade „Tour de Finest“ kontseptsiooni ja tekstid.",
-   ""
+   "I created the concept and copy for “Tour de Finest”, the Finest Media winter days."
   ],
   "role": [
    "Sündmuse kontseptsioon ja tekstid",
@@ -1446,7 +1446,7 @@ window.WORKS = [
   "kirj": "Pro Space’i bränding ja visuaalse identiteedi loomine.",
   "text": [
    "Lõin Pro Space’i brändi visuaalse identiteedi.",
-   ""
+   "I created the visual identity for the Pro Space brand."
   ],
   "role": [
    "Bränding ja visuaalse identiteedi loomine",
@@ -1483,7 +1483,7 @@ window.WORKS = [
   "kirj": "Lelee bränding ja logo kujundus. Mariann Liimali portfoolio.",
   "text": [
    "Lelee bränding ja logo kujundus.",
-   ""
+   "Branding and logo design for Lelee."
   ],
   "role": [
    "Bränding ja logo kujundus",
@@ -1512,7 +1512,7 @@ window.WORKS = [
   "kirj": "GNIR-i bränding ja logo kujundus. Mariann Liimali portfoolio.",
   "text": [
    "GNIR-i bränding ja logo kujundus.",
-   ""
+   "Branding and logo design for GNIR."
   ],
   "role": [
    "Bränding ja logo kujundus",
@@ -1549,7 +1549,7 @@ window.WORKS = [
   "kirj": "Laoabi bränding ja logo kujundus. Mariann Liimali portfoolio.",
   "text": [
    "Laoabi bränding ja logo kujundus.",
-   ""
+   "Branding and logo design for Laoabi."
   ],
   "role": [
    "Bränding ja logo kujundus",
@@ -1582,7 +1582,7 @@ window.WORKS = [
   "kirj": "Remko metalli- ja autotöökoja bränding ning logo kujundus.",
   "text": [
    "Remko metalli- ja autotöökoja bränding ning logo kujundus.",
-   ""
+   "Branding and logo design for Remko, a metal and car workshop."
   ],
   "role": [
    "Bränding ja logo kujundus",
@@ -1611,7 +1611,7 @@ window.WORKS = [
   "kirj": "Mariann Liimali looming: abstraktsed maastikumaalid, söe- ja pastelljoonistused ning seinakollaažid.",
   "text": [
    "Valik minu loomingust: abstraktsed maastikumaalid, söe- ja pastelljoonistused ning seinakollaažid.",
-   ""
+   "A selection of my own work: abstract landscape paintings, charcoal and pastel drawings, and wall collages."
   ],
   "role": [
    "Autor",
